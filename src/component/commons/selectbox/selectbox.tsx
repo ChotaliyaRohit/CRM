@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Form, Select } from 'antd/es';
-import { FormItemProps } from 'antd/es/form';
-import { SelectProps } from 'antd/es/select';
+
 import { SPACE_REGEXP } from '@/utils/regExp';
+import { FormItemProps, SelectProps, Form, Select } from 'antd/es';
 
 interface SelectBoxProps extends FormItemProps {
   selectOptions: SelectProps['options'];

@@ -1,8 +1,7 @@
-import React from 'react';
-import { Form, Input } from 'antd';
-import { FormItemProps } from 'antd/es/form';
-import { InputProps } from 'antd/es/input';
+import { FormItemProps, InputProps, Form, Input } from 'antd/es';
 import TextArea from 'antd/es/input/TextArea';
+import React from 'react';
+
 
 interface InputBoxProps extends FormItemProps {
   setIsButtonDisabled?: (disabled: boolean) => void; // Function to setIsButtonDisabled

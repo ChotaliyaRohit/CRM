@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Dropdown, Typography, Badge, Button, Form, message } from 'antd/es';
-import type { FormProps, MenuProps } from 'antd/es';
+import { Dropdown, Typography, Badge, Button, Form, message, FormProps } from 'antd/es';
 import { SmileOutlined } from '@ant-design/icons';
 import { usePathname, useRouter } from 'next/navigation';
 
