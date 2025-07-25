@@ -1,14 +1,14 @@
 'use client'
 
-import { Table } from 'antd/es'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { ColumnsType, TableProps } from 'antd/es/table'
 
 
 import { usePathname } from 'next/navigation'
 import Loader from '../loader/Loader'
 import { setSearchText, reduxSliceData, pagination } from '@/redux/features/reduxData'
+import { TableProps, Table } from 'antd/es'
+import { ColumnsType } from 'antd/es/table'
 interface TableComponentProps<T> {
   columns: ColumnsType<T>
   data: any

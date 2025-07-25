@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-
+import React, { useState } from 'react';
 import { SPACE_REGEXP } from '@/utils/regExp';
 import { FormItemProps, SelectProps, Form, Select } from 'antd/es';
 

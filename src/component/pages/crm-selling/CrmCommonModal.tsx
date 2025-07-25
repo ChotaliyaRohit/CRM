@@ -1,10 +1,9 @@
 'use client';
 
 import React, { FC } from 'react';
-import { Button, Form, Modal } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { addCloseModal, reduxSliceData } from '@/redux/features/reduxData';
-import type { FormInstance } from 'antd/es/form';
+import { FormInstance, Modal, Form, Button } from 'antd/es';
 
 
 interface CommonModalProps {

@@ -1,8 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import type { FormProps } from 'antd/es'
-import { Button, Carousel, Form, message } from 'antd/es'
 import InputBox from '@/component/commons/commonInput/Input'
 import useFetchData from '@/utils/api/customFetchData'
 import { getCookie, isResetTokenAvailable, setCookie } from '@/utils/functions/commonFunction'
@@ -15,6 +13,7 @@ import ResetPassword from '@/component/auth/ResetPassword';
 import Loader from '@/component/commons/loader/Loader';
 import service from '@/component/commons/service/service'
 import { addOpenModal, addCloseModal } from '@/redux/features/reduxData'
+import { FormProps, message, Form, Carousel, Button } from 'antd/es'
 // import unit1 from '../../../../public/images/login_images/Unit1.jpg'
 // import unit2 from '../../../../public/images/login_images/Unit2.jpg'
 // import unit3 from '../../../../public/images/login_images/Unit3.jpg'

@@ -3,11 +3,7 @@ import { Button, Drawer, Flex, Form } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';
-import useIdStore from '@/hooks/useIdStore';
-import useFetchData from '@/utils/api/customFetchData';
-import { unset } from 'lodash';
 import Loader from '@/component/commons/loader/Loader';
-import { Loading3QuartersOutlined } from '@ant-design/icons';
 import { usePathname } from 'next/navigation';
 import { rolePermiListArray } from '@/utils/functions/commonFunction';
 import { reduxSliceData, addCloseModal, closeModal, setActiveKey } from '@/redux/features/reduxData';

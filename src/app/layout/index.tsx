@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import Sidebar from './sidebar/sidebar';
 import Header from './header/header';
 import LoginPage from '../(auth)/login/page';
-import RegisterPage from '../(auth)/register/page';
+// import RegisterPage from '../(auth)/register/page';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Cookies from 'js-cookie';
 import { useDispatch, useSelector } from 'react-redux';
@@ -141,10 +141,10 @@ const MainLayout = ({ children }: any) => {
   if (pathname === '/login') {
     return <LoginPage />;
   }
-  if (pathname === '/register') {
-    return <RegisterPage />;
+  // if (pathname === '/register') {
+  //   return <RegisterPage />;
 
-  }
+  // }
   if (pathname.startsWith('/reset-password')) {
     return <ResetPassword />;
   }

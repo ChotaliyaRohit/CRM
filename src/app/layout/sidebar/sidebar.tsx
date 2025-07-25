@@ -1,10 +1,8 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
-import { debounce } from 'lodash';
+import React, { useEffect, useState } from 'react';
 import { SearchOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import './sidebar.scss';
-import { Input, MenuProps, Typography, Button, Layout, Menu } from 'antd/es';
 import Image from 'next/image';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
@@ -18,6 +16,7 @@ import useFetchData from '@/utils/api/customFetchData';
 import sidebarMenuArray from './sidebarMenuArray';
 import service from '@/component/commons/service/service';
 import { addCloseModal, pagination, reduxSliceData } from '@/redux/features/reduxData';
+import { Layout, Typography, Input, Menu, Button } from 'antd/es';
 
 
 const { Sider } = Layout;
