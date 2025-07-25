@@ -1,0 +1,593 @@
+import dayjs from "dayjs";
+export const OPPORTUNITY_DATA = Array.from({ length: 20 }, (_, i) => ({
+    id: i + 1,
+    key: `${i + 1}`,
+    leadId: `LEAD-${1000 + i}`,
+    status: i % 2 === 0 ? 'Active' : 'Inactive',
+    jobTitle: i % 3 === 0 ? 'Software Engineer' : 'Product Manager',
+    organizationName: ['ABC Company', 'TechCorp', 'Retailify'][i % 3],
+    leadTitle: `Lead for Project ${i + 1}`,
+    name: `User ${i + 1}`,
+    age: 22 + (i % 15),
+    annualRevenue: 1000000 * (i + 1),
+    territory: ['North', 'South', 'East', 'West'][i % 4],
+    noOfEmployees: 10 + i * 5,
+    industry: ['tech', 'retail', 'manufacturing'][i % 3],
+    city: ['New York', 'Los Angeles', 'Chicago', 'Houston'][i % 4],
+}));
+
+
+export const DUMMY_OPPORTUNITY_ITEMS = Array.from({ length: 10 }, (_, i) => {
+    const qty = Math.floor(Math.random() * 500 + 1);
+    const rate = parseFloat((Math.random() * 500 + 100).toFixed(2));
+    return {
+        key: `${i + 1}`,
+        no: `${i + 1}`,
+        itemCode: `ITEM-${2025}-${(i + 1).toString().padStart(4, '0')}`,
+        qty,
+        rateINR: rate,
+        amountINR: parseFloat((qty * rate).toFixed(2)),
+    };
+});
+
+
+// DUMMY_PROSPECT_ITEMS
+export const DUMMY_PROSPECT_ITEMS = Array.from({ length: 15 }, (_, i) => ({
+    key: `PR${(i + 1).toString().padStart(3, '0')}`,
+    id: `PR${(i + 1).toString().padStart(3, '0')}`,
+    companyName: `Company ${i + 1}`,
+    industry: ['Technology', 'Manufacturing', 'Retail', 'Finance', 'Healthcare'][i % 5],
+    territory: ['North America', 'Europe', 'Asia', 'South America', 'Africa'][i % 5],
+    filter: ['Active', 'New', 'Qualified', 'Contacted'][i % 4],
+    createdOn: `2023-${(i % 12 + 1).toString().padStart(2, '0')}-15`,
+    status: ['Active', 'New', 'Qualified', 'Contacted'][i % 4],
+    owner: ['Alice Johnson', 'Bob Williams', 'Charlie Brown', 'Diana Prince', 'Eve Adams'][i % 5],
+}));
+
+// DUMMY_PROSPECT_LEADS (for the Leads tab in Prospect details)
+export const DUMMY_PROSPECT_LEADS = Array.from({ length: 10 }, (_, i) => ({
+    key: `L${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    leadName: `Lead ${i + 1}`,
+    email: `lead${i + 1}@example.com`,
+    mobileNo: `90000${(1000 + i).toString()}`,
+    leadOwner: ['Alice Johnson', 'Bob Williams'][i % 2],
+    status: ['New Lead', 'Contacted', 'Qualified'][i % 3],
+}));
+
+
+// DUMMY_PROSPECT_OPPORTUNITIES (for the Opportunities tab in Prospect details)
+export const DUMMY_PROSPECT_OPPORTUNITIES = Array.from({ length: 10 }, (_, i) => ({
+    key: `OPP${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    opportunity: `Opportunity ${i + 1}`,
+    amount: `$${(10000 * (i + 1)).toLocaleString()}`,
+    stage: ['Discovery', 'Proposal', 'Negotiation', 'Closed Won'][i % 4],
+    dealOwner: ['Alice Johnson', 'Bob Williams'][i % 2],
+    probability: `${40 + i * 5}%`,
+    closing: `2024-${((i % 12) + 1).toString().padStart(2, '0')}-30`,
+}));
+
+export const DUMMY_LEAD_LISTING_DATA = Array.from({ length: 20 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: i + 1,
+    leadId: `LEAD-${1000 + i}`,
+    name: `User ${i + 1}`,
+    status: i % 2 === 0 ? 'Active' : 'Inactive',
+    jobTitle: i % 2 === 0 ? 'Software Engineer' : 'Product Manager',
+    leadTitle: `Lead for Project ${i + 1}`,
+    organizationName: i % 3 === 0 ? 'TechCorp' : i % 3 === 1 ? 'Retailify' : 'BuildSmart',
+    age: 25 + (i % 10),
+    annualRevenue: 1_000_000 * (i + 1),
+    territory: ['North', 'South', 'East', 'West'][i % 4],
+    noOfEmployees: 10 + (i % 5) * 10,
+    industry: ['Tech', 'Retail', 'Manufacturing', 'Finance'][i % 4],
+    city: ['New York', 'Los Angeles', 'Chicago', 'Houston'][i % 4],
+}));
+
+export const DUMMY_APPOINTMENT_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `APP${(i + 1).toString().padStart(3, '0')}`,
+    scheduledTime: dayjs().add(i, 'day').hour(10 + i).minute(30), // Future times
+    status: ['Scheduled', 'Completed', 'Cancelled', 'Rescheduled'][i % 4],
+    customerName: `Customer ${i + 1}`,
+    email: `customer${i + 1}@example.com`,
+    appointmentWith: ['Sales Team', 'Support Team', 'Management'][i % 3],
+    lastUpdated: dayjs().add(i, 'day').hour(10 + i).minute(30), // Future times
+}));
+
+// DUMMY_CONTRACT_ITEMS (for the listing page)
+export const DUMMY_CONTRACT_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CON${(i + 1).toString().padStart(3, '0')}`,
+    id: `CON${(i + 1).toString().padStart(3, '0')}`,
+    partyName: `Party Name ${i + 1}`,
+    documentName: `Document ${i + 1} for Party ${i + 1}`,
+    status: ['Active', 'Expired', 'Draft', 'Signed'][i % 4],
+    fulfillmentStatus: ['Fulfilled', 'Partially Fulfilled', 'Pending'][i % 3],
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`,
+    assignedTo: `User ${i % 3 + 1}`
+}));
+
+// DUMMY_FULFILLMENT_TERMS (for the nested table in Contract details)
+export const DUMMY_FULFILLMENT_TERMS = Array.from({ length: 3 }, (_, i) => ({
+    key: `FT${(i + 1)}`,
+    no: i + 1,
+    fulfilled: i % 2 === 0, // Alternating true/false
+    requirement: `Requirement for term ${i + 1}`,
+    notes: `Notes for term ${i + 1}.`
+}));
+
+export const DUMMY_CONTACT_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `CON00${i + 1}`,
+    fullName: `Contact Person ${i + 1}`,
+    emailAddress: `contact${i + 1}@example.com`,
+    status: i % 2 === 0 ? 'Active' : 'Inactive',
+    phone: `98765${String(10000 + i * 1111).slice(-5)}`
+}));
+export const DUMMY_EMAIL_IDS = Array.from({ length: 2 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    email: i === 0 ? 'ayushi@example.com' : 'sam@mailinator.com',
+    isPrimary: i === 0 // First one is primary
+}));
+export const DUMMY_LINK_REFERENCES = Array.from({ length: 2 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    linkDocumentType: `Document Type ${i + 1}`,
+    linkName: `Link Name ${i + 1}`,
+    linkTitle: `Link Title ${i + 1}`
+}));
+
+export const DUMMY_LEAD_SOURCE_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `LS00${i + 1}`,
+    sourceName: `Source ${i + 1}`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+
+export const DUMMY_SALES_STAGE_ITEMS = Array.from({ length: 8 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `SS00${i + 1}`,
+    stageName: `Stage ${i + 1}`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+
+export const DUMMY_OPPORTUNITY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    name: `Opportunity Type ${i + 1}`,
+    description: `Description for opportunity type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_LEAD_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    name: `Lead Type ${i + 1}`,
+    description: `Description for lead type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}));
+export const DUMMY_LEAD_STATUS_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    name: `Lead Status ${i + 1}`,
+    status: i % 2 === 0 ? 'Active' : 'Inactive',
+    description: `Description for lead status ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}));
+export const DUMMY_INDUSTRY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    name: `Industry Type ${i + 1}`,
+    description: `Description for industry type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_MARKET_SEGMENT_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `MS00${i + 1}`,
+    segmentName: `Market Segment ${i + 1}`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+// src/dummyData.ts
+
+// DUMMY_CAMPAIGN_ITEMS (for the listing page)
+export const DUMMY_CAMPAIGN_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    id: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    campaignName: `Campaign ${i + 1}`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_EMAIL_CAMPAIGN_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    id: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    campaignName: `Campaign ${i + 1}`,
+    recipient: `Customer ${i + 1}`,
+    emailCampaignFor: ['Sales Team', 'Support Team', 'Management'][i % 3],
+    startDate: dayjs().add(i, 'day').hour(10 + i).minute(30), // Future times
+}))
+
+export const DUMMY_CAMPAIGN_SCHEDULES = Array.from({ length: 3 }, (_, i) => ({
+    key: `SCH${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    emailTemplate: ['Welcome Email', 'Follow-up Email', 'Discount Offer'][i],
+    sendAfterDays: [0, 3, 7][i]
+}))
+// src/dummyData.ts
+
+// DUMMY_NEWSLETTER_ITEMS (for the listing page)
+export const DUMMY_NEWSLETTER_ITEMS = [
+    { key: '1', id: 'NL001', subject: 'Monthly Update - June 2024', senderEmail: 'info@company.com', audience: 'All Subscribers', lastUpdated: '1d' },
+    { key: '2', id: 'NL002', subject: 'Special Offer This Week!', senderEmail: 'sales@company.com', audience: 'Customers', lastUpdated: '3d' },
+    { key: '3', id: 'NL003', subject: 'Product News Digest', senderEmail: 'news@company.com', audience: 'Leads & Prospects', lastUpdated: '1w' },
+];
+
+// DUMMY_NEWSLETTER_AUDIENCE (for the nested table in Newsletter details)
+export const DUMMY_NEWSLETTER_AUDIENCE = [
+    { key: 'AUD001', no: 1, emailGroup: 'All Customers', totalSubscribers: 1500 },
+    { key: 'AUD002', no: 2, emailGroup: 'Website Leads', totalSubscribers: 500 },
+];
+
+// DUMMY_NEWSLETTER_ATTACHMENTS (for the nested table in Newsletter details)
+export const DUMMY_NEWSLETTER_ATTACHMENTS = [
+    { key: 'ATT001', no: 1, attachmentName: 'Product_Catalog_2024.pdf' },
+    { key: 'ATT002', no: 2, attachmentName: 'Whitepaper_Q2_2024.docx' },
+];
+// src/dummyData.ts
+
+// DUMMY_CONTRACT_TEMPLATE_ITEMS (for the listing page)
+export const DUMMY_CONTRACT_TEMPLATE_ITEMS = [
+    { key: '1', id: 'CTPL001', title: 'Standard Sales Contract V1', lastUpdated: '5d' },
+    { key: '2', id: 'CTPL002', title: 'Service Level Agreement (SLA) Base', lastUpdated: '2d' },
+    { key: '3', id: 'CTPL003', title: 'NDA Template - General', lastUpdated: '1w' },
+    { key: '4', id: 'CTPL004', title: 'Partnership Agreement Draft', lastUpdated: '3d' },
+];
+
+// DUMMY_TEMPLATE_FULFILLMENT_TERMS (for the nested table in Contract Template details)
+export const DUMMY_TEMPLATE_FULFILLMENT_TERMS = [
+    { key: 'TFT001', no: 1, fulfilled: false, notes: 'Client signature required.' },
+    { key: 'TFT002', no: 2, fulfilled: true, notes: 'Internal approval completed.' },
+];
+// src/dummyData.ts
+
+// DUMMY_CUSTOMER_ITEMS (for the listing page)
+export const DUMMY_CUSTOMER_ITEMS = [
+    { key: '1', id: 'CUST001', customerName: 'Smart Innovations Inc.', customerGroup: 'Enterprise', territory: 'North America', lastUpdated: '1w' },
+    { key: '2', id: 'CUST002', customerName: 'Tech Solutions LLC', customerGroup: 'SMB', territory: 'Europe', lastUpdated: '3d' },
+    { key: '3', id: 'CUST003', customerName: 'Global Manufacturing Co.', customerGroup: 'Enterprise', territory: 'Asia', lastUpdated: '2w' },
+];
+
+// DUMMY_CUSTOMER_CREDIT_LIMITS (for Credit Limit & Payment Terms table)
+export const DUMMY_CUSTOMER_CREDIT_LIMITS = [
+    { key: 'CL001', no: 1, company: 'Smart', creditLimit: 50000, bypassCreditLimitCheck: false },
+    { key: 'CL002', no: 2, company: 'Global', creditLimit: 100000, bypassCreditLimitCheck: true },
+];
+
+// DUMMY_CUSTOMER_DEFAULT_ACCOUNTS (for Default Accounts table)
+export const DUMMY_CUSTOMER_DEFAULT_ACCOUNTS = [
+    { key: 'DA001', no: 1, company: 'Smart', defaultAccount: 'Sales - Default' },
+    { key: 'DA002', no: 2, company: 'Global', defaultAccount: 'Services - Default' },
+];
+
+// DUMMY_CUSTOMER_SALES_TEAM (for Sales Team table)
+export const DUMMY_CUSTOMER_SALES_TEAM = [
+    { key: 'ST001', no: 1, salesPerson: 'John Doe', contribution: 0.50, netTotal: 50000, commissionRate: 0.05, incentives: 2500 },
+    { key: 'ST002', no: 2, salesPerson: 'Jane Smith', contribution: 0.30, netTotal: 30000, commissionRate: 0.03, incentives: 900 },
+];
+
+// DUMMY_CUSTOMER_PORTAL_USERS (for Customer Portal Users table)
+export const DUMMY_CUSTOMER_PORTAL_USERS = [
+    { key: 'PU001', no: 1, user: 'portaluser1@example.com' },
+    { key: 'PU002', no: 2, user: 'portaluser2@example.com' },
+];
+export const DUMMY_CUSTOMER_CREDIT_LIMIT = [
+    { key: 'CL1', no: 1, company: 'Smart', creditLimit: '0.00', bypassCreditCheck: false },
+    { key: 'CL2', no: 2, company: 'Smart', creditLimit: '0.00', bypassCreditCheck: false },
+];
+
+
+// DUMMY_QUOTATION_ITEMS (for the listing page)
+export const DUMMY_QUOTATION_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `QUO${(i + 1).toString().padStart(3, '0')}`,
+    id: `QUO${(i + 1).toString().padStart(3, '0')}`,
+    title: `Quotation ${i + 1}`,
+    quotationTo: `Customer ${i + 1}`,
+    party: `Party ${i + 1}`,
+    date: `2024-06-${(i + 1).toString().padStart(2, '0')}`,
+    orderType: `Order Type ${i + 1}`,
+    lastUpdated: `2d`
+}))
+
+
+export const DUMMY_QUOTATION_PRODUCTS = Array.from({ length: 12 }, (_, i) => ({
+    key: `QP${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    itemCode: ['WEB-BASIC', 'CMS-PRO'][i % 2],
+    quantity: 1,
+    rate: [27000, 46000][i % 2],
+    amount: [27000, 46000][i % 2],
+}))
+
+
+export const DUMMY_QUOTATION_TAXES_CHARGES = Array.from({ length: 12 }, (_, i) => ({
+    key: `QTC${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    type: ['Sales Tax', 'Shipping Charges'][i % 2],
+    accountHead: ['GST Payable', 'Shipping Charges'][i % 2],
+    taxRate: [0.18, 0.10][i % 2],
+    amount: [12000, 10000][i % 2],
+    total: [14160, 11000][i % 2],
+}))
+
+
+export const DUMMY_QUOTATION_PAYMENT_SCHEDULE = Array.from({ length: 12 }, (_, i) => ({
+    key: `QPS${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    paymentTerm: ['Advance', 'Completion'][i % 2],
+    description: ['50% upfront', 'Remaining 50% on completion'][i % 2],
+    dueDate: ['2024-06-20', '2024-07-15'][i % 2],
+    invoicePortion: [0.50, 0.50][i % 2],
+    paymentAmount: [36500, 36500][i % 2],
+}))
+
+export const DUMMY_SALES_ORDER_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+
+    key: `SO${(i + 1).toString().padStart(3, '0')}`,
+    id: `SO${(i + 1).toString().padStart(3, '0')}`,
+    customer: `Customer ${i + 1}`,
+    customerName: `Smart Innovations Inc.`,
+    date: `2024-06-${(i + 1).toString().padStart(2, '0')}`,
+    deliveryStatus: `To Deliver`,
+    billingStatus: `To Bill`,
+    lastUpdated: `1d`
+}))
+
+export const DUMMY_SALES_ORDER_PRODUCTS = Array.from({ length: 12 }, (_, i) => ({
+    key: `SOP${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    itemCode: ['ITEM-001', 'ITEM-002'][i % 2],
+    deliveryDate: ['2024-06-20', '2024-06-22'][i % 2],
+    quantity: [10, 5][i % 2],
+    rate: [100, 250][i % 2],
+    amount: [1000, 1250][i % 2],
+}))
+
+export const DUMMY_SALES_ORDER_TAXES_CHARGES = Array.from({ length: 12 }, (_, i) => ({
+    key: `SOTC${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    type: ['Sales Tax', 'Shipping Charges'][i % 2],
+    accountHead: ['GST Payable', 'Shipping Charges'][i % 2],
+    taxRate: [0.05, 0.10][i % 2],
+    amount: [50, 100][i % 2],
+    total: [1050, 1100][i % 2],
+}))
+
+export const DUMMY_SALES_ORDER_PAYMENT_SCHEDULE = Array.from({ length: 12 }, (_, i) => ({
+    key: `SOPS${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    paymentTerm: ['Advance', 'Completion'][i % 2],
+    description: ['50% upfront', 'Remaining 50% on completion'][i % 2],
+    dueDate: ['2024-06-20', '2024-07-15'][i % 2],
+    invoicePortion: [0.50, 0.50][i % 2],
+    paymentAmount: [1125, 1125][i % 2],
+}))
+
+export const DUMMY_SALES_ORDER_SALES_TEAM = Array.from({ length: 12 }, (_, i) => ({
+    key: `SOST${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    salesPerson: 'John Doe',
+    contribution: 0.7,
+    netTotal: 1575,
+    commissionRate: 0.05,
+    incentives: 78.75
+}))
+// src/dummyData.ts
+
+// --- Sales Partner Dummy Data ---
+export const DUMMY_SALES_PARTNER_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SP${(i + 1).toString().padStart(3, '0')}`,
+    id: `SP${(i + 1).toString().padStart(3, '0')}`,
+    title: `Sales Partner ${i + 1}`,
+    customer: `Customer ${i + 1}`,
+    company: `Company ${i + 1}`,
+    status: ['Active', 'Inactive'][i % 2],
+    lastUpdated: `1d`
+}))
+
+
+
+export const DUMMY_SALES_PARTNER_TARGETS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPT${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    itemGroup: ['Electronics', 'Software'][i % 2],
+    fiscalYear: '2024',
+    targetQty: [100, 50][i % 2],
+    targetAmount: [500000, 750000][i % 2],
+    targetDistribution: [0.60, 0.40][i % 2],
+}))
+
+
+// --- Sales Person Dummy Data ---
+export const DUMMY_SALES_PERSON_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPR${(i + 1).toString().padStart(3, '0')}`,
+    id: `SPR${(i + 1).toString().padStart(3, '0')}`,
+    status: ['Enabled', 'Disabled'][i % 2],
+    salesPersonName: `Sales Person ${i + 1}`,
+    parentSalesPerson: ['John Doe', 'Alice Johnson'][i % 2],
+    isGroup: i % 2 === 0,
+    lastUpdated: `1d`
+
+}))
+
+
+export const DUMMY_SALES_PERSON_TARGETS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPRT${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    itemGroup: ['Electronics', 'Services'][i % 2],
+    fiscalYear: '2024',
+    targetQty: [200, 10][i % 2],
+    targetAmount: [1000000, 250000][i % 2],
+    targetDistribution: [0.75, 0.25][i % 2],
+}))
+// src/dummyData.ts
+
+// DUMMY_DEALER_ITEMS (for the listing page)
+export const DUMMY_DEALER_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `DLR${(i + 1).toString().padStart(3, '0')}`,
+    id: `DLR${(i + 1).toString().padStart(3, '0')}`,
+    dealerName: `Dealer ${i + 1}`,
+    dealerGroup: ['Premium', 'Standard'][i % 2],
+    territory: ['South India', 'West India'][i % 2],
+    lastUpdated: `1w`
+}))
+//  [
+// { key: '1', id: 'DLR001', dealerName: 'AutoCorp Dealers', dealerGroup: 'Premium', territory: 'South India', lastUpdated: '1w' },
+// { key: '2', id: 'DLR002', dealerName: 'City Motors Hub', dealerGroup: 'Standard', territory: 'West India', lastUpdated: '3d' },
+// { key: '3', id: 'DLR003', dealerName: 'East Coast Autos', dealerGroup: 'Premium', territory: 'East India', lastUpdated: '2w' },
+// ];
+
+// DUMMY_DEALER_CREDIT_LIMITS (for Credit Limit & Payment Terms table in Accounting tab)
+export const DUMMY_DEALER_CREDIT_LIMITS = Array.from({ length: 12 }, (_, i) => ({
+    key: `DCL${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    company: ['AutoCorp', 'City Motors'][i % 2],
+    creditLimit: [75000, 120000][i % 2],
+    bypassCreditLimitCheck: [false, true][i % 2],
+}))
+// [
+// { key: 'DCL001', no: 1, company: 'AutoCorp', creditLimit: 75000, bypassCreditLimitCheck: false },
+// { key: 'DCL002', no: 2, company: 'City Motors', creditLimit: 120000, bypassCreditLimitCheck: true },
+// ];
+
+// DUMMY_DEALER_DEFAULT_ACCOUNTS (for Default Accounts table in Accounting tab)
+export const DUMMY_DEALER_DEFAULT_ACCOUNTS = Array.from({ length: 12 }, (_, i) => ({
+    key: `DDA${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    company: ['AutoCorp', 'City Motors'][i % 2],
+    defaultAccount: ['Dealer - Sales Default', 'Dealer - Service Default'][i % 2],
+}))
+//  [
+// { key: 'DDA001', no: 1, company: 'AutoCorp', defaultAccount: 'Dealer - Sales Default' },
+// { key: 'DDA002', no: 2, company: 'City Motors', defaultAccount: 'Dealer - Service Default' },
+// ];
+
+// DUMMY_DEALER_SALES_TEAM (for Sales Team table in Sales Team tab)
+export const DUMMY_DEALER_SALES_TEAM = Array.from({ length: 12 }, (_, i) => ({
+    key: `DST${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    salesPerson: ['Ravi Kumar', 'Priya Sharma'][i % 2],
+    contribution: [0.60, 0.40][i % 2],
+    netTotal: [60000, 40000][i % 2],
+    commissionRate: [0.04, 0.035][i % 2],
+    incentives: [2400, 1400][i % 2],
+}))
+//  [
+// { key: 'DST001', no: 1, salesPerson: 'Ravi Kumar', contribution: 0.60, netTotal: 60000, commissionRate: 0.04, incentives: 2400 },
+// { key: 'DST002', no: 2, salesPerson: 'Priya Sharma', contribution: 0.40, netTotal: 40000, commissionRate: 0.035, incentives: 1400 },
+// ];
+
+// DUMMY_DEALER_PORTAL_USERS (for Dealer Portal Users table in Portal Users tab)
+export const DUMMY_DEALER_PORTAL_USERS = Array.from({ length: 12 }, (_, i) => ({
+    key: `DPU${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    user: ['dealeruser1@example.com', 'dealeruser2@example.com'][i % 2],
+}))
+// src/dummyData.ts
+
+// DUMMY_TERRITORY_ITEMS (for the listing page)
+export const DUMMY_TERRITORY_ITEMS = Array.from({ length: 12 }, (_, i) => ({
+    key: `TR${(i + 1).toString().padStart(3, '0')}`,
+    id: `TR${(i + 1).toString().padStart(3, '0')}`,
+    territoryName: `Territory ${i + 1}`,
+    parentTerritory: ['All Territories', 'North Region'][i % 2],
+    isGroup: [false, true][i % 2],
+    territoryManager: ['Manager A', 'Manager B'][i % 2],
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+
+export const DUMMY_TERRITORY_TARGETS = Array.from({ length: 12 }, (_, i) => ({
+    key: `TT${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    itemGroup: ['Electronics', 'Home Appliances'][i % 2],
+    fiscalYear: '2024',
+    targetQty: [500, 200][i % 2],
+    targetAmount: [1000000, 750000][i % 2],
+    targetDistribution: [0.50, 0.25][i % 2],
+}))
+export const DUMMY_EMAIL_GROUP_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    id: `CAMP${(i + 1).toString().padStart(3, '0')}`,
+    groupName: `Campaign ${i + 1}`,
+    recipient: `Customer ${i + 1}`,
+    emailGroupFor: ['Sales Team', 'Support Team', 'Management'][i % 3],
+    startDate: dayjs().add(i, 'day').hour(10 + i).minute(30), // Future times
+}))
+
+export const DUMMY_CUSTOMER_GROUP_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CG${(i + 1).toString().padStart(3, '0')}`,
+    id: `CG${(i + 1).toString().padStart(3, '0')}`,
+    customerGroupName: `Customer Group ${i + 1}`,
+    parentCustomerGroup: ['All Customer Groups', 'Government'][i % 2],
+    isGroup: [false, true][i % 2],
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS = Array.from({ length: 10 }, (_, i) => ({
+    key: `CGCL${(i + 1).toString().padStart(3, '0')}`,
+    no: i + 1,
+    company: ['Company A', 'Company B'][i % 2],
+    creditLimit: [50000, 100000][i % 2],
+    bypassCreditLimitCheck: [false, true][i % 2],
+}))
+
+export const DUMMY_ROLLER_TYPE_ITEMS = Array.from({ length: 13 }, (_, i) => ({
+    key: `${i + 1}`,
+    srNo: i + 1,
+    code: `RT00${i + 1}`,
+    name: `Roller Type ${i + 1}`,
+    description: `Description for Roller Type ${i + 1}`,
+    active: [true, false][i % 2],
+}))
+
+export const DUMMY_MATERIAL_GRADE_ITEMS = Array.from({ length: 3 }, (_, i) => ({
+    key: `${i + 1}`,
+    srNo: i + 1,
+    materialGradeId: `MG00${i + 1}`,
+    gradeName: `EN${i + 8}`,
+    description: `General purpose steel for shafts and axles.`,
+}))
+
+export const DUMMY_CUSTOMER_MASTER_ITEMS = Array.from({ length: 3 }, (_, i) => ({
+    key: `${i + 1}`,
+    srNo: i + 1,
+    name: `Customer ${i + 1}`,
+    gstin: `GSTIN${i + 1}`,
+    address: `Address ${i + 1}`,
+    contactPerson: `Contact Person ${i + 1}`,
+    emailId: `customer${i + 1}@example.com`,
+    phoneNumber: `123456789${i + 1}`,
+    customerType: ['Domestic', 'OEM', 'Export'][i % 3],
+    colorCode: ['Green', 'Red', 'Blue'][i % 3],
+}))
+
+export const DUMMY_DEPARTMENT_MASTER_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    srNo: i + 1,
+    departmentName: `Department ${i + 1}`,
+    departmentCode: `D${(i + 1).toString().padStart(2, '0')}`,
+    hodSupervisor: `HOD${(i + 1).toString().padStart(2, '0')}`,
+    departmentChecker: `Checker${(i + 1).toString().padStart(2, '0')}`,
+}))
+// src/dummyData.ts
+
+// --- Raw Material Specification Dummy Data ---
+export const DUMMY_RAW_MATERIAL_SPECIFICATION_ITEMS = [
+    { key: '1', srNo: 1, itemCode: 'TP-08-S2100-SKF', customerName: 'John', supplier: 'By Customer', materialGrade: 'EN8', returnRemainingMaterial: true, returnScrapMaterial: false },
+    { key: '2', srNo: 2, itemCode: 'TP-08-S2100-SKF', customerName: 'Mark', supplier: 'Approved Supplier', materialGrade: 'EN10', returnRemainingMaterial: false, returnScrapMaterial: true },
+    { key: '3', srNo: 3, itemCode: 'TP-09-A3000-XYZ', customerName: 'Jane', supplier: 'Vendor A', materialGrade: 'SS304', returnRemainingMaterial: true, returnScrapMaterial: true },
+];
+
+// --- Input Material Attributes Dummy Data ---
+export const DUMMY_INPUT_MATERIAL_ATTRIBUTES_ITEMS = [
+    { key: '1', srNo: 1, inputMaterial: 'Steel Coil', primaryAttribute: 'Coil Id', additionalAttribute1: 'Heat No', additionalAttribute2: 'Wire Size', additionalAttribute3: 'Coil Weight' },
+    { key: '2', srNo: 2, inputMaterial: 'Steel Sheet', primaryAttribute: 'Sheet ID', additionalAttribute1: 'Sheet thickness', additionalAttribute2: 'Surface condition', additionalAttribute3: 'Temper' },
+    { key: '3', srNo: 3, inputMaterial: 'Aluminum Bar', primaryAttribute: 'Bar Length', additionalAttribute1: 'Diameter', additionalAttribute2: 'Alloy Type', additionalAttribute3: 'Finish' },
+];

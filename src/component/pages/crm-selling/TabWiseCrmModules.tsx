@@ -1,0 +1,552 @@
+// src/component/pages/TabWiseCrmModules.tsx
+import { OpportunityItemColumns } from "@/component/columns/crm-selling/OpportunityItemColumns";
+import { ProspectLeadColumns, ProspectOpportunityColumns } from "@/component/columns/crm-selling/ProspectColumn";
+import CommonFormForTab from "@/component/commons/commonForm/CommonFormForTab";
+import FilterModal from "@/component/commons/modal/FilterModal";
+import CommonTableComponent from "@/component/commons/tableComponent/CommonTableComponent";
+import AppointmentDetailsForm from "@/component/forms/crm-selling/AppointmentDetailsForm";
+import CampaignDetailsForm from "@/component/forms/crm-selling/CampaignDetailsForm";
+import ContractTemplateDetailsForm from "@/component/forms/crm-selling/ContractTemplateDetailsForm";
+import EmailCampaignDetailsForm from "@/component/forms/crm-selling/EmailCampaignDetailsForm";
+import LeadForm from "@/component/forms/crm-selling/LeadForm";
+import NewsletterDetailsForm from "@/component/forms/crm-selling/NewsletterDetailsForm";
+import OpportunityContactForm from "@/component/forms/crm-selling/OpportunityContactForm";
+import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
+import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
+import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
+import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS } from "@/dummyData";
+import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
+import { COMMON_TEXTS, MODULES } from "@/utils/enums";
+import { Form, message, Tabs } from "antd/es";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import CustomerDetailsBasicForm from "@/component/forms/crm-selling/CustomerDetailsBasicForm";
+import CustomerAddressContactForm from "@/component/forms/crm-selling/CustomerAddressContactForm";
+import CustomerTaxForm from "@/component/forms/crm-selling/CustomerTaxForm";
+import CustomerSettingsForm from "@/component/forms/crm-selling/CustomerSettingsForm";
+import CustomerAccountingForm from "@/component/forms/crm-selling/CustomerAccountingForm";
+import CustomerSalesTeamForm from "@/component/forms/crm-selling/CustomerSalesTeamForm";
+import { PortalUserColumns } from "@/component/columns/crm-selling/CustomerColumns";
+import { CustomerPortalUserColumns } from "@/component/columns/crm-selling/CustomerPortalUserColumns";
+import QuotationAddressContactForm from "@/component/forms/crm-selling/QuotationAddressContactForm";
+import QuotationDetailsForm from "@/component/forms/crm-selling/QuotationDetailsForm";
+import QuotationMoreInfoForm from "@/component/forms/crm-selling/QuotationMoreInfoForm";
+import QuotationTermsForm from "@/component/forms/crm-selling/QuotationTermsForm";
+import SalesOrderDetailsForm from "@/component/forms/crm-selling/SalesOrderDetailsForm";
+import SalesOrderMoreInfoForm from "@/component/forms/crm-selling/SalesOrderMoreInfoForm";
+import SalesOrderTermsForm from "@/component/forms/crm-selling/SalesOrderTermsForm";
+import SalesPartnerDetailsForm from "@/component/forms/crm-selling/SalesPartnerDetailsForm";
+import SalesPersonDetailsForm from "@/component/forms/crm-selling/SalesPersonDetailsForm";
+import DealerAccountingForm from "@/component/forms/crm-selling/DealerAccountingForm";
+import DealerAddressContactForm from "@/component/forms/crm-selling/DealerAddressContactForm";
+import DealerDetailsBasicForm from "@/component/forms/crm-selling/DealerDetailsBasicForm";
+import DealerPortalUsersForm from "@/component/forms/crm-selling/DealerPortalUsersForm";
+import DealerSalesTeamForm from "@/component/forms/crm-selling/DealerSalesTeamForm";
+import DealerSettingsForm from "@/component/forms/crm-selling/DealerSettingsForm";
+import DealerTaxForm from "@/component/forms/crm-selling/DealerTaxForm";
+import ProspectAddressContactForm from "@/component/forms/crm-selling/ProspectAddressContactForm";
+import TerritoryDetailsForm from "@/component/forms/crm-selling/TerritoryDetailsForm";
+import EmailGroupDetailsForm from "@/component/forms/crm-selling/EmailGroupDetailsForm";
+import CustomerGroupDetailsForm from "@/component/forms/crm-selling/CustomerGroupDetailsForm";
+import MaterialGradeDetailsForm from "@/component/forms/crm-selling/MaterialGradeDetailsForm";
+import RollerTypeDetailsForm from "@/component/forms/crm-selling/RollerTypeDetailsForm";
+import CustomerMasterDetailsForm from "@/component/forms/crm-selling/CustomerMasterDetailsForm";
+import DepartmentMasterDetailsForm from "@/component/forms/crm-selling/DepartmentMasterDetailsForm";
+import InputMaterialAttributesDetailsForm from "@/component/forms/crm-selling/InputMaterialAttributesDetailsForm";
+import RawMaterialSpecificationDetailsForm from "@/component/forms/crm-selling/RawMaterialSpecificationDetailsForm";
+import { ShouldOtherTabsDisabled } from "@/utils/functions/ShouldOtherTabsDisabled";
+
+export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
+    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+    const [activeTabKey, setActiveTabKey] = useState<string>(defaultKey);
+    const [leadForm] = Form.useForm();
+    const [opportunityDetailsForm] = Form.useForm();
+    const [opportunityContactForm] = Form.useForm();
+    const [tableForm] = Form.useForm(); // For CrmTableForm modal
+    const [appointmentDetailsForm] = Form.useForm();
+    const [campaignDetailsForm] = Form.useForm();
+    const [emailCampaignDetailsForm] = Form.useForm();
+    // New form instances for Prospect module
+    const [prospectOverviewForm] = Form.useForm();
+    const [prospectAddressContactForm] = Form.useForm();
+    const [newsLetterDetailsForm] = Form.useForm();
+    const [contractTemplateDetailsForm] = Form.useForm();
+    const [customerDetailsForm] = Form.useForm();
+    const [customerAddressContactForm] = Form.useForm();
+    const [customerTaxForm] = Form.useForm();
+    const [customerSettingsForm] = Form.useForm();
+    const [customerAccountingForm] = Form.useForm();
+    const [customerSalesTeamForm] = Form.useForm();
+    const [customerPortalUserForm] = Form.useForm();
+    // NEW: Quotation form instances
+    const [quotationDetailsForm] = Form.useForm();
+    const [quotationAddressContactForm] = Form.useForm();
+    const [quotationTermsForm] = Form.useForm();
+    const [quotationMoreInfoForm] = Form.useForm();
+    // NEW: Quotation local table data states
+    const [quotationItemsData, setQuotationItemsData] = useState<any[]>(DUMMY_QUOTATION_PRODUCTS);
+    const [quotationTaxesAndChargesData, setQuotationTaxesAndChargesData] = useState<any[]>(DUMMY_QUOTATION_TAXES_CHARGES);
+    const [quotationPaymentScheduleData, setQuotationPaymentScheduleData] = useState<any[]>(DUMMY_QUOTATION_PAYMENT_SCHEDULE);
+    // NEW: Sales Order form instances & local table data states
+    const [salesOrderDetailsForm] = Form.useForm();
+    const [salesOrderTermsForm] = Form.useForm();
+    const [salesOrderMoreInfoForm] = Form.useForm();
+    const [salesOrderItemsData, setSalesOrderItemsData] = useState<any[]>(DUMMY_SALES_ORDER_PRODUCTS);
+    const [salesOrderTaxesAndChargesData, setSalesOrderTaxesAndChargesData] = useState<any[]>(DUMMY_SALES_ORDER_TAXES_CHARGES);
+    const [salesOrderPaymentScheduleData, setSalesOrderPaymentScheduleData] = useState<any[]>(DUMMY_SALES_ORDER_PAYMENT_SCHEDULE);
+    const [salesOrderSalesTeamData, setSalesOrderSalesTeamData] = useState<any[]>(DUMMY_SALES_ORDER_SALES_TEAM);
+    // NEW: Sales Partner form instances & local table data states
+    const [salesPartnerDetailsForm] = Form.useForm();
+    const [salesPartnerTargetsData, setSalesPartnerTargetsData] = useState<any[]>(DUMMY_SALES_PARTNER_TARGETS);
+
+    // NEW: Sales Person form instances & local table data states
+    const [salesPersonDetailsForm] = Form.useForm();
+    const [salesPersonTargetsData, setSalesPersonTargetsData] = useState<any[]>(DUMMY_SALES_PERSON_TARGETS);
+    // NEW: Dealer form instances & local table data states
+    const [dealerDetailsBasicForm] = Form.useForm();
+    const [dealerAddressContactForm] = Form.useForm();
+    const [dealerTaxForm] = Form.useForm();
+    const [dealerAccountingForm] = Form.useForm();
+    const [dealerSalesTeamForm] = Form.useForm();
+    const [dealerSettingsForm] = Form.useForm();
+    const [dealerPortalUsersForm] = Form.useForm();
+
+    const [dealerCreditLimitsData, setDealerCreditLimitsData] = useState<any[]>(DUMMY_DEALER_CREDIT_LIMITS);
+    const [dealerDefaultAccountsData, setDealerDefaultAccountsData] = useState<any[]>(DUMMY_DEALER_DEFAULT_ACCOUNTS);
+    const [dealerSalesTeamData, setDealerSalesTeamData] = useState<any[]>(DUMMY_DEALER_SALES_TEAM);
+    const [dealerPortalUsersData, setDealerPortalUsersData] = useState<any[]>(DUMMY_DEALER_PORTAL_USERS);
+    const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
+    const [territoryDetailsForm] = Form.useForm();
+    const [territoryTargetsData, setTerritoryTargetsData] = useState<any[]>(DUMMY_TERRITORY_TARGETS);
+    const [emailGroupForm] = Form.useForm();
+    // NEW: Customer Group form instances & local table data states
+    const [customerGroupDetailsForm] = Form.useForm();
+    const [customerGroupCreditLimitsData, setCustomerGroupCreditLimitsData] = useState<any[]>(DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS);
+    const [rollerTypeDetailsForm] = Form.useForm();
+
+    // NEW: Material Grade form instances
+    const [materialGradeDetailsForm] = Form.useForm();
+    const [customerMasterDetailsForm] = Form.useForm();
+    const [departmentMasterDetailsForm] = Form.useForm();
+    const [rawMaterialSpecificationDetailsForm] = Form.useForm();
+
+    // NEW: Input Material Attributes form instances
+    const [inputMaterialAttributesDetailsForm] = Form.useForm();
+    const dispatch = useDispatch(); // Ensure useDispatch is defined here
+    const formInstancesMap: { [key: string]: any } = {
+        "lead-details": leadForm,
+        "opportunity-details": opportunityDetailsForm,
+        "opportunity-contacts": opportunityContactForm,
+        "prospect-overview": prospectOverviewForm,
+        "prospect-address-contact": prospectAddressContactForm,
+        "appointment-details": appointmentDetailsForm,
+        "campaign-details": campaignDetailsForm,
+        "email-campaign-details": emailCampaignDetailsForm,
+        "newsletter-details": newsLetterDetailsForm,
+        'contract-template-details': contractTemplateDetailsForm,
+        "customer-details": customerDetailsForm, // NEW: Add customerDetailsForm
+        "customer-address-contact": customerAddressContactForm, // NEW: Add customerAddressContactForm
+        "customer-tax": customerTaxForm, // NEW: Add customerTaxForm
+        "customer-settings": customerSettingsForm, // NEW: Add customerSettingsForm
+        "customer-accounting": customerAccountingForm, // NEW: Add customerAccountingForm
+        "customer-sales-team": customerSalesTeamForm, // NEW: Add customerSalesTeamForm
+        // "customer-portal-users": customerPortalUserForm, // NEW: Add customerPortalUserForm
+        "quotation-details": quotationDetailsForm,
+        "quotation-address-contact": quotationAddressContactForm,
+        "quotation-terms": quotationTermsForm,
+        "quotation-more-info": quotationMoreInfoForm,
+        "sales-order-details": salesOrderDetailsForm,
+        "sales-order-terms": salesOrderTermsForm,
+        "sales-order-more-info": salesOrderMoreInfoForm,
+        "sales-partner-details": salesPartnerDetailsForm, // NEW
+        "sales-person-details": salesPersonDetailsForm,
+        "dealer-details": dealerDetailsBasicForm,
+        "dealer-address-contact": dealerAddressContactForm,
+        "dealer-tax": dealerTaxForm,
+        "dealer-accounting": dealerAccountingForm,
+        "dealer-sales-team": dealerSalesTeamForm,
+        "dealer-settings": dealerSettingsForm,
+        "dealer-portal-users": dealerPortalUsersForm,
+        "territory-details": territoryDetailsForm,
+        "email-group-details": emailGroupForm,
+        "customer-group-details": customerGroupDetailsForm,
+        "roller-type-details": rollerTypeDetailsForm,     // NEW
+        "material-grade-details": materialGradeDetailsForm, // NEW
+        "customer-master-details": customerMasterDetailsForm, // NEW
+        "department-master-details": departmentMasterDetailsForm, // NEW};
+        "raw-material-specification-details": rawMaterialSpecificationDetailsForm, // NEW
+        "input-material-attributes-details": inputMaterialAttributesDetailsForm,   // NEW
+    }
+    const salesTypeTabs: any = {
+        [MODULES.LEAD]: [
+            { key: "lead-details", tab: "Details", hasForm: true, component: LeadForm },
+        ],
+        [MODULES.OPPORTUNITY]: [
+            { key: "opportunity-details", tab: "Details", hasForm: true, component: OpportunityForm },
+            // { key: "opportunity-contacts", tab: "Contacts", hasForm: true, component: OpportunityContactForm },
+            { key: "opportunity-items", tab: "Items", hasForm: false, data: DUMMY_OPPORTUNITY_ITEMS, columns: OpportunityItemColumns() },
+        ],
+        [MODULES.PROSPECT]: [
+            { key: "prospect-overview", tab: "Overview", hasForm: true, component: ProspectOverviewForm },
+            { key: "prospect-address-contact", tab: "Address & Contact", hasForm: true, component: ProspectAddressContactForm },
+            { key: "prospect-leads", tab: "Leads", hasForm: false, data: DUMMY_PROSPECT_LEADS, columns: ProspectLeadColumns(), isInline: true },
+            { key: "prospect-opportunities", tab: "Opportunities", hasForm: false, data: DUMMY_PROSPECT_OPPORTUNITIES, columns: ProspectOpportunityColumns() },
+        ],
+        [MODULES.APPOINTMENT]: [
+            { key: "appointment-details", tab: "Details", hasForm: true, component: AppointmentDetailsForm },
+        ],
+        [MODULES.CAMPAIGN]: [
+            { key: "campaign-details", tab: "Details", hasForm: true, component: CampaignDetailsForm },
+        ],
+        [MODULES.EMAIL_CAMPAIGN]: [
+            { key: "email-campaign-details", tab: "Details", hasForm: true, component: EmailCampaignDetailsForm },
+        ],
+        [MODULES.NEWS_LETTER]: [ // Corrected module name from NEWS_LETTER to NEWSLETTER as per enums.ts
+            { key: "newsletter-details", tab: "Details", hasForm: true, component: NewsletterDetailsForm },
+        ],
+        [MODULES.CONTRACT_TEMPLATE]: [
+            { key: "contract-template-details", tab: "Details", hasForm: true, component: ContractTemplateDetailsForm },
+        ],
+        [MODULES.CUSTOMER]: [ // NEW: Customer module tabs
+            { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsBasicForm },
+            { key: "customer-address-contact", tab: "Address & Contact", hasForm: true, component: CustomerAddressContactForm }, // Reusing CustomerDetailsForm for now, could be separate
+            { key: "customer-tax", tab: "Tax", hasForm: true, component: CustomerTaxForm }, // Reusing CustomerDetailsForm
+
+            { key: "customer-accounting", tab: "Accounting", hasForm: true, component: CustomerAccountingForm },
+
+            { key: "customer-sales-team", tab: "Sales Team", hasForm: true, component: CustomerSalesTeamForm },
+            { key: "customer-settings", tab: "Settings", hasForm: true, component: CustomerSettingsForm }, // Reusing CustomerDetailsForm
+            {
+                key: "customer-portal-users", tab: "Portal Users", isInline: true, hasForm: false, data: DUMMY_CUSTOMER_PORTAL_USERS, columns: CustomerPortalUserColumns()
+            },
+        ],
+        [MODULES.QUOTATION]: [ // NEW: Quotation module tabs
+            {
+                key: "quotation-details", tab: "Details", hasForm: true, component: QuotationDetailsForm,
+                // Nested tables for this form will be managed by QuotationDetailsForm directly via useState.
+                // We pass the data states and setters to the component for initialization.
+                initialTableData: {
+                    items: quotationItemsData,
+                    taxesAndCharges: quotationTaxesAndChargesData,
+                },
+                setInitialTableData: {
+                    setItems: setQuotationItemsData,
+                    setTaxesAndCharges: setQuotationTaxesAndChargesData,
+                }
+            },
+            { key: "quotation-address-contact", tab: "Address and Contact", hasForm: true, component: QuotationAddressContactForm },
+            {
+                key: "quotation-terms", tab: "Terms", hasForm: true, component: QuotationTermsForm,
+                initialTableData: {
+                    paymentSchedule: quotationPaymentScheduleData,
+                },
+                setInitialTableData: {
+                    setPaymentSchedule: setQuotationPaymentScheduleData,
+                }
+            },
+            { key: "quotation-more-info", tab: "More Info", hasForm: true, component: QuotationMoreInfoForm },
+        ],
+        [MODULES.SALES_ORDER]: [ // NEW: Sales Order module tabs
+            {
+                key: "sales-order-details", tab: "Details", hasForm: true, component: SalesOrderDetailsForm,
+                initialTableData: {
+                    items: salesOrderItemsData,
+                    taxesAndCharges: salesOrderTaxesAndChargesData,
+                },
+                setInitialTableData: {
+                    setItems: setSalesOrderItemsData,
+                    setTaxesAndCharges: setSalesOrderTaxesAndChargesData,
+                }
+            },
+            {
+                key: "sales-order-terms", tab: "Terms", hasForm: true, component: SalesOrderTermsForm,
+                initialTableData: {
+                    paymentSchedule: salesOrderPaymentScheduleData,
+                },
+                setInitialTableData: {
+                    setPaymentSchedule: setSalesOrderPaymentScheduleData,
+                }
+            },
+            {
+                key: "sales-order-more-info", tab: "More Info", hasForm: true, component: SalesOrderMoreInfoForm,
+                initialTableData: {
+                    salesTeam: salesOrderSalesTeamData,
+                },
+                setInitialTableData: {
+                    setSalesTeam: setSalesOrderSalesTeamData,
+                }
+            },
+        ], [MODULES.SALES_PARTNER]: [ // NEW: Sales Partner module tabs
+            {
+                key: "sales-partner-details", tab: "Details", hasForm: true, component: SalesPartnerDetailsForm,
+                initialTableData: {
+                    salesPartnerTargets: salesPartnerTargetsData,
+                },
+                setInitialTableData: {
+                    setSalesPartnerTargets: setSalesPartnerTargetsData,
+                }
+            },
+        ],
+        [MODULES.SALES_PERSON]: [ // NEW: Sales Person module tabs
+            {
+                key: "sales-person-details", tab: "Details", hasForm: true, component: SalesPersonDetailsForm,
+                initialTableData: {
+                    salesPersonTargets: salesPersonTargetsData,
+                },
+                setInitialTableData: {
+                    setSalesPersonTargets: setSalesPersonTargetsData,
+                }
+            },
+        ],
+        [MODULES.DEALER]: [ // NEW: Dealer module tabs (similar to Customer)
+            { key: "dealer-details", tab: "Details", hasForm: true, component: DealerDetailsBasicForm },
+            { key: "dealer-address-contact", tab: "Address & Contact", hasForm: true, component: DealerAddressContactForm },
+            { key: "dealer-tax", tab: "Tax", hasForm: true, component: DealerTaxForm },
+            {
+                key: "dealer-accounting", tab: "Accounting", hasForm: true, component: DealerAccountingForm,
+                initialTableData: { // Pass table data to the accounting form
+                    creditLimits: dealerCreditLimitsData,
+                    defaultAccounts: dealerDefaultAccountsData,
+                },
+                setInitialTableData: { // Pass setters to the accounting form
+                    setCreditLimits: setDealerCreditLimitsData,
+                    setDefaultAccounts: setDealerDefaultAccountsData,
+                }
+            },
+            // {
+            //     key: "dealer-sales-team", tab: "Sales Team", hasForm: true, component: DealerSalesTeamForm,
+            //     initialTableData: {
+            //         salesTeam: dealerSalesTeamData,
+            //     },
+            //     setInitialTableData: {
+            //         setSalesTeam: setDealerSalesTeamData,
+            //     }
+            // },
+            // { key: "dealer-settings", tab: "Settings", hasForm: true, component: DealerSettingsForm },
+            // {
+            //     key: "dealer-portal-users", tab: "Portal Users", hasForm: true, component: DealerPortalUsersForm,
+            //     initialTableData: {
+            //         portalUsers: dealerPortalUsersData,
+            //     },
+            //     setInitialTableData: {
+            //         setPortalUsers: setDealerPortalUsersData,
+            //     }
+            // },
+        ], [MODULES.TERRITORY]: [ // NEW: Territory module tabs
+            {
+                key: "territory-details", tab: "Details", hasForm: true, component: TerritoryDetailsForm,
+                initialTableData: {
+                    territoryTargets: territoryTargetsData,
+                },
+                setInitialTableData: {
+                    setTerritoryTargets: setTerritoryTargetsData,
+                }
+            },
+        ], [MODULES.EMAIL_GROUOP]: [
+            { key: "email-group-details", tab: "Details", hasForm: true, component: EmailGroupDetailsForm },
+        ],
+        [MODULES.CUSTOMER_GROUP]: [ // NEW: Customer Group module tabs
+            {
+                key: "customer-group-details", tab: "Details", hasForm: true, component: CustomerGroupDetailsForm,
+                initialTableData: {
+                    creditLimits: customerGroupCreditLimitsData,
+                },
+                setInitialTableData: {
+                    setCreditLimits: setCustomerGroupCreditLimitsData,
+                }
+            },
+        ],
+        [MODULES.ROLLER_TYPE]: [ // NEW: Roller Type module tabs
+            // { key: "roller-type-details", tab: "Details", hasForm: true, component: CustomerGroupDetailsForm },
+            { key: "roller-type-details", tab: "Details", hasForm: true, component: RollerTypeDetailsForm },
+        ],
+        [MODULES.MATERIAL_GRADE]: [ // NEW: Material Grade module tabs
+            { key: "material-grade-details", tab: "Details", hasForm: true, component: MaterialGradeDetailsForm },
+        ],
+        [MODULES.CUSTOMER_MASTER]: [ // NEW: Customer module tabs
+            { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsBasicForm },
+            { key: "customer-address-contact", tab: "Address & Contact", hasForm: true, component: CustomerAddressContactForm }, // Reusing CustomerDetailsForm for now, could be separate
+
+        ],
+
+        // [ // NEW: Customer Master module tabs
+        //     { key: "customer-master-details", tab: "Details", hasForm: true, component: CustomerMasterDetailsForm },
+        // ],
+        [MODULES.DEPARTMENT]: [ // NEW: Department Master module tabs
+            { key: "department-master-details", tab: "Details", hasForm: true, component: DepartmentMasterDetailsForm },
+        ],
+        [MODULES.RAW_MATERIAL_SPECIFICATION]: [ // NEW: Raw Material Specification module tabs
+            { key: "raw-material-specification-details", tab: "Details", hasForm: true, component: RawMaterialSpecificationDetailsForm },
+        ],
+        [MODULES.INPUT_MATERIAL_ATTRIBUTES]: [   // NEW: Input Material Attributes module tabs
+            { key: "input-material-attributes-details", tab: "Details", hasForm: true, component: InputMaterialAttributesDetailsForm },
+        ],
+    };
+    const tabsToRender = salesTypeTabs[fromModule] || [];
+
+    useEffect(() => {
+        setActiveTabKey(defaultKey);
+    }, [defaultKey]); // Depend on defaultKey to reset when it changes
+
+    useEffect(() => {
+        if (activeTabKey) {
+            const currentForm = formInstancesMap[activeTabKey];
+            if (currentForm) {
+                currentForm?.resetFields();
+                currentForm?.setFields([]); // Explicitly clear validation errors
+            }
+        }
+    }, [activeTabKey, formInstancesMap]);
+
+    const currentForm = activeTabKey && formInstancesMap[activeTabKey];
+
+    const onFinish = async (data: any) => {
+        dispatch(reduxSliceData({ key: 'isOpportunityDetailsData', data: true }))
+        console.log("onFinish", data);
+        return
+        if (!currentForm) {
+            console.warn("No form instance available for submission on the active tab.");
+            return;
+        }
+        try {
+            const values = await currentForm.validateFields();
+            console.log(`Submitting form for tab '${activeTabKey}' of module '${fromModule}':`, values);
+
+            // // Here you would send data to your API.
+            // // Example for Customer:
+            // if (fromModule === MODULES.CUSTOMER) {
+            //     // If this is a new customer, add to dummy data and redirect
+            //     if (entityId === 'new') {
+            //         const newId = `CUST${DUMMY_CUSTOMER_ITEMS.length + 1}`;
+            //         const newCustomer = { ...values, id: newId, key: newId };
+            //         DUMMY_CUSTOMER_ITEMS.push(newCustomer);
+            //         message.success('Customer added successfully!');
+            //         // Redirect to the new customer's detail page
+            //         window.location.replace(`/crm/customer/${newId}`); // Use replace for full page reload
+            //     } else {
+            //         // Update existing customer in dummy data
+            //         const index = DUMMY_CUSTOMER_ITEMS.findIndex(c => c.id === entityId);
+            //         if (index !== -1) {
+            //             DUMMY_CUSTOMER_ITEMS[index] = { ...DUMMY_CUSTOMER_ITEMS[index], ...values };
+            //         }
+            //         message.success('Customer updated successfully!');
+            //     }
+            // } else {
+            //     message.success(`Form for '${activeTabKey}' submitted successfully!`);
+            // }
+            // Your API call or save logic goes here
+        } catch (errorInfo) {
+            console.log('Validation Failed for active tab:', errorInfo);
+            message.error('Please fix validation errors on the current tab.');
+        }
+    };
+
+    const handleTabChange = (key: string) => {
+        setActiveTabKey(key);
+        setSelectedKeys([]); // Clear selected keys on tab change
+    };
+
+    // These handlers for CommonTableComponent
+    const handleSaveInlineEdit = async (type: string, updatedRecord: any) => {
+        return new Promise<void>(resolve => {
+            setTimeout(() => {
+                message.success(`Data for ${updatedRecord.key} saved successfully!`);
+                resolve();
+            }, 500);
+        });
+    };
+
+    const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
+        setSelectedKeys(selectedRowKeys);
+    };
+
+    const onInlineEditClick = async (updatedRecord: any) => {
+        dispatch(addOpenModal('filterModal')); // Using 'filterModal' as a generic name for now
+    };
+
+    const handleUpdateUser = async (values: any) => {
+        console.log('Updating user with values:', values);
+        return new Promise<void>((resolve) => {
+            setTimeout(() => {
+                console.log('User updated successfully!');
+                resolve();
+            }, 1500);
+        });
+    };
+
+    const handleFormFailed = (errorInfo: any) => {
+        console.error('Form submission failed:', errorInfo);
+    };
+
+    return (
+        <>
+            <Tabs className="drawer-tab-main mt-2" activeKey={activeTabKey} onChange={handleTabChange}>
+                {tabsToRender.map((tabConfig: any) => {
+                    return (
+                        <Tabs.TabPane
+                            // disabled={ShouldOtherTabsDisabled(fromModule)}
+                            tab={tabConfig?.tab} key={tabConfig?.key} forceRender={false}>
+                            {tabConfig?.hasForm ? (
+                                formInstancesMap[tabConfig.key] && (
+                                    <CommonFormForTab
+                                        shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW}
+                                        key={tabConfig.key}
+                                        onFinish={onFinish}
+                                        form={formInstancesMap[tabConfig.key]}
+                                        body={
+                                            <tabConfig.component form={formInstancesMap[tabConfig.key]} disabled={currentPageMode === COMMON_TEXTS.VIEW}
+                                            />
+                                        }
+                                    />
+                                )
+                            ) : tabConfig?.columns && tabConfig?.data && tabConfig?.isInline ? // Conditionally render TableComponent
+                                <>
+                                    <CommonTableComponent
+                                        selectedRowKeys={selectedKeys}
+                                        onRowSelect={handleRowSelect}
+                                        columns={tabConfig.columns} data={tabConfig.data}
+                                        allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
+                                        // onInlineEditClick={onInlineEditClick}
+                                        allowRowSelect={true} // Enable row selection
+                                    />
+                                    {/* <div className='flex justify-between'>
+                                    <div className='flex gap-4'>
+                                        <Button className='btn-outline' onClick={handleAddRow}>Add Row</Button>
+
+                                            </div>
+
+                                </div> */}
+                                </> : tabConfig?.columns && tabConfig?.data ? // Conditionally render TableComponent
+
+                                    <CommonTableComponent
+                                        selectedRowKeys={selectedKeys}
+                                        onRowSelect={handleRowSelect}
+                                        columns={tabConfig.columns} data={tabConfig.data}
+                                        allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
+                                        onInlineEditClick={onInlineEditClick}
+                                        allowRowSelect={true} // Enable row selection
+                                    />
+                                    : null}
+                        </Tabs.TabPane>
+                    )
+                })}
+            </Tabs>
+            <FilterModal
+                className="edit-modal"
+                title="Editing Row #1"
+                body={
+                    fromModule === MODULES.PROSPECT ?
+                        ProspectOpportunityFields() : OpportunityItemFields()
+                }
+            />
+            {/* <CrmTableForm
+                form={tableForm}
+                headerName={`Editing Row #1`}
+                formBody={OpportunityItemFields()} // Pass the JSX of your form fields
+                onFormSubmit={handleUpdateUser}
+                onFormSubmitFailed={handleFormFailed}
+            /> */}
+        </>
+    );
+};

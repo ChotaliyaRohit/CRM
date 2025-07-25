@@ -1,0 +1,101 @@
+// src/component/columns/LeadSourceColumns.tsx
+import React from 'react';
+import { ColumnsType } from 'antd/es/table';
+import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
+import { COMMON_TEXTS } from '@/utils/enums';
+import { useRouter } from 'next/navigation';
+import { useDispatch, useSelector } from 'react-redux';
+import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFunction';
+import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
+import { Flex, Button, Space, message } from 'antd/es';
+import { HeartOutlined } from '@ant-design/icons';
+
+interface LeadSourceDataType {
+    key: string;
+    id: string;
+    sourceName: string;
+    lastUpdated: string; // Assuming '1w' means last updated time/duration
+}
+
+export const LeadSourceColumns = (): ColumnsType<LeadSourceDataType> => {
+    const dispatch = useDispatch();
+    const router = useRouter();
+    const { fieldPermissions, currentModule } = useSelector((state: any) => state.reduxData);
+    const handleClick = (id: any, eventType: string) => {
+        if (eventType === COMMON_TEXTS.DELETE) {
+            dispatch(
+                reduxSliceData({ key: 'deleteModalId', data: id })
+            );
+            dispatch(addOpenModal('deleteModal'));
+        } else if (eventType == COMMON_TEXTS.LIKE) {
+            message.info(`${id} liked successfully!`);
+
+        } else {
+            router.push(`/${currentModule}/${eventType}/${id}`)
+            dispatch(reduxSliceData({ key: 'eventType', data: eventType }))
+            dispatch(reduxSliceData({ key: 'eventId', data: id }))
+        }
+    }
+    const columns: ColumnsType<LeadSourceDataType> = [
+        {
+            title: 'ID',
+            dataIndex: 'id',
+            key: 'id',
+            fixed: 'left',
+            sorter: {
+                compare: commonSorter('id'),
+                multiple: 1
+            },
+        },
+        {
+            title: 'Source Name',
+            dataIndex: 'sourceName',
+            key: 'sourceName',
+            width: 250,
+            sorter: {
+                compare: commonSorter('sourceName'),
+                multiple: 1
+            },
+        },
+        {
+            title: 'Last Updated', // Inferred from '1w'
+            dataIndex: 'lastUpdated',
+            key: 'lastUpdated',
+        }, {
+            title: 'Action',
+            dataIndex: 'action',
+            render: (_: any, record: any) => {
+                const canUpdate = rolePermiListArray(fieldPermissions, 'U');
+                const canDelete = rolePermiListArray(fieldPermissions, 'D');
+                return (
+                    <Flex gap={15} className="action-icon">
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                            {vieweyeIcon}
+                        </Button>
+
+                        {canUpdate && <Button
+                            title='Edit'
+                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            className="btn-outline"
+                        >
+                            {editIcon}
+                        </Button>}
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        }
+                        <Button
+                            title='Like'
+                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            className="btn-outline"
+                        >
+                            <HeartOutlined />
+                        </Button>
+                    </Flex>
+                )
+            },
+        },
+        // You can add more columns here if they become relevant
+        // For example, an 'Actions' column for edit/delete
+    ];
+
+    return columns;
+};

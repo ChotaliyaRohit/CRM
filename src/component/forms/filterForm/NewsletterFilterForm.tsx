@@ -1,0 +1,18 @@
+// src/component/forms/filters/NewsletterFilterForm.tsx
+import React from 'react';
+import { Skeleton } from 'antd';
+import InputBox from '@/component/commons/commonInput/Input';
+
+const NewsletterFilterForm: React.FC = () => {
+    return (
+        <div className="grid grid-cols-4 gap-x-6 gap-y-4">
+            <Skeleton active={true} loading={false}>
+                <InputBox name="newsletterIdFilter" inputPlaceholder="Enter ID" />
+
+                <InputBox name="subjectFilter" inputPlaceholder="Enter Subject" />
+            </Skeleton>
+        </div>
+    );
+};
+
+export default NewsletterFilterForm;
