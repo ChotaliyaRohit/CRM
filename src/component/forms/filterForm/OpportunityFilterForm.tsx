@@ -1,6 +1,6 @@
 // src/component/forms/filters/OpportunityFilterForm.tsx
 import React from 'react';
-import { Skeleton } from 'antd';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 // import Datepicker from '@/component/commons/commondatepicker/datepicker'; // Not needed for these specific fields

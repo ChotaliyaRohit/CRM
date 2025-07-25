@@ -1,6 +1,6 @@
 // src/component/forms/filters/NewsletterFilterForm.tsx
 import React from 'react';
-import { Skeleton } from 'antd';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 
 const NewsletterFilterForm: React.FC = () => {

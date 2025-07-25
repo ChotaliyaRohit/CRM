@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Drawer, Flex, Form } from 'antd';
+import { Button, Drawer, Flex, Form } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';

@@ -1,5 +1,5 @@
 
-import { Button, Dropdown, Flex } from 'antd'
+import { Button, Dropdown, Flex } from 'antd/es'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import { useSelector } from 'react-redux'

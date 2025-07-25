@@ -1,5 +1,5 @@
 import React from 'react';
-import { Breadcrumb } from 'antd';
+import { Breadcrumb } from 'antd/es';
 import './breadcrumb.scss';
 import Link from 'next/link';
 import { useSelector } from 'react-redux';

@@ -1,6 +1,6 @@
 'use client'
 
-import { Table } from 'antd'
+import { Table } from 'antd/es'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { ColumnsType, TableProps } from 'antd/es/table'

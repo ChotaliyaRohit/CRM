@@ -1,4 +1,4 @@
-import { Tabs } from 'antd';
+import { Tabs } from 'antd/es';
 import React from 'react';
 
 const { TabPane } = Tabs;

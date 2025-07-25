@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Button, Form } from 'antd';
+import { Modal, Button, Form } from 'antd/es';
 import InputBox from '../commons/commonInput/Input';
 import { useSelector } from 'react-redux';
 import useFetchData from '@/utils/api/customFetchData';

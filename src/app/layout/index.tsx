@@ -1,6 +1,6 @@
 'use client';
 
-import { Layout, message } from 'antd';
+import { Layout, message } from 'antd/es';
 import React, { useEffect, useState } from 'react';
 import Sidebar from './sidebar/sidebar';
 import Header from './header/header';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, Button, Form } from 'antd';
+import { Modal, Button, Form } from 'antd/es';
 import InputBox from '../commons/commonInput/Input';
 
 const ForgotPasswordModal: React.FC<any> = ({ loader, onFinish, onFinishFailed, form, userData, isOpen, onClose, loaderForgotPassword }) => {

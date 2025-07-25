@@ -1,6 +1,6 @@
 // src/component/forms/filters/SalesPersonFilterForm.tsx
 import React from 'react';
-import { Skeleton } from 'antd';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import { commonOptions } from '@/utils/constant'; // For Status options

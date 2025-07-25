@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Collapse, message } from 'antd';
+import { Collapse, message } from 'antd/es';
 import InputBox from './commons/commonInput/Input';
 import SelectBox from './commons/selectbox/selectbox';
 import CommonHeader from './commons/commonHeader/CommonHeader';

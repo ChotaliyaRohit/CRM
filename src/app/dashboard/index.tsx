@@ -3,7 +3,7 @@ import useFetchData from '@/utils/api/customFetchData'
 import { useSelector } from 'react-redux'
 import { usePathname } from 'next/navigation'
 import dayjs from 'dayjs';
-import { DatePicker } from 'antd';
+import { DatePicker } from 'antd/es';
 import { DASHBOARD_MODULES } from '@/utils/enums';
 import MyParentComponent from '@/component/DummyReference'
 import service from '@/component/commons/service/service';

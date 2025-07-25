@@ -1,6 +1,6 @@
 'use client'
 
-import { Table, Button, Space, Tooltip, Form, Input, Typography, Popconfirm, message } from 'antd'
+import { Table, Button, Space, Tooltip, Form, Input, Typography, Popconfirm, message } from 'antd/es'
 import { EditOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'

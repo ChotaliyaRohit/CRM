@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { importIcon, timeIcon } from '@/utils/icons/icons';

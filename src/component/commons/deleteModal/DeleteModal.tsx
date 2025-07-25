@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import { Button, Flex, Modal } from 'antd';
+import { Button, Flex, Modal } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { closeIcon, cnfrmIcon, dltIcon, saveIcon } from '@/utils/icons/icons';

@@ -1,6 +1,6 @@
 // src/component/forms/filters/QuotationFilterForm.tsx
 import React from 'react';
-import { Skeleton } from 'antd';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 // import DatePickerInput from '@/component/commons/commonInput/DatePickerInput';

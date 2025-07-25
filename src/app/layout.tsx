@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import './globals.css';
 import '../../public/scss/main.scss';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from 'antd/es';
 import { Suspense } from 'react';
 
 import Loader from '@/component/commons/loader/Loader';

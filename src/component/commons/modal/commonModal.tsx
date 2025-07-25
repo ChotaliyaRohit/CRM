@@ -1,7 +1,7 @@
 'use client';
 
 import React, { FC } from 'react';
-import { Button, Form, Modal } from 'antd';
+import { Button, Form, Modal } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { addCloseModal, reduxSliceData } from '@/redux/features/reduxData';
 import type { FormInstance } from 'antd/es/form';
@@ -48,20 +48,20 @@ const CommonModal: FC<CommonModalProps> = ({ onFinish, body, className, title, m
                 {body}
                 <div className="flex gap-4 mt-5 justify-between">
 
-      <div className="flex items-center border-t pt-4 ">
-        <Link href={'/stock-item/edit-full-form'}>
-        <Button className="btn-outline">Edit Full Form</Button>
-        </Link>
-       
-      </div>
-      <div className='flex gap-4'>
-                    <Button onClick={handleClear} className="btn-outline">
-                        {buttonText && buttonText[0] ? buttonText[0] : 'Clear All'}
-                    </Button>
-                    <Button htmlType="submit" className="btn-main">
-                        {buttonText && buttonText[1] ? buttonText[1] : 'Save'}
-                    </Button>
-                </div>
+                    <div className="flex items-center border-t pt-4 ">
+                        <Link href={'/stock-item/edit-full-form'}>
+                            <Button className="btn-outline">Edit Full Form</Button>
+                        </Link>
+
+                    </div>
+                    <div className='flex gap-4'>
+                        <Button onClick={handleClear} className="btn-outline">
+                            {buttonText && buttonText[0] ? buttonText[0] : 'Clear All'}
+                        </Button>
+                        <Button htmlType="submit" className="btn-main">
+                            {buttonText && buttonText[1] ? buttonText[1] : 'Save'}
+                        </Button>
+                    </div>
                 </div>
             </Form>
         </Modal>

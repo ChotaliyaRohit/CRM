@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { DatePicker, Form, Space } from 'antd';
-import type { DatePickerProps } from 'antd';
+import { DatePicker, Form, Space } from 'antd/es';
+import type { DatePickerProps } from 'antd/es';
 
 const { RangePicker } = DatePicker;
 
@@ -14,8 +14,8 @@ interface DatepickerProps {
   required?: boolean; // Correct the type here
   handleChange?: any;
   onOk?: DatePickerProps['onOk'];
-  disabled?:boolean
-  disabledDate?:any
+  disabled?: boolean
+  disabledDate?: any
 }
 
 const Datepicker: React.FC<DatepickerProps> = ({
@@ -40,7 +40,7 @@ const Datepicker: React.FC<DatepickerProps> = ({
         className="form-item"
       >
         <DatePicker
-        disabled={disabled}
+          disabled={disabled}
           className="date-picker"
           format={format}
           disabledDate={disabledDate}

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
 import { SearchOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import './sidebar.scss';
-import { Input, MenuProps, Typography, Button, Layout, Menu } from 'antd';
+import { Input, MenuProps, Typography, Button, Layout, Menu } from 'antd/es';
 import Image from 'next/image';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';

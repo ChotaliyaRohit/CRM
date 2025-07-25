@@ -1,7 +1,7 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 
 import Cookies from 'js-cookie';
-import { message } from 'antd';
+import { message } from 'antd/es';
 import API_URL from '@/utils/apiUri';
 
 interface APICallParams {

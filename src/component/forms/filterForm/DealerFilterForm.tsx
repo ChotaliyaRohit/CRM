@@ -1,6 +1,6 @@
 // src/component/forms/filters/DealerFilterForm.tsx
 import React from 'react';
-import { Skeleton } from 'antd';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import { commonOptions } from '@/utils/constant'; // For dealer group and territory options
@@ -9,10 +9,10 @@ const DealerFilterForm: React.FC = () => {
     return (
         <div className="grid grid-cols-4 gap-x-6 gap-y-4">
             <Skeleton active={true} loading={false}>
-                <InputBox  name="dealerIdFilter" inputPlaceholder="Enter ID" />
-                <InputBox  name="dealerNameFilter" inputPlaceholder="Enter Dealer Name" />
+                <InputBox name="dealerIdFilter" inputPlaceholder="Enter ID" />
+                <InputBox name="dealerNameFilter" inputPlaceholder="Enter Dealer Name" />
                 <SelectBox
-                    
+
                     name="dealerGroupFilter"
                     keyField="value"
                     valueField="label"
@@ -20,7 +20,7 @@ const DealerFilterForm: React.FC = () => {
                     selectPlaceholder="Select Group"
                 />
                 <SelectBox
-                    
+
                     name="territoryFilter"
                     keyField="value"
                     valueField="label"

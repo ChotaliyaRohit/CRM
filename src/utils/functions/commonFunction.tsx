@@ -1,5 +1,5 @@
 import dayjs from 'dayjs'
-import { message } from 'antd'
+import { message } from 'antd/es'
 import Link from 'next/link'
 import {
   BuyingIcons,

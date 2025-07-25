@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, Button, Flex } from 'antd';
+import { Modal, Button, Flex } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { closeIcon, saveIcon, cnfrmIcon } from '@/utils/icons/icons';
 import { addCloseModal } from '@/redux/features/reduxData';

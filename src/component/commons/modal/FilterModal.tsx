@@ -1,7 +1,7 @@
 'use client';
 
 import React, { FC } from 'react';
-import { Button, Form, Modal } from 'antd';
+import { Button, Form, Modal } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { addCloseModal } from '@/redux/features/reduxData';
 import type { FormInstance } from 'antd/es/form';
@@ -11,7 +11,7 @@ interface FilterModalProps {
     // onApply: (values: any) => void;
     body: React.ReactNode;
     className?: string;
-    title?:string;
+    title?: string;
 }
 
 const FilterModal: FC<FilterModalProps> = ({ body, className, title }) => {

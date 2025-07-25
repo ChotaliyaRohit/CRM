@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { message } from 'antd'
+import { message } from 'antd/es'
 import axios from 'axios'
 import Cookies from 'js-cookie';
 

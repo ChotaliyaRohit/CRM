@@ -1,5 +1,5 @@
 import React from 'react';
-import { Form, Switch } from 'antd';
+import { Form, Switch } from 'antd/es';
 import { useSelector } from 'react-redux';
 
 interface CommonSwitchProps {

@@ -8,7 +8,7 @@ import {
   Select,
   message,
   Input,
-} from 'antd'
+} from 'antd/es'
 import { useDispatch, useSelector } from 'react-redux'
 import { debounce } from 'lodash'
 

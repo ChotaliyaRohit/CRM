@@ -1,7 +1,7 @@
 import React from 'react';
-import { Modal, Button } from 'antd';
+import { Modal, Button } from 'antd/es';
 
-const ModalErrorMessage = ({ errorMessages }:any) => {
+const ModalErrorMessage = ({ errorMessages }: any) => {
   const showErrorModal = () => {
     Modal.error({
       title: 'Error',

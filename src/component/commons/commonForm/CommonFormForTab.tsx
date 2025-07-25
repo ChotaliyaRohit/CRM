@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Form, Button, Flex, Layout } from 'antd';
+import { Form, Button, Flex, Layout } from 'antd/es';
 import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';
 import { useDispatch } from 'react-redux';
 import Loader from '../loader/Loader';

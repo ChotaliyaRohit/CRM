@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react';
-import { Button, Form } from 'antd';
+import { Button, Form } from 'antd/es';
 import InputBox from '../commons/commonInput/Input';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { isResetTokenAvailable } from '@/utils/functions/commonFunction';
