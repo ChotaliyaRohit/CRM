@@ -41,7 +41,7 @@ export const LeadColumns = () => {
             },
         },
         {
-            title: 'Lead Id', dataIndex: 'leadId', key: 'leadId', editable: true,
+            title: 'Lead Id', dataIndex: 'partId', key: 'partId', editable: true,
             inputComponent: InputBox,
             inputProps: {
                 inputPlaceholder: 'Enter name',
@@ -110,12 +110,12 @@ export const LeadColumns = () => {
             dataIndex: 'status',
             render: (_: any, record: any) => (
                 <SwitchComponent
-                    masterName="Parts"
-                    formName='machinepartsdetails'
-                    idName="partId"
-                    idValue={record.partId}
+                    masterName="units"
+                    idName="unitId"
+                    formName="unitmaster"
+                    idValue={record.unitId}
                     status={record.status}
-                    url={service?.API_URL?.machineparts?.listing}
+                    url={service?.API_URL?.unitList?.listing}
                     disabled={!rolePermiListArray(fieldPermissions, 'CS')}
                 />
             ),
