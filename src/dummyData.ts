@@ -591,3 +591,14 @@ export const DUMMY_INPUT_MATERIAL_ATTRIBUTES_ITEMS = [
     { key: '2', srNo: 2, inputMaterial: 'Steel Sheet', primaryAttribute: 'Sheet ID', additionalAttribute1: 'Sheet thickness', additionalAttribute2: 'Surface condition', additionalAttribute3: 'Temper' },
     { key: '3', srNo: 3, inputMaterial: 'Aluminum Bar', primaryAttribute: 'Bar Length', additionalAttribute1: 'Diameter', additionalAttribute2: 'Alloy Type', additionalAttribute3: 'Finish' },
 ];
+
+export const DUMMY_RFQ_ITEMS = Array.from({ length: 12 }, (_, i) => ({
+    key: `${i + 1}`,
+    srNo: i + 1,
+    rfqId: `RFQ${(i + 1).toString().padStart(3, '0')}`,
+    opportunityId: `OP_2025_${(i + 1).toString().padStart(2, '0')}`,
+    itemCode: `SR-IS0${(i + 1).toString().padStart(2, '0')}-001`,
+    deliveryScheduled: `2025-07-${(i + 1).toString().padStart(2, '0')}`, // YYYY-MM-DD format for DatePicker
+    quotationValidityDays: 90,
+    status: ['Accepted', 'Pending', 'Rejected'][i % 3],
+}))

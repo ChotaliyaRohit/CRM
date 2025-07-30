@@ -121,6 +121,53 @@ const sidebarMenuArray = [
                 "displayName": "Opportunity",
                 "formLink": "/opportunity",
                 "formOrder": 2
+            }, {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "RawMaterial",
+                "displayName": "Raw Material",
+                "formLink": "/raw-material",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 0,
+                "formId": 30,
+                "formName": "materialGrade",
+                "displayName": "Material Grade",
+                "formLink": "/material-grade",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 0,
+                "formId": 30,
+                "formName": "customer",
+                "displayName": "Customer",
+                "formLink": "/customer",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemType",
+                "displayName": "Item Type",
+                "formLink": "/item-type",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemProperty",
+                "displayName": "Item Property",
+                "formLink": "/item-property",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "rfq",
+                "displayName": "RFQ",
+                "formLink": "/rfq",
+                "formOrder": 2
             },
             {
                 "formGroupId": 1,
@@ -209,6 +256,15 @@ const sidebarMenuArray = [
                 "formLink": "/market-segment",
                 "formOrder": 2
             },
+
+            {
+                "formGroupId": 0,
+                "formId": 30,
+                "formName": "rawMaterialSpecification",
+                "displayName": "Raw Material Specification",
+                "formLink": "/raw-material-specification",
+                "formOrder": 2
+            },
             {
                 "formGroupId": 1,
                 "formId": 30,
@@ -232,6 +288,7 @@ const sidebarMenuArray = [
                 "formLink": "/email-group",
                 "formOrder": 2
             },
+
             // {
             //     "formGroupId": 1,
             //     "formId": 30,
@@ -345,14 +402,9 @@ const sidebarMenuArray = [
     //             "displayName": "Roller Type",
     //             "formLink": "/roller-type",
     //             "formOrder": 2
-    //         }, {
-    //             "formGroupId": 0,
-    //             "formId": 30,
-    //             "formName": "materialGrade",
-    //             "displayName": "Material Grade",
-    //             "formLink": "/material-grade",
-    //             "formOrder": 2
-    //         }, {
+    //         },
+
+    //  {
     //             "formGroupId": 0,
     //             "formId": 30,
     //             "formName": "customerMaster",

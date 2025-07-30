@@ -31,6 +31,7 @@ import DepartmentMasterFilterForm from '@/component/forms/filterForm/DepartmentM
 import CustomerMasterFilterForm from '@/component/forms/filterForm/CustomerMasterFilterForm';
 import InputMaterialAttributesFilterForm from '@/component/forms/crm-selling/InputMaterialAttributesFilterForm';
 import RawMaterialSpecificationFilterForm from '@/component/forms/crm-selling/RawMaterialSpecificationFilterForm';
+import RfqFilterForm from '@/component/forms/filterForm/RfqFilterFprm';
 
 interface CrmFilterFormBodyProps {
     currentModule: MODULES;
@@ -60,6 +61,8 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
         case MODULES.OPPORTUNITY_TYPE: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.LEAD_TYPE: // NEW: Case for Opportunity Type module
+            return <OpportunityTypeFilterForm />;
+        case MODULES.ITEM_TYPE: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.LEAD_STATUS: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
@@ -105,6 +108,12 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <RawMaterialSpecificationFilterForm />;
         case MODULES.INPUT_MATERIAL_ATTRIBUTES:   // NEW: Case for Input Material Attributes module
             return <InputMaterialAttributesFilterForm />;
+        case MODULES.ITEM_PROPERTY:   // NEW: Case for Input Material Attributes module
+            return <InputMaterialAttributesFilterForm />;
+        case MODULES.RAW_MATERIAL: // NEW: Case for Raw Material Specification module
+            return <RawMaterialSpecificationFilterForm />;
+        case MODULES.RFQ: // NEW: Case for RFQ module
+            return <RfqFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

@@ -17,7 +17,7 @@ const RollerTypeDetailsForm: React.FC<RollerTypeDetailsFormProps> = ({ form, dis
             <Title level={4} className="mb-4">Roller Type Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Roller_Type_Code" name="rollerTypeCode" inputPlaceholder="Auto-Generated" disabled />
-                <InputBox label="Roller Type Name *" name="rollerTypeName" inputPlaceholder="Enter Roller Type Name" rules={[{ required: true, message: 'Roller Type Name is required!' }]} />
+                <InputBox label="Roller Type Name " name="rollerTypeName" inputPlaceholder="Enter Roller Type Name" rules={[{ required: true, message: 'Roller Type Name is required!' }]} />
                 {/* <TextArea label="Description" name="description" inputPlaceholder="Enter Description" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} className="col-span-full" /> */}
                 <Form.Item name="active" valuePropName="checked">
                     <Checkbox>Active</Checkbox>

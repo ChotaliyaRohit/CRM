@@ -17,7 +17,7 @@ const DepartmentMasterDetailsForm: React.FC<DepartmentMasterDetailsFormProps> = 
             <Title level={4} className="mb-4">Department Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Department Code" name="departmentCode" inputPlaceholder="Auto-Generated" disabled />
-                <InputBox label="Department Name *" name="departmentName" inputPlaceholder="Enter Department Name" rules={[{ required: true, message: 'Department Name is required!' }]} />
+                <InputBox label="Department Name " name="departmentName" inputPlaceholder="Enter Department Name" rules={[{ required: true, message: 'Department Name is required!' }]} />
                 <SelectBox keyField='value' valueField='value' label="HOD/Supervisor" name="hodSupervisor" selectOptions={commonOptions.filter(opt => ['User A', 'User B', 'User C'].includes(opt.label))} selectPlaceholder="Select User" />
                 <SelectBox keyField='value' valueField='value' label="Department Checker" name="departmentChecker" selectOptions={commonOptions.filter(opt => ['Checker X', 'Checker Y', 'Checker Z'].includes(opt.label))} selectPlaceholder="Select User" />
                 <InputBox label="Locations" name="locations" inputPlaceholder="Enter Location" />

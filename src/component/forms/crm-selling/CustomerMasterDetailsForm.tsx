@@ -16,7 +16,7 @@ const CustomerMasterDetailsForm: React.FC<CustomerMasterDetailsFormProps> = ({ f
         <div className="p-4">
             <Title level={4} className="mb-4">Customer Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <InputBox label="Customer Name *" name="customerName" inputPlaceholder="Enter Customer Name" rules={[{ required: true, message: 'Customer Name is required!' }]} />
+                <InputBox label="Customer Name " name="customerName" inputPlaceholder="Enter Customer Name" rules={[{ required: true, message: 'Customer Name is required!' }]} />
                 <InputBox label="GSTIN/Tax ID" name="gstinTaxId" inputPlaceholder="Enter GSTIN/Tax ID" />
                 <InputBox isTextArea label="Address" name="address" inputPlaceholder="Enter Address" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} className="col-span-full" />
                 <InputBox label="City" name="city" inputPlaceholder="Enter City" />

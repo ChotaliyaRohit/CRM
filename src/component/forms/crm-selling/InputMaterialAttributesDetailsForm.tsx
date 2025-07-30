@@ -35,10 +35,10 @@ const InputMaterialAttributesDetailsForm: React.FC<InputMaterialAttributesDetail
         <div className="p-4">
             <Title level={4} className="mb-4">New Attributes</Title>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                <SelectBox disabled={disabled} keyField='label' valueField='value' label="Input Material ID *" name="inputMaterialId" selectOptions={commonOptions.filter(opt => ['Steel Coil', 'Steel Sheet', 'Aluminum Bar'].includes(opt.label))} selectPlaceholder="Select Input Material ID" rules={[{ required: true, message: 'Input Material ID is required!' }]} />
+                <SelectBox disabled={disabled} keyField='label' valueField='value' label="Input Material ID " name="inputMaterialId" selectOptions={commonOptions.filter(opt => ['Steel Coil', 'Steel Sheet', 'Aluminum Bar'].includes(opt.label))} selectPlaceholder="Select Input Material ID" rules={[{ required: true, message: 'Input Material ID is required!' }]} />
                 <InputBox disabled={disabled} isTextArea label="Input Material Description" name="inputMaterialDescription" inputPlaceholder="Enter Description" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} />
 
-                <InputBox disabled={disabled} label="Primary Attribute *" name="primaryAttribute" inputPlaceholder="Enter Primary Attribute" rules={[{ required: true, message: 'Primary Attribute is required!' }]} />
+                <InputBox disabled={disabled} label="Primary Attribute " name="primaryAttribute" inputPlaceholder="Enter Primary Attribute" rules={[{ required: true, message: 'Primary Attribute is required!' }]} />
                 {/* <Form.Item name="primaryAttributeMandatory" valuePropName="checked">
                     <Checkbox>Mandatory</Checkbox>
                 </Form.Item> */}

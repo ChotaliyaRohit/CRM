@@ -16,7 +16,7 @@ const MaterialGradeDetailsForm: React.FC<MaterialGradeDetailsFormProps> = ({ for
             <Title level={4} className="mb-4">Material Grade Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox disabled={disabled} label="Material Grade ID" name="materialGradeId" inputPlaceholder="Auto-Generated" disabled />
-                <InputBox disabled={disabled} label="Material Grade Name *" name="materialGradeName" inputPlaceholder="Enter Material Grade Name" rules={[{ required: true, message: 'Material Grade Name is required!' }]} />
+                <InputBox disabled={disabled} label="Material Grade Name " name="materialGradeName" inputPlaceholder="Enter Material Grade Name" rules={[{ required: true, message: 'Material Grade Name is required!' }]} />
                 {/* <TextArea label="Description" name="description" inputPlaceholder="Enter Description" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} className="col-span-full" /> */}
             </div>
         </div>

@@ -429,6 +429,20 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Additional Attribute-3', value: 'additionalAttribute3' },
     // Add more if you expect more dynamic attributes in the list view
   ],
+  [MODULES.RFQ]: [
+    { label: 'RFQ ID', value: 'rfqId' },
+    { label: 'Opportunity ID', value: 'opportunityId' },
+    { label: 'Item Code', value: 'itemCode' },
+    { label: 'Delivery Scheduled', value: 'deliveryScheduled' },
+    { label: 'Quotation Validity (Days)', value: 'quotationValidityDays' },
+    { label: 'Status', value: 'status' },
+    { label: 'Quote submission date', value: 'quoteSubmissionDate' },
+    { label: 'Requested Quantity', value: 'requestedQuantity' },
+    { label: 'Trial lot cost (INR)', value: 'trialLotCost' },
+    { label: 'Payment terms', value: 'paymentTerms' },
+    { label: 'Total Cost (INR)', value: 'totalCost' },
+    { label: 'Documents', value: 'documents' },
+  ],
 };
 
 const uomData = [
