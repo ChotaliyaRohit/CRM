@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import Loader from '@/component/commons/loader/Loader';
 
 const Component = dynamic(
-  () => import('@/component/pages/crm-selling/selling/customer/List'),
+  () => import('@/component/pages/crm-selling/selling/customer/CustomerList'),
   {
     loading: () => <Loader />,
     ssr: false

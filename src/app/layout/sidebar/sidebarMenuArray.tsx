@@ -144,13 +144,27 @@ const sidebarMenuArray = [
                 "displayName": "Customer",
                 "formLink": "/customer",
                 "formOrder": 2
-            },
-            {
+            }, {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemFamily",
+                "displayName": "Item Family",
+                "formLink": "/item-family",
+                "formOrder": 2
+            }, {
                 "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemType",
                 "displayName": "Item Type",
                 "formLink": "/item-type",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemSeries",
+                "displayName": "Item Series",
+                "formLink": "/item-series",
                 "formOrder": 2
             },
             {

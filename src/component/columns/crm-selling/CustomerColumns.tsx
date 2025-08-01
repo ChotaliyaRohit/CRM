@@ -2,12 +2,14 @@
 import React from 'react';
 import { ColumnsType } from 'antd/es/table';
 import { COMMON_TEXTS } from '@/utils/enums';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFunction';
 import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
-import { Flex, Button, Checkbox } from 'antd/es';
+import { Flex, Button, Checkbox, message } from 'antd/es';
 import { HeartOutlined } from '@ant-design/icons';
 import InputBox from '@/component/commons/commonInput/Input';
+import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
+import { useRouter } from 'next/navigation';
 
 interface CustomerDataType {
     key: string;
@@ -18,7 +20,28 @@ interface CustomerDataType {
     lastUpdated: string;
 }
 
-export const CustomerColumns = ({ handleClick }: any): ColumnsType<CustomerDataType> => {
+export const CustomerColumns = () => {
+    const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const router = useRouter();
+    const dispatch = useDispatch();
+
+    const handleClick = (id: any, eventType: string) => {
+        console.log(id, 'id', eventType);
+
+        if (eventType === COMMON_TEXTS.DELETE) {
+            dispatch(
+                reduxSliceData({ key: 'deleteModalId', data: id })
+            );
+            dispatch(addOpenModal('deleteModal'));
+        } else if (eventType == COMMON_TEXTS.LIKE) {
+            message.info(`${id} liked successfully!`);
+
+        } else {
+            router.push(`/${currentModule}/${eventType}/${id}`);
+            dispatch(reduxSliceData({ key: 'eventType', data: eventType }));
+            dispatch(reduxSliceData({ key: 'eventId', data: id }));
+        }
+    };
     const { fieldPermissions } = useSelector((state: any) => state.reduxData);
     const columns: ColumnsType<CustomerDataType> = [
         {
@@ -66,28 +89,27 @@ export const CustomerColumns = ({ handleClick }: any): ColumnsType<CustomerDataT
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 180,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(COMMON_TEXTS.VIEW, record)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(COMMON_TEXTS.EDIT, record)}
+                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(COMMON_TEXTS.DELETE, record)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(COMMON_TEXTS.LIKE, record)}
+                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

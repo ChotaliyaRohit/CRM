@@ -56,6 +56,7 @@ import DepartmentMasterDetailsForm from "@/component/forms/crm-selling/Departmen
 import InputMaterialAttributesDetailsForm from "@/component/forms/crm-selling/InputMaterialAttributesDetailsForm";
 import RawMaterialSpecificationDetailsForm from "@/component/forms/crm-selling/RawMaterialSpecificationDetailsForm";
 import { ShouldOtherTabsDisabled } from "@/utils/functions/ShouldOtherTabsDisabled";
+import CustomerDetailsForm from "@/component/forms/crm-selling/CustomerDetailsForm";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -209,17 +210,18 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
             { key: "contract-template-details", tab: "Details", hasForm: true, component: ContractTemplateDetailsForm },
         ],
         [MODULES.CUSTOMER]: [ // NEW: Customer module tabs
-            { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsBasicForm },
-            { key: "customer-address-contact", tab: "Address & Contact", hasForm: true, component: CustomerAddressContactForm }, // Reusing CustomerDetailsForm for now, could be separate
-            { key: "customer-tax", tab: "Tax", hasForm: true, component: CustomerTaxForm }, // Reusing CustomerDetailsForm
+            { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsForm },
+            // { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsBasicForm },
+            // { key: "customer-address-contact", tab: "Address & Contact", hasForm: true, component: CustomerAddressContactForm }, // Reusing CustomerDetailsForm for now, could be separate
+            // { key: "customer-tax", tab: "Tax", hasForm: true, component: CustomerTaxForm }, // Reusing CustomerDetailsForm
 
-            { key: "customer-accounting", tab: "Accounting", hasForm: true, component: CustomerAccountingForm },
+            // { key: "customer-accounting", tab: "Accounting", hasForm: true, component: CustomerAccountingForm },
 
-            { key: "customer-sales-team", tab: "Sales Team", hasForm: true, component: CustomerSalesTeamForm },
-            { key: "customer-settings", tab: "Settings", hasForm: true, component: CustomerSettingsForm }, // Reusing CustomerDetailsForm
-            {
-                key: "customer-portal-users", tab: "Portal Users", isInline: true, hasForm: false, data: DUMMY_CUSTOMER_PORTAL_USERS, columns: CustomerPortalUserColumns()
-            },
+            // { key: "customer-sales-team", tab: "Sales Team", hasForm: true, component: CustomerSalesTeamForm },
+            // { key: "customer-settings", tab: "Settings", hasForm: true, component: CustomerSettingsForm }, // Reusing CustomerDetailsForm
+            // {
+            //     key: "customer-portal-users", tab: "Portal Users", isInline: true, hasForm: false, data: DUMMY_CUSTOMER_PORTAL_USERS, columns: CustomerPortalUserColumns()
+            // },
         ],
         [MODULES.QUOTATION]: [ // NEW: Quotation module tabs
             {

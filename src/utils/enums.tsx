@@ -105,6 +105,8 @@ export enum MODULES {
     ITEM_PROPERTY = "item-property",
     RAW_MATERIAL = "raw-material",
     RFQ = "rfq",
+    ITEM_FAMILY = "item-family",
+    ITEM_SERIES = "item-series",
 }
 export enum ALL_TABS {
     LEAD = 1,
