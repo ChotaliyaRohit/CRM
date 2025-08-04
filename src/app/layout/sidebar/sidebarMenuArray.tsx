@@ -138,14 +138,35 @@ const sidebarMenuArray = [
                 "formOrder": 2
             },
             {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemProperty",
+                "displayName": "Item Property",
+                "formLink": "/item-property",
+                "formOrder": 2
+            },
+            {
                 "formGroupId": 0,
                 "formId": 30,
                 "formName": "customer",
                 "displayName": "Customer",
                 "formLink": "/customer",
                 "formOrder": 2
-            },
-            {
+            }, {
+                "formGroupId": 1,
+                "formId": 34, // Use a new unique ID
+                "formName": "customerTypeListing",
+                "displayName": "Customer Type",
+                "formLink": "/customer-type",
+                "formOrder": 6
+            }, {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemFamily",
+                "displayName": "Item Family",
+                "formLink": "/item-family",
+                "formOrder": 2
+            }, {
                 "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemType",
@@ -156,11 +177,12 @@ const sidebarMenuArray = [
             {
                 "formGroupId": 1,
                 "formId": 30,
-                "formName": "ItemProperty",
-                "displayName": "Item Property",
-                "formLink": "/item-property",
+                "formName": "ItemSeries",
+                "displayName": "Item Series",
+                "formLink": "/item-series",
                 "formOrder": 2
             },
+
             {
                 "formGroupId": 1,
                 "formId": 30,
@@ -168,6 +190,30 @@ const sidebarMenuArray = [
                 "displayName": "RFQ",
                 "formLink": "/rfq",
                 "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 32, // Use a new unique ID
+                "formName": "departmentListing",
+                "displayName": "Department",
+                "formLink": "/department",
+                "formOrder": 4
+            },
+            {
+                "formGroupId": 1,
+                "formId": 33, // Use a new unique ID
+                "formName": "machineListing",
+                "displayName": "Machine",
+                "formLink": "/machine",
+                "formOrder": 5
+            },
+            {
+                "formGroupId": 1,
+                "formId": 35, // Use a new unique ID
+                "formName": "processListing",
+                "displayName": "Process Master",
+                "formLink": "/process",
+                "formOrder": 7
             },
             {
                 "formGroupId": 1,

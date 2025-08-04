@@ -12,8 +12,6 @@ import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
 import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
-import { capitalizeFirstLetter } from '@/utils/functions/commonFunction';
-import { ItemTypeColumns } from '@/component/columns/crm-selling/ItemTypeColumn';
 import { ItemPropertyColumns } from '@/component/columns/crm-selling/ItemPropertyColumn';
 
 const ItemTypeList: React.FC = () => {

@@ -602,3 +602,49 @@ export const DUMMY_RFQ_ITEMS = Array.from({ length: 12 }, (_, i) => ({
     quotationValidityDays: 90,
     status: ['Accepted', 'Pending', 'Rejected'][i % 3],
 }))
+
+// --- Department Dummy Data ---
+export const DUMMY_DEPARTMENTS = Array.from({ length: 5 }, (_, i) => ({
+    key: `DEP${(i + 1).toString().padStart(3, '0')}`,
+    id: `DEP${(i + 1).toString().padStart(3, '0')}`,
+    departmentName: `Department ${i + 1}`,
+    departmentCode: `D${(i + 1).toString().padStart(2, '0')}`,
+    departmentHOD: `HOD${(i + 1).toString().padStart(2, '0')}`,
+    departmentChecker: `Checker${(i + 1).toString().padStart(2, '0')}`,
+    lastUpdated: '2024-07-28',
+}))
+
+// --- Machine Dummy Data ---
+export const DUMMY_MACHINES = Array.from({ length: 10 }, (_, i) => ({
+    key: `MACH${(i + 1).toString().padStart(3, '0')}`,
+    id: `MACH${(i + 1).toString().padStart(3, '0')}`,
+    machineName: `Machine ${(i + 1)}`,
+    department: `Department ${(i + 1)}`,
+    machineType: `Machine Type ${(i + 1)}`,
+    workStation: `Workstation ${(i + 1)}`,
+    capacity: `Capacity ${(i + 1)}`,
+    active: i % 2 === 0,
+    lastUpdated: `2024-07-${(i + 1).toString().padStart(2, '0')}`,
+}))
+// src/dummyData.ts
+
+// ... (previous dummy data)
+
+export const DUMMY_CUSTOMER_TYPES = Array.from({ length: 12 }, (_, i) => ({
+    key: `CUST00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerType: `Customer Type ${(i + 1)}`,
+    description: `Description for Customer Type ${(i + 1)}`,
+}))
+// src/dummyData.ts
+
+// ... (previous dummy data)
+
+export const DUMMY_PROCESSES = Array.from({ length: 12 }, (_, i) => ({
+    key: `PROC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    processName: `Process ${(i + 1)}`,
+    description: `Description for Process ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))

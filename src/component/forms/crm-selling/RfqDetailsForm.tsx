@@ -1,146 +1,182 @@
 // src/component/forms/rfq/RfqDetailsForm.tsx
-import React from 'react';
-import { Form, Typography, Upload, Button, DatePicker, InputNumber } from 'antd';
+import React, { useState } from 'react';
+import { Form, Typography, Upload, Button, InputNumber, message } from 'antd/es'; // Import message for success/error
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
-import { UploadOutlined } from '@ant-design/icons';
-import moment from 'moment'; // For DatePicker default values and formatting
-import { commonOptions } from '@/utils/constant'; // Assuming options for Opportunity ID, Item Code, Status, Payment Terms
 import Datepicker from '@/component/commons/commondatepicker/datepicker';
+import { UploadOutlined } from '@ant-design/icons';
+import { commonOptions } from '@/utils/constant';
 
 const { Title } = Typography;
-// const { TextArea } = InputBox;
 
 interface RfqDetailsFormProps {
     form: any; // Ant Design form instance
-    disabled: boolean
+    disabled: boolean;
 }
 
-const RfqDetailsForm: React.FC<RfqDetailsFormProps> = ({ form, disabled }) => {
-    // Dummy file list for Upload component
-    const dummyFileList = [
-        {
-            uid: '-1',
-            name: 'example.pdf',
-            status: 'done',
-            url: 'http://www.africau.edu/images/default/sample.pdf',
-        },
-    ];
+const RfqDetailsForm: React.FC<RfqDetailsFormProps> = ({ form }) => {
+    // Initialize fileList as an empty array, or with pre-existing files if applicable
+    const [fileList, setFileList] = useState<any[]>([]); // Use any[] for the file list
+    // If importFileData is meant to store all file data, it should also be an array
+    const [importFileData, setImportFileData] = useState<any[]>([]); // Change to array if it holds multiple files
+    const [loading, setLoading] = useState(false); // This seems to relate to an external upload process, keep as is for now
 
-    const normFile = (e: any) => {
-        if (Array.isArray(e)) {
-            return e;
-        }
-        return e?.fileList;
+    const UploadProps = {
+        // Correctly handle the fileList from the onChange event for multiple files
+        onChange: ({ file, fileList: newFileListFromEvent }: any) => {
+            // newFileListFromEvent is the updated list of files managed by Ant Design Upload
+            setFileList(newFileListFromEvent);
+
+            // If importFileData needs to contain the originFileObj for all files:
+            const originFiles = newFileListFromEvent.map((f: any) => f.originFileObj);
+            setImportFileData(originFiles);
+
+            // Update form field with the new fileList
+            form.setFieldsValue({ fileUpload: newFileListFromEvent });
+
+            // Optional: Handle status messages for individual files
+            if (file.status === 'done') {
+                message.success(`${file.name} uploaded successfully.`);
+            } else if (file.status === 'error') {
+                message.error(`${file.name} upload failed.`);
+            }
+        },
+        fileList: fileList, // Ensure this points to the state
+        maxCount: 5, // Remove this line to allow multiple files
+        multiple: true, // Add this prop to explicitly enable multiple file selection
+        onRemove: (file: any) => {
+            // Logic to remove a file from the list
+            const newFileList = fileList.filter(item => item.uid !== file.uid);
+            setFileList(newFileList);
+            setImportFileData(newFileList.map((f: any) => f.originFileObj)); // Update importFileData
+            form.setFieldsValue({ fileUpload: newFileList });
+            message.info(`${file.name} removed.`);
+            return true; // Allow Ant Design to remove it visually
+        },
+        // 'action' or 'customRequest' will handle the actual upload to the server
+        // For now, using 'beforeUpload={() => false}' means files won't be sent automatically
+        // You'll need a button click or form submission to trigger the actual upload logic
     };
 
     return (
         <div className="p-4">
-            <div className="grid grid-cols-3 md:grid-cols-2 gap-x-6 gap-y-4">
-                <InputBox label="RFQ ID" name="rfqId" inputPlaceholder="Auto-Generated" disabled />
-                <SelectBox keyField='key' valueField='label' label="Opportunity ID " name="opportunityId" selectOptions={commonOptions.filter(opt => ['OP_2025_01', 'OP_2025_02'].includes(opt.label))} selectPlaceholder="Select Opportunity ID" rules={[{ required: true, message: 'Opportunity ID is required!' }]} />
-                <SelectBox keyField='key' valueField='label' label="Item Code " name="itemCode" selectOptions={commonOptions.filter(opt => ['SR-IS01-001', 'CR-BC02-005'].includes(opt.label))} selectPlaceholder="Select Item Code" rules={[{ required: true, message: 'Item Code is required!' }]} />
-
-                {/* <Form.Item label="Delivery Scheduled " name="deliveryScheduled" rules={[{ required: true, message: 'Delivery Scheduled date is required!' }]}>
-                    <DatePicker className="w-full" format="YYYY-MM-DD" />
-                </Form.Item> */}
-                <Datepicker
-                    label="Delivery Scheduled"
-                    name="deliveryScheduled"
-                    required={false}
-                    showTime={false}
-                    format="DD-MMM-YYYY"
-                    placeholder="Select delivery scheduled date"
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                <SelectBox
+                    keyField='key'
+                    valueField='label'
+                    label="Opportunity ID"
+                    name="opportunityId"
+                    selectOptions={commonOptions.filter(opt => ['OP_2025_01', 'OP_2025_02'].includes(opt.label))}
+                    selectPlaceholder="Select Opportunity ID"
+                    rules={[{ required: true, message: 'Opportunity ID is required!' }]}
                 />
 
-                <Form.Item label="Quotation Validity (Days) " name="quotationValidityDays" rules={[{ required: true, message: 'Quotation Validity is required!' }]}>
-                    <InputNumber min={0} className="w-full" placeholder="Enter Validity Days" />
-                </Form.Item>
+                <InputBox
+                    label="Customer Name"
+                    name="customerName"
+                    inputPlaceholder="Enter Customer Name"
+                    disabled
+                />
+
+                <SelectBox
+                    keyField='key'
+                    valueField='label'
+                    label="Item Code"
+                    name="itemCode"
+                    selectOptions={commonOptions.filter(opt => ['SR-IS01-001', 'CR-BC02-005'].includes(opt.label))}
+                    selectPlaceholder="Select Item Code"
+                    rules={[{ required: true, message: 'Item Code is required!' }]}
+                />
+
+                <InputBox
+                    label="Quantity"
+                    name="quantity"
+                    inputPlaceholder=""
+                    rules={[
+                        { required: true, message: 'Quantity is required!' },
+                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
+                    ]}
+                />
+
+                <InputBox
+                    label="Quotation Validity (Days)"
+                    name="quotationValidityDays"
+                    inputPlaceholder=""
+                    rules={[
+                        { required: true, message: 'Quotation Validity is required!' },
+                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
+                    ]}
+                />
+
+                <Datepicker
+                    label="Delivery Schedule"
+                    name="deliverySchedule"
+                    required={true}
+                    showTime={false}
+                    format="DD-MMM-YYYY"
+                    placeholder=""
+                />
+
+                <Datepicker
+                    label="Quote Submission Date"
+                    name="quoteSubmissionDate"
+                    required={true}
+                    showTime={false}
+                    format="DD-MMM-YYYY"
+                    placeholder=""
+                />
 
                 <SelectBox
                     keyField='value'
                     valueField='label'
-                    label="Status " name="status" selectOptions={commonOptions.filter(opt => ['Accepted', 'Hold', 'Rejected', 'In Review'].includes(opt.label))} selectPlaceholder="Select Status" rules={[{ required: true, message: 'Status is required!' }]} />
+                    label="Status"
+                    name="status"
+                    selectOptions={commonOptions.filter(opt => ['Accepted', 'Hold', 'Rejected', 'In Review'].includes(opt.label))}
+                    selectPlaceholder=" Select Status"
+                    rules={[{ required: true, message: 'Status is required!' }]}
+                />
 
-                {/* <Form.Item label="Quote submission date " name="quoteSubmissionDate" rules={[{ required: true, message: 'Quote submission date is required!' }]}>
-                    <DatePicker className="w-full" format="YYYY-MM-DD" />
-                </Form.Item> */}
-                <Datepicker
-                    label="Quote submission date"
-                    name="quoteSubmissionDate"
-                    required={false}
-                    showTime={false}
-                    format="DD-MMM-YYYY"
-                    placeholder="Select quote submission date"
-                />
                 <InputBox
-                    label="Requested Quantity"
-                    name="requestedQuantity"
-                    required
-                    inputPlaceholder="Enter Requested Quantity"
-                    validateAsNumber={false}
-                    validateAsString={false}
-                    max={5}
-                    rules={[
-                        {
-                            pattern: /^[0-9]*$/,
-                            message: 'Only numeric characters are allowed',
-                        },
-                    ]}
+                    isTextArea={true}
+                    label="Payment Terms"
+                    name="paymentTerms"
+                    inputPlaceholder=" Enter Payment Terms"
+                    rows={3}
+                    autoSize={{ minRows: 3, maxRows: 5 }}
                 />
-                {/* 
-                <Form.Item label="Trial lot cost (INR)" name="trialLotCost">
-                    <InputNumber
-                        min={0}
-                        formatter={value => `₹ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                        // parser={value => value ? parseFloat(value.replace(/₹\s?|(,*)/g, '')) : 0}
-                        className="w-full"
-                        placeholder="Enter Trial Lot Cost"
-                    />
-                </Form.Item> */}
+
                 <InputBox
-                    label="Trial Lot Cost"
+                    label="Trial Lot Cost(INR)"
                     name="trialLotCost"
-                    required
                     inputPlaceholder="Enter Trial lost Cost"
-                    validateAsNumber={false}
-                    validateAsString={false}
-                    max={5}
                     rules={[
-                        {
-                            pattern: /^[0-9]*$/,
-                            message: 'Only numeric characters are allowed',
-                        },
+                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
                     ]}
                 />
 
-                <InputBox isTextArea label="Payment terms" name="paymentTerms" inputPlaceholder="Enter Payment Terms" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} className="col-span-full" />
                 <InputBox
-                    label="Total Cost"
+                    label="Total Cost(INR)"
                     name="totalCost"
-                    required
                     inputPlaceholder="Enter Total Cost"
-                    validateAsNumber={false}
-                    validateAsString={false}
-                    max={5}
                     rules={[
-                        {
-                            pattern: /^[0-9]*$/,
-                            message: 'Only numeric characters are allowed',
-                        },
+                        { required: true, message: 'Total Cost is required!' },
+                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
                     ]}
                 />
 
-
-
-
-                <Form.Item label="Documents" name="documents" valuePropName="fileList" getValueFromEvent={normFile} className="col-span-full">
-                    <Upload name="files" action="/upload.do" listType="text" defaultFileList={dummyFileList}>
-                        <Button icon={<UploadOutlined />}>Click to Upload</Button>
+                <Form.Item
+                    name="fileUpload"
+                    label="Upload Documents"
+                    valuePropName="fileList"
+                    getValueFromEvent={(e) => e.fileList}
+                    rules={[{ required: false, message: 'Please upload at least one file!' }]} // Changed to false for flexibility
+                >
+                    <Upload {...UploadProps} beforeUpload={() => false} disabled={loading}>
+                        <Button icon={<UploadOutlined />} className='uploads-items'>Click to Upload</Button>
                     </Upload>
                 </Form.Item>
             </div>
-        </div >
+        </div>
     );
 };
 

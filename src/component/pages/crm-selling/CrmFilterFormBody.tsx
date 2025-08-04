@@ -27,11 +27,13 @@ import TerritoryFilterForm from '@/component/forms/filterForm/TerritoryFilterFor
 import CustomerGroupFilterForm from '@/component/forms/filterForm/CustomerGroupFilterForm';
 import MaterialGradeFilterForm from '@/component/forms/filterForm/MaterialGradeFilterForm';
 import RollerTypeFilterForm from '@/component/forms/filterForm/RollerTypeFilterForm';
-import DepartmentMasterFilterForm from '@/component/forms/filterForm/DepartmentMasterFilterForm';
+import DepartmentMasterFilterForm from '@/component/forms/filterForm/DepartmentFilterForm';
 import CustomerMasterFilterForm from '@/component/forms/filterForm/CustomerMasterFilterForm';
 import InputMaterialAttributesFilterForm from '@/component/forms/crm-selling/InputMaterialAttributesFilterForm';
 import RawMaterialSpecificationFilterForm from '@/component/forms/crm-selling/RawMaterialSpecificationFilterForm';
 import RfqFilterForm from '@/component/forms/filterForm/RfqFilterFprm';
+import CustomerTypeFilterForm from '@/component/forms/filterForm/CustomerTypeFilterForm';
+import ProcessMasterFilterForm from '@/component/forms/filterForm/ProcessMasterFilterForm';
 
 interface CrmFilterFormBodyProps {
     currentModule: MODULES;
@@ -63,6 +65,10 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
         case MODULES.LEAD_TYPE: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.ITEM_TYPE: // NEW: Case for Opportunity Type module
+            return <OpportunityTypeFilterForm />;
+        case MODULES.ITEM_FAMILY: // NEW: Case for Opportunity Type module
+            return <OpportunityTypeFilterForm />;
+        case MODULES.ITEM_SERIES: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.LEAD_STATUS: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
@@ -114,6 +120,12 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <RawMaterialSpecificationFilterForm />;
         case MODULES.RFQ: // NEW: Case for RFQ module
             return <RfqFilterForm />;
+        case MODULES.MACHINE: // NEW: Case for Department Master module
+            return <OpportunityTypeFilterForm />;
+        case MODULES.CUSTOMER_TYPE: // NEW: Case for Department Master module
+            return <CustomerTypeFilterForm />;
+        case MODULES.PROCESS_MASTER:
+            return <ProcessMasterFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

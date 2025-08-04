@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { rolePermiListArray } from '@/utils/functions/commonFunction';
 import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
-import { Flex, Button, message, Tag } from 'antd';
+import { Flex, Button, message, Tag } from 'antd/es';
 import { HeartOutlined, UploadOutlined } from '@ant-design/icons';
 
 interface RfqDataType {

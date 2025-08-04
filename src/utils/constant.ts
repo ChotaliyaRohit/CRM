@@ -442,6 +442,13 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Payment terms', value: 'paymentTerms' },
     { label: 'Total Cost (INR)', value: 'totalCost' },
     { label: 'Documents', value: 'documents' },
+  ], [MODULES.CUSTOMER_TYPE]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Customer Type', value: 'customerType' },
+    { label: 'Description', value: 'description' },
+  ], [MODULES.PROCESS_MASTER]: [
+    { label: 'Process Name', value: 'processName' },
+    { label: 'Description', value: 'description' },
   ],
 };
 
