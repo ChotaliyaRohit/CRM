@@ -27,7 +27,7 @@ import TerritoryFilterForm from '@/component/forms/filterForm/TerritoryFilterFor
 import CustomerGroupFilterForm from '@/component/forms/filterForm/CustomerGroupFilterForm';
 import MaterialGradeFilterForm from '@/component/forms/filterForm/MaterialGradeFilterForm';
 import RollerTypeFilterForm from '@/component/forms/filterForm/RollerTypeFilterForm';
-import DepartmentMasterFilterForm from '@/component/forms/filterForm/DepartmentMasterFilterForm';
+import DepartmentMasterFilterForm from '@/component/forms/filterForm/DepartmentFilterForm';
 import CustomerMasterFilterForm from '@/component/forms/filterForm/CustomerMasterFilterForm';
 import InputMaterialAttributesFilterForm from '@/component/forms/crm-selling/InputMaterialAttributesFilterForm';
 import RawMaterialSpecificationFilterForm from '@/component/forms/crm-selling/RawMaterialSpecificationFilterForm';
@@ -118,6 +118,8 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <RawMaterialSpecificationFilterForm />;
         case MODULES.RFQ: // NEW: Case for RFQ module
             return <RfqFilterForm />;
+        case MODULES.MACHINE: // NEW: Case for Department Master module
+            return <DepartmentMasterFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

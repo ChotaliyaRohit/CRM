@@ -107,6 +107,7 @@ export enum MODULES {
     RFQ = "rfq",
     ITEM_FAMILY = "item-family",
     ITEM_SERIES = "item-series",
+    MACHINE = "machine",
 }
 export enum ALL_TABS {
     LEAD = 1,

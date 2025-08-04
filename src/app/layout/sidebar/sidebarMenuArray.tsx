@@ -138,6 +138,14 @@ const sidebarMenuArray = [
                 "formOrder": 2
             },
             {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ItemProperty",
+                "displayName": "Item Property",
+                "formLink": "/item-property",
+                "formOrder": 2
+            },
+            {
                 "formGroupId": 0,
                 "formId": 30,
                 "formName": "customer",
@@ -167,14 +175,7 @@ const sidebarMenuArray = [
                 "formLink": "/item-series",
                 "formOrder": 2
             },
-            {
-                "formGroupId": 1,
-                "formId": 30,
-                "formName": "ItemProperty",
-                "displayName": "Item Property",
-                "formLink": "/item-property",
-                "formOrder": 2
-            },
+
             {
                 "formGroupId": 1,
                 "formId": 30,
@@ -182,6 +183,22 @@ const sidebarMenuArray = [
                 "displayName": "RFQ",
                 "formLink": "/rfq",
                 "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 32, // Use a new unique ID
+                "formName": "departmentListing",
+                "displayName": "Department",
+                "formLink": "/department",
+                "formOrder": 4
+            },
+            {
+                "formGroupId": 1,
+                "formId": 33, // Use a new unique ID
+                "formName": "machineListing",
+                "displayName": "Machine",
+                "formLink": "/machine",
+                "formOrder": 5
             },
             {
                 "formGroupId": 1,
