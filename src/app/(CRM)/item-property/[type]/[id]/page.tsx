@@ -1,4 +1,3 @@
-// src/app/(main)/crm/sales_stage/[id]/page.tsx
 'use client'; // This is a client component
 
 import React from 'react';

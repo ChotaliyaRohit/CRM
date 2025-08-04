@@ -1,24 +1,24 @@
-// src/component/pages/crm/departmentMaster/DepartmentMasterList.tsx
+// src/component/pages/masters/DepartmentList.tsx
 'use client';
 
 import React, { useEffect, useState } from 'react';
 import { Form, Layout, message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
-import { DepartmentMasterColumns } from '@/component/columns/crm-selling/DepartmentMasterColumns';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import { DUMMY_DEPARTMENT_MASTER_ITEMS } from '@/dummyData';
+import { DUMMY_DEPARTMENTS } from '@/dummyData';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
-import CrmCommonHeader from '../../CrmCommonHeader';
-import CrmFilter from '../../CrmFilter';
-import SideFilterPanel from '../../CrmSideFilter';
+import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
+import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
+import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
+import { DepartmentColumns } from '@/component/columns/crm-selling/DepartmentColumn';
 
-const List = () => {
+const List: React.FC = () => {
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_DEPARTMENT_MASTER_ITEMS);
+    const [tableData, setTableData] = useState(DUMMY_DEPARTMENTS);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [filterForm] = Form.useForm();
 
@@ -45,23 +45,28 @@ const List = () => {
     const handleFilterFormSubmit = async (values: any) => {
         console.log(`Applying dynamic filters for ${currentModule}:`, values);
         message.success('Dynamic filters applied successfully!');
-        const filteredData = DUMMY_DEPARTMENT_MASTER_ITEMS.filter(item => {
-            const selectDepartment = values.selectDepartment ? String(values.selectDepartment).toLowerCase() : '';
-            const selectHOD = values.selectHOD ? String(values.selectHOD).toLowerCase() : '';
-            const searchText = values.searchText ? String(values.searchText).toLowerCase() : '';
+        const filteredData = DUMMY_DEPARTMENTS.filter(item => {
+            const field = values.field;
+            const condition = values.condition;
+            const value = values.value ? String(values.value).toLowerCase() : '';
 
-            const matchesDepartment = !selectDepartment || String(item.departmentName).toLowerCase().includes(selectDepartment);
-            const matchesHOD = !selectHOD || String(item.hodSupervisor).toLowerCase().includes(selectHOD);
-            const matchesSearchText = !searchText ||
-                String(item.departmentName).toLowerCase().includes(searchText) ||
-                String(item.departmentCode).toLowerCase().includes(searchText) ||
-                String(item.hodSupervisor).toLowerCase().includes(searchText) ||
-                String(item.departmentChecker).toLowerCase().includes(searchText);
+            if (!value) return true;
 
-            return matchesDepartment && matchesHOD && matchesSearchText;
+            const itemValue = String((item as any)[field] || '').toLowerCase();
+
+            switch (condition) {
+                case 'equals':
+                    return itemValue === value;
+                case 'contains':
+                    return itemValue.includes(value);
+                case 'startsWith':
+                    return itemValue.startsWith(value);
+                default:
+                    return true;
+            }
         });
         setTableData(filteredData);
-        dispatch(addOpenModal('')); // Close the modal
+        dispatch(addOpenModal(''));
     };
 
     const handleFormFailed = (errorInfo: any) => {
@@ -71,13 +76,13 @@ const List = () => {
 
     return (
         <>
-            <CrmCommonHeader />
+            <CrmCommonHeader addBtnTitle="Add Department" />
             <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
                 <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                     <CrmFilter />
                     <CommonTableComponent
-                        columns={DepartmentMasterColumns()}
+                        columns={DepartmentColumns()}
                         data={tableData}
                         allowInlineEdit={false}
                         onSaveInlineEdit={handleSaveInlineEdit}
@@ -92,3 +97,4 @@ const List = () => {
 };
 
 export default List;
+
