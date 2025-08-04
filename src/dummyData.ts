@@ -636,3 +636,15 @@ export const DUMMY_CUSTOMER_TYPES = Array.from({ length: 12 }, (_, i) => ({
     customerType: `Customer Type ${(i + 1)}`,
     description: `Description for Customer Type ${(i + 1)}`,
 }))
+// src/dummyData.ts
+
+// ... (previous dummy data)
+
+export const DUMMY_PROCESSES = Array.from({ length: 12 }, (_, i) => ({
+    key: `PROC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    processName: `Process ${(i + 1)}`,
+    description: `Description for Process ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))

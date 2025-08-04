@@ -33,6 +33,7 @@ import InputMaterialAttributesFilterForm from '@/component/forms/crm-selling/Inp
 import RawMaterialSpecificationFilterForm from '@/component/forms/crm-selling/RawMaterialSpecificationFilterForm';
 import RfqFilterForm from '@/component/forms/filterForm/RfqFilterFprm';
 import CustomerTypeFilterForm from '@/component/forms/filterForm/CustomerTypeFilterForm';
+import ProcessMasterFilterForm from '@/component/forms/filterForm/ProcessMasterFilterForm';
 
 interface CrmFilterFormBodyProps {
     currentModule: MODULES;
@@ -123,6 +124,8 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <OpportunityTypeFilterForm />;
         case MODULES.CUSTOMER_TYPE: // NEW: Case for Department Master module
             return <CustomerTypeFilterForm />;
+        case MODULES.PROCESS_MASTER:
+            return <ProcessMasterFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

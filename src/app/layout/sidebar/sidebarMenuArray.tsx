@@ -209,6 +209,14 @@ const sidebarMenuArray = [
             },
             {
                 "formGroupId": 1,
+                "formId": 35, // Use a new unique ID
+                "formName": "processListing",
+                "displayName": "Process Master",
+                "formLink": "/process",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
                 "formId": 30,
                 "formName": "Prospect",
                 "displayName": "Prospect",

@@ -1,6 +1,6 @@
 // src/component/forms/rfq/RfqDetailsForm.tsx
 import React, { useState } from 'react';
-import { Form, Typography, Upload, Button, InputNumber, message } from 'antd'; // Import message for success/error
+import { Form, Typography, Upload, Button, InputNumber, message } from 'antd/es'; // Import message for success/error
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import Datepicker from '@/component/commons/commondatepicker/datepicker';

@@ -109,6 +109,7 @@ export enum MODULES {
     ITEM_SERIES = "item-series",
     MACHINE = "machine",
     CUSTOMER_TYPE = "customer-type",
+    PROCESS_MASTER = "process",
 }
 export enum ALL_TABS {
     LEAD = 1,
