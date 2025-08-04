@@ -35,6 +35,11 @@ const MainLayout = ({ children }: any) => {
   const dispatch = useDispatch()
 
   useEffect(() => {
+      router.push(pathname); // Route to the valid path
+    setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+    return
     const checkAuthorization = async () => {
       // Check if permissionMenu is loaded
       if (!permissionMenu) {
@@ -82,10 +87,7 @@ const MainLayout = ({ children }: any) => {
 
     //REMOVE BELOW CODE AFTER PERMISSION WISE RESTRICTION ::
 
-    router.push(pathname); // Route to the valid path
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
+  
   }, [permissionMenu, router]);
 
 
@@ -129,14 +131,14 @@ const MainLayout = ({ children }: any) => {
 
   }
 
-  useEffect(() => {
-    if (token) {
-      rolePermiListing()
-    }
-    else if (!isResetTokenAvailable(searchParams)) {
-      router.push('/login')
-    }
-  }, [token])
+  // useEffect(() => {
+  //   if (token) {
+  //     rolePermiListing()
+  //   }
+  //   else if (!isResetTokenAvailable(searchParams)) {
+  //     router.push('/login')
+  //   }
+  // }, [token])
 
   if (pathname === '/login') {
     return <LoginPage />;

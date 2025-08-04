@@ -71,7 +71,7 @@ axios.interceptors.response.use(
       const refreshToken = Cookies.get('refreshToken');
       if (!refreshToken) {
         // No refresh token, redirect to login
-        navigateToLogin();
+        // navigateToLogin();
         return Promise.reject(error);
       }
       try {
@@ -104,7 +104,7 @@ axios.interceptors.response.use(
         Cookies.remove('token');
         Cookies.remove('refreshToken');
         localStorage.clear();
-        navigateToLogin();
+        // navigateToLogin();
         return Promise.reject(err);
       } finally {
         isRefreshing = false;
@@ -118,7 +118,7 @@ axios.interceptors.response.use(
 
 const navigateToLogin = () => {
   message.error("Session expired. Please log in again.");
-  window.location.href = '/login'; // Adjust to your login page route
+  // window.location.href = '/login'; // Adjust to your login page route
 };
 
 

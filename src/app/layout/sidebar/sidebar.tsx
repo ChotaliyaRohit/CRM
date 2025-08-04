@@ -54,15 +54,15 @@ const Sidebar = ({ resCollapsed }: any) => {
 
       dispatch(pagination({ pageSize: process.env.NEXT_PUBLIC_TABLE_PAGE, pageIndex: 1 }));
 
-      if (formId) {
-        const queryParams = { formId };
-        // Fetch sidebar permissions
-        const sidebarPermission = await getQueryFetch(queryParams, service.API_URL.rolePermissions.getFormId);
-        dispatch(reduxSliceData({
-          key: 'fieldPermissions',
-          data: sidebarPermission?.[0]?.formGroups[0]?.forms?.[0]?.fieldPermissions || []
-        }));
-      }
+      // if (formId) {
+      //   const queryParams = { formId };
+      //   // Fetch sidebar permissions
+      //   const sidebarPermission = await getQueryFetch(queryParams, service.API_URL.rolePermissions.getFormId);
+      //   dispatch(reduxSliceData({
+      //     key: 'fieldPermissions',
+      //     data: sidebarPermission?.[0]?.formGroups[0]?.forms?.[0]?.fieldPermissions || []
+      //   }));
+      // }
 
       // Update unit status in Redux
       dispatch(reduxSliceData({ key: 'unitStatus', data: true }));

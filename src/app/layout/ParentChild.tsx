@@ -22,20 +22,23 @@ const ParentChild = ({ children }: { children: any }) => {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const token = Cookies.get('token');
-    setTimeout(() => {
-      if (!token && !isResetTokenAvailable(searchParams)) {
-        router.push('/login');
-      } else {
+    // const token = Cookies.get('token');
+    // setTimeout(() => {
+    //   if (!token && !isResetTokenAvailable(searchParams)) {
+    //     router.push('/login');
+    //   } else {
+    //     setIsMounted(true); 
+    //   }
+    // }, 100); 
+        router.push('/');
+
         setIsMounted(true); 
-      }
-    }, 100); 
+
   }, [router]);
 
   if (!isMounted) {
     return null; 
   }
-
   return <div className={`block-main__top py-5 px-5 ${loadingApiStatus && !['/', '/machine-shop-planning', '/qc-check', '/chart'].includes(pathName) ? 'comman-loading' : ''}`}>{children}</div>;
 
 };

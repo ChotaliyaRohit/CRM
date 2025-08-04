@@ -98,7 +98,7 @@ const LoginPage = () => {
 
 
 
-    getHolidays();
+    // getHolidays();
   }, []);
 
   const encrypt = (plaintext: any) => {
@@ -121,29 +121,22 @@ const LoginPage = () => {
       password: encrypt(data?.password)
     }
 
-    const loginRes = await loginApiData(body, service?.API_URL?.login.listing)
-    if (loginRes?.apiStatus) {
       setTimeout(() => {
-        Cookies.set('token', loginRes?.apiData?.accessToken);
-        Cookies.set('refreshToken', loginRes?.apiData?.refreshToken, { expires: 3650 }); // Setting token in cookies with an expiration of 7 days
-        // const selectedMenu = Cookies.get('selectedMenu');
-        Cookies.set('isSubscriptionExpired', loginRes?.apiData?.isSubscriptionExpired);
+        // Cookies.set('token', loginRes?.apiData?.accessToken);
+        // Cookies.set('refreshToken', loginRes?.apiData?.refreshToken, { expires: 3650 }); // Setting token in cookies with an expiration of 7 days
+        // // const selectedMenu = Cookies.get('selectedMenu');
+        // Cookies.set('isSubscriptionExpired', loginRes?.apiData?.isSubscriptionExpired);
 
-        if (loginRes?.apiData?.isSubscriptionExpired) {
-          message.warning('Your subscription has expired. Please renew to continue accessing premium features.');
-        }
-
+        // if (loginRes?.apiData?.isSubscriptionExpired) {
+        //   message.warning('Your subscription has expired. Please renew to continue accessing premium features.');
+        // }
+        router.push('/');
         router.push(Cookies.get('selectedMenu') || '/');
         setLoading(true)
       }, 1000)
 
 
-    } else {
-      message.error(loginRes?.data?.apiErrorData ?? 'Please wait for a while and try again later')
-      setTimeout(() => {
-        setLoading(false)
-      }, 1000)
-    }
+  
   }
 
   const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (

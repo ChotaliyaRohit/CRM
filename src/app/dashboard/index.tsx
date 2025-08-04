@@ -67,11 +67,11 @@ const Dashboard = () => {
     }
     apiConfigs && await getDashboardListData(apiConfigs);
   };
-  useEffect(() => {
-    modalListing();
-    modalListingModuleWise(DASHBOARD_MODULES.QUICK_STATES, [currentYearStart, today])
-    modalListingModuleWise(DASHBOARD_MODULES.DOWNTIME_DISTRIBUTION, [currentYearStart, today])
-  }, [pathname])
+  // useEffect(() => {
+  //   modalListing();
+  //   modalListingModuleWise(DASHBOARD_MODULES.QUICK_STATES, [currentYearStart, today])
+  //   modalListingModuleWise(DASHBOARD_MODULES.DOWNTIME_DISTRIBUTION, [currentYearStart, today])
+  // }, [pathname])
 
   const handleMultiSelectChange = (type: string, dates: any,) => {
     if (dates && dates.length === 2) {
