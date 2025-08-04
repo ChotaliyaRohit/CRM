@@ -626,3 +626,13 @@ export const DUMMY_MACHINES = Array.from({ length: 10 }, (_, i) => ({
     active: i % 2 === 0,
     lastUpdated: `2024-07-${(i + 1).toString().padStart(2, '0')}`,
 }))
+// src/dummyData.ts
+
+// ... (previous dummy data)
+
+export const DUMMY_CUSTOMER_TYPES = Array.from({ length: 12 }, (_, i) => ({
+    key: `CUST00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerType: `Customer Type ${(i + 1)}`,
+    description: `Description for Customer Type ${(i + 1)}`,
+}))

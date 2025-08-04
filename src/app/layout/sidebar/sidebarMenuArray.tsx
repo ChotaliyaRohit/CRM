@@ -154,6 +154,13 @@ const sidebarMenuArray = [
                 "formOrder": 2
             }, {
                 "formGroupId": 1,
+                "formId": 34, // Use a new unique ID
+                "formName": "customerTypeListing",
+                "displayName": "Customer Type",
+                "formLink": "/customer-type",
+                "formOrder": 6
+            }, {
+                "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemFamily",
                 "displayName": "Item Family",

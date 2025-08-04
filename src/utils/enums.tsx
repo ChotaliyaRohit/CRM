@@ -108,6 +108,7 @@ export enum MODULES {
     ITEM_FAMILY = "item-family",
     ITEM_SERIES = "item-series",
     MACHINE = "machine",
+    CUSTOMER_TYPE = "customer-type",
 }
 export enum ALL_TABS {
     LEAD = 1,

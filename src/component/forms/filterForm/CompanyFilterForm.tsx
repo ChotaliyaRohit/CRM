@@ -9,10 +9,9 @@ const CompanyFilterForm: React.FC = () => {
     return (
         <div className="grid grid-cols-2 gap-x-6 gap-y-4">
             <Skeleton active={true} loading={false}>
-                <InputBox label="Company ID" name="companyIdFilter" inputPlaceholder="Enter Company ID" />
-                <InputBox label="Company Name" name="companyNameFilter" inputPlaceholder="Enter Company Name" />
+                <InputBox name="companyIdFilter" inputPlaceholder="Enter Company ID" />
+                <InputBox name="companyNameFilter" inputPlaceholder="Enter Company Name" />
                 <SelectBox
-                    label="Country"
                     name="countryFilter"
                     keyField="value"
                     valueField="label"
@@ -20,7 +19,6 @@ const CompanyFilterForm: React.FC = () => {
                     selectPlaceholder="Select Country"
                 />
                 <SelectBox
-                    label="Status"
                     name="companyStatusFilter"
                     keyField="value"
                     valueField="label"
