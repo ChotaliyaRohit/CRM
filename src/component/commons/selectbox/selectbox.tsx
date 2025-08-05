@@ -17,6 +17,7 @@ interface SelectBoxProps extends FormItemProps {
   maxCount?: any
   allowClear?: any,
   allowSearch?: boolean
+  labelIcon?:any
 }
 
 const SelectBox: React.FC<SelectBoxProps> = ({
@@ -37,6 +38,7 @@ const SelectBox: React.FC<SelectBoxProps> = ({
   maxCount,
   allowClear = true,
   allowSearch = true,
+  labelIcon,
   ...props
 }) => {
   const [searchValue, setSearchValue] = useState('');
@@ -88,13 +90,16 @@ const SelectBox: React.FC<SelectBoxProps> = ({
   return (
     <Form.Item
       {...restWorkCenterField}
-      label={label}
+      label={labelIcon && <span>{labelIcon}{label}</span>}
+      
       name={name}
       rules={rules || [{ required, message: 'This field is required' }]}
       {...props}
       className="form-item"
     >
+     
       <Select
+      
         allowClear={allowClear}
         {...(maxCount && { maxCount })}
         disabled={!!disabled}

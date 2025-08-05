@@ -1,5 +1,5 @@
 import { formatModuleName } from '@/utils/functions/commonFunction'
-import { ReloadOutlined, PlusOutlined, MenuOutlined } from '@ant-design/icons'
+import { ReloadOutlined, PlusOutlined, MenuOutlined, UserAddOutlined } from '@ant-design/icons'
 import { Button, Divider, Drawer, Flex, Form, Skeleton } from 'antd'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
@@ -21,7 +21,7 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
     const closeDrawer = () => setIsDrawerOpen(false)
 
     return (
-        <Flex wrap className='gap-4 items-center justify-between common-header mb-4'>
+        <Flex wrap className='gap-4 items-center justify-between common-header mb-4 p-4 rounded-10 shadow-md'>
             <BreadcrumbMain breadCum={breadCrum} />
 
             {!isDynamicRoute && (
@@ -78,7 +78,9 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
 
                 <div className='grid grid-cols-1 gap-2'>
                 <Skeleton active={true} loading={false}>
+                 
                     <SelectBox
+                      labelIcon={<UserAddOutlined/>}
                         label="Assigned To"
                         name="leadOwner"
                         keyField="value"
