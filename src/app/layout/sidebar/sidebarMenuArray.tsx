@@ -217,6 +217,21 @@ const sidebarMenuArray = [
             },
             {
                 "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Attribute",
+                "formLink": "/attribute",
+                "formOrder": 8
+            }, {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Variant ",
+                "formLink": "/variant",
+                "formOrder": 8
+            },
+            {
+                "formGroupId": 1,
                 "formId": 30,
                 "formName": "Prospect",
                 "displayName": "Prospect",
@@ -365,7 +380,8 @@ const sidebarMenuArray = [
                 "displayName": "Contract Template",
                 "formLink": "/contract-template",
                 "formOrder": 2
-            }
+            },
+
             // {
             //     "formGroupId": 1,
             //     "formId": 30,

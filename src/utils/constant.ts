@@ -450,6 +450,17 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Process Name', value: 'processName' },
     { label: 'Description', value: 'description' },
   ],
+  [MODULES.ATTRIBUTE]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Attribute Name', value: 'attributeName' },
+    { label: 'Attribute Value', value: 'attributeValue' },
+  ],
+  [MODULES.VARIANT]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Product Name', value: 'productName' },
+    { label: 'Attribute Name', value: 'attributeName' },
+    { label: 'Variant Name', value: 'variantName' },
+  ],
 };
 
 const uomData = [

@@ -648,3 +648,32 @@ export const DUMMY_PROCESSES = Array.from({ length: 12 }, (_, i) => ({
     status: i % 2 === 0,
 
 }))
+
+export const DUMMY_ATTRIBUTES = Array.from({ length: 12 }, (_, i) => ({
+    key: `ATTR00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    attributeName: `Attribute ${(i + 1)}`,
+    attributeValue: `Value for Attribute ${(i + 1)}`,
+}))
+
+export const DUMMY_VARIANTS = Array.from({ length: 12 }, (_, i) => ({
+    key: `VAR00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    productName: `Product ${(i + 1)}`,
+    attributeName: `Attribute ${(i + 1)}`,
+    variantName: `Variant ${(i + 1)}`,
+    variantSpecificCost: 10000,
+    description: `Description for Variant ${(i + 1)}`,
+}))
+export const DUMMY_CATEGORIES = [
+    {
+        key: 'CAT001',
+        id: 1,
+        categoryName: 'Capacity',
+    },
+    {
+        key: 'CAT002',
+        id: 2,
+        categoryName: 'Turret',
+    },
+];
