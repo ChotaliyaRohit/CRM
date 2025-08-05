@@ -3059,7 +3059,7 @@ html.dark {
 .filter-drawer{
     .ant-drawer-header{
         .ant-drawer-header-title{
-                flex-direction: row-reverse;
+            flex-direction: row-reverse;
         }
     }
 }
