@@ -461,6 +461,11 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Attribute Name', value: 'attributeName' },
     { label: 'Variant Name', value: 'variantName' },
   ],
+
+  [MODULES.CATEGORY]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Category Name', value: 'categoryName' },
+  ],
 };
 
 const uomData = [

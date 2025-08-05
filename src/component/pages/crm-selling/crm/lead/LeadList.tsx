@@ -34,18 +34,18 @@ const LeadList = () => {
   const dispatch = useDispatch();
   let tableData = DUMMY_LEAD_LISTING_DATA
   // Use the generic custom hook for data fetching
-  const {
-    // data:DUMMY_LEAD_LISTING_DATA,
-    // data:tableData,
-    loading,
-    error,
-    totalItems,
-    fetchData: fetchLeads
-  } = useFetchData<Lead>('machine-parts',
-    // , {
-    //   isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-    // }
-  );
+  // const {
+  //   // data:DUMMY_LEAD_LISTING_DATA,
+  //   // data:tableData,
+  //   loading,
+  //   error,
+  //   totalItems,
+  //   fetchData: fetchLeads
+  // } = useFetchData<Lead>('machine-parts',
+  //   // , {
+  //   //   isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+  //   // }
+  // );
 
   // Pass the module name here
 
@@ -97,7 +97,7 @@ const LeadList = () => {
         {/* Main Content */}
         <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
           <CrmFilter />
-          {error && <div className="text-red-500 text-center">Error: {error}</div>}
+          {/* {error && <div className="text-red-500 text-center">Error: {error}</div>} */}
           <CommonTableComponent
             columns={LeadColumns()}
             data={tableData}

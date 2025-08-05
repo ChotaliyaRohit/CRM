@@ -41,7 +41,7 @@ export const LeadColumns = () => {
             },
         },
         {
-            title: 'Lead Id', dataIndex: 'partId', key: 'partId', editable: true,
+            title: 'Lead Id', dataIndex: 'leadId', key: 'leadId', editable: true,
             inputComponent: InputBox,
             inputProps: {
                 inputPlaceholder: 'Enter name',

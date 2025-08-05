@@ -59,9 +59,8 @@ const CommonFormForTab: React.FC<any> = ({
         }
         dispatch(setActiveKey(['1']));
     };
-
     return (
-        <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
+        <Layout style={{ minHeight: 'auto' }} className='gap-4 bg-transparent layout-main'>
 
             <Form
                 form={form}

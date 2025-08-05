@@ -2,11 +2,11 @@ import dayjs from "dayjs";
 export const OPPORTUNITY_DATA = Array.from({ length: 20 }, (_, i) => ({
     id: i + 1,
     key: `${i + 1}`,
-    leadId: `LEAD-${1000 + i}`,
+    leadId: `Opportunity-${1000 + i}`,
     status: i % 2 === 0 ? 'Active' : 'Inactive',
     jobTitle: i % 3 === 0 ? 'Software Engineer' : 'Product Manager',
     organizationName: ['ABC Company', 'TechCorp', 'Retailify'][i % 3],
-    leadTitle: `Lead for Project ${i + 1}`,
+    leadTitle: `Opportunity for Project ${i + 1}`,
     name: `User ${i + 1}`,
     age: 22 + (i % 15),
     annualRevenue: 1000000 * (i + 1),

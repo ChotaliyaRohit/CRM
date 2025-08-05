@@ -36,6 +36,7 @@ import CustomerTypeFilterForm from '@/component/forms/filterForm/CustomerTypeFil
 import ProcessMasterFilterForm from '@/component/forms/filterForm/ProcessMasterFilterForm';
 import VariantFilterForm from '@/component/forms/filterForm/VariantFilterForm';
 import AttributeFilterForm from '@/component/forms/filterForm/AttributeFilterForm copy';
+import CategoryFilterForm from '@/component/forms/filterForm/CategoryFilterForm';
 
 interface CrmFilterFormBodyProps {
     currentModule: MODULES;
@@ -132,6 +133,10 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <AttributeFilterForm />;
         case MODULES.VARIANT:
             return <VariantFilterForm />;
+        case MODULES.VARIANT:
+            return <VariantFilterForm />;
+        case MODULES.CATEGORY:
+            return <CategoryFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

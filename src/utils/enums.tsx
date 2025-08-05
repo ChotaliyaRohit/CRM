@@ -112,6 +112,7 @@ export enum MODULES {
     PROCESS_MASTER = "process",
     ATTRIBUTE = "attribute",
     VARIANT = "variant",
+    CATEGORY = "category",
 }
 export enum ALL_TABS {
     LEAD = 1,
