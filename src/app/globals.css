@@ -3055,3 +3055,11 @@ html.dark {
         opacity: .6
     }
 }
+
+.filter-drawer{
+    .ant-drawer-header{
+        .ant-drawer-header-title{
+                flex-direction: row-reverse;
+        }
+    }
+}

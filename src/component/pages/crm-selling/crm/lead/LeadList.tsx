@@ -93,11 +93,11 @@ const LeadList = () => {
       <CrmCommonHeader />
       <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
         {/* Sidebar Filters */}
-        <SideFilterPanel />
+        {/* <SideFilterPanel /> */}
         {/* Main Content */}
         <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-          <CrmFilter />
-          {error && <div className="text-red-500 text-center">Error: {error}</div>}
+          {/* <CrmFilter /> */}
+          {/* {error && <div className="text-red-500 text-center">Error: {error}</div>} */}
           <CommonTableComponent
             columns={LeadColumns()}
             data={tableData}
