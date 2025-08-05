@@ -91,7 +91,6 @@ const LeadList = () => {
   return (
     <>
       <CrmCommonHeader />
-      <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
         {/* Sidebar Filters */}
         {/* <SideFilterPanel /> */}
         {/* Main Content */}
@@ -107,7 +106,6 @@ const LeadList = () => {
             selectedRowKeys={selectedKeys}
           />
         </Form>
-      </Layout >
     </>
   );
 };
