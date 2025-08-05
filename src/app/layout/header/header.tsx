@@ -37,9 +37,9 @@ const Header = ({ setResCollapsed, resCollapsed }: any) => {
     Cookies.remove('refreshToken')
     Cookies.remove('isSubscriptionExpired')
     dispatch(clearAll())
-    setTimeout(() => {
-      route.push('/login');
-    }, 1000)
+    // setTimeout(() => {
+    //   route.push('/login');
+    // }, 1000)
   };
   const [form] = Form.useForm();
 
