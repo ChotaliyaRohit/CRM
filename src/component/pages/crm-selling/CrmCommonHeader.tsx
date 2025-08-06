@@ -1,6 +1,6 @@
 import { formatModuleName } from '@/utils/functions/commonFunction'
-import { ReloadOutlined, PlusOutlined, MenuOutlined, UserAddOutlined } from '@ant-design/icons'
-import { Button, Divider, Drawer, Flex, Form, Skeleton } from 'antd'
+import { ReloadOutlined, PlusOutlined, MenuOutlined, UserAddOutlined, SearchOutlined } from '@ant-design/icons'
+import { Button, Divider, Drawer, Flex, Form, Select, Skeleton } from 'antd'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
@@ -10,6 +10,9 @@ import BreadcrumbMain from '@/component/commons/breadcrumbMain/breadcrumbMain'
 import ListViewDropdown from './DynamicViewMenu'
 import MoreOptionsDropdown from './MenuOptions'
 import SelectBox from '@/component/commons/selectbox/selectbox'
+import { CreatorIcon, TagIcon, UserIcon } from '@/utils/icons/icons'
+import InputBox from '@/component/commons/commonInput/Input'
+import Input from 'antd/es/input/Input'
 
 const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRoute = false }: any) => {
     const { currentModule, deleteModalId } = useSelector((state: any) => state.reduxData)
@@ -21,12 +24,19 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
     const closeDrawer = () => setIsDrawerOpen(false)
 
     return (
-        <Flex wrap className='gap-4 items-center justify-between common-header mb-4 p-4 rounded-10 shadow-md'>
+        <Flex wrap className='gap-4 items-center justify-between common-header mb-4 p-4 rounded-[1rem] shadow-md bg-white'>
             <BreadcrumbMain breadCum={breadCrum} />
 
             {!isDynamicRoute && (
-                <div className="top-filter flex gap-3">
-                    <div className="flex gap-3">
+             <div className="top-filter flex gap-3">
+                 <div className="flex gap-3">
+                    <div className="deadline-search-select">
+                      <Input
+                        placeholder="Search..."
+                        value=""
+                        className="tabup-search"
+                      />
+                    </div>
                         <ListViewDropdown />
                         <Button className="btn-outline" icon={<ReloadOutlined />} />
                         <MoreOptionsDropdown />
@@ -55,9 +65,9 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
                             }}
                             type="primary"
                             icon={<PlusOutlined />}
-                            className="btn-main"
+                            className="btn-blue-gredient"
                         >
-                            Add {formatModuleName(currentModule)}
+                            Add Supplier Group {formatModuleName(currentModule)}
                         </Button>
                     )}
                 </div>
@@ -78,49 +88,56 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
 
                 <div className='grid grid-cols-1 gap-2'>
                 <Skeleton active={true} loading={false}>
-                 
+                    <div className='icon-selector mb-3'>
                     <SelectBox
-                      labelIcon={<UserAddOutlined/>}
+                        labelIcon={UserIcon}
                         label="Assigned To"
                         name="leadOwner"
                         keyField="value"
                         valueField="label"
-                        required
+                        required={false}
                         selectOptions={[
                             { value: 'Height', label: 'height' },
                             { value: 'Weight', label: 'weight' },
                         ]}
                         selectPlaceholder="Select Assigned"
                     />
+                    </div>
 
-                    <SelectBox
+                    <div className='icon-selector mb-1'>
+                    <SelectBox 
+                        labelIcon={CreatorIcon}
                         label="Created By"
                         name="leadOwner"
                         keyField="value"
                         valueField="label"
-                        required
+                        required={false}
                         selectOptions={[
                             { value: 'Height', label: 'height' },
                             { value: 'Weight', label: 'weight' },
                         ]}
                         selectPlaceholder="Select Creator"
                     />
+                    </div>
 
                     <Divider></Divider>
 
+                    <div className='icon-selector'>
                     <SelectBox
+                        labelIcon={TagIcon} 
                         label="Tags"
                         name="leadOwner"
                         keyField="value"
                         valueField="label"
                         mode={true}
-                        required
+                        required={false}
                         selectOptions={[
                             { value: 'Height', label: 'height' },
                             { value: 'Weight', label: 'weight' },
                         ]}
                         selectPlaceholder="Select Tags"
                     />
+                    </div>
                 </Skeleton>
                 </div>
             </Drawer>

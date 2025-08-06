@@ -62,7 +62,6 @@ const CommonFormForTab: React.FC<any> = ({
 
     return (
         <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-
             <Form
                 form={form}
                 layout="vertical"

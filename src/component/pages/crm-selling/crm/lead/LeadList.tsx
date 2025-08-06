@@ -98,6 +98,7 @@ const LeadList = () => {
           {/* <CrmFilter /> */}
           {/* {error && <div className="text-red-500 text-center">Error: {error}</div>} */}
           <CommonTableComponent
+            className="customTable shadow-md rounded-[1rem]"
             columns={LeadColumns()}
             data={tableData}
             allowInlineEdit={false}
