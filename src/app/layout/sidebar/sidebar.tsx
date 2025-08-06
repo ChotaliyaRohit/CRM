@@ -257,7 +257,7 @@ const Sidebar = ({ resCollapsed }: any) => {
         selectedKeys={selectedKeys}
         items={renderMenuItems(sidebarMenu) || []}
         theme={`${themeColorData == 'dark' ? 'dark' : 'light'}`}
-        className="border-r-0 block-sidebar__menu dark:bg-black"
+        className="border-r-0 block-sidebar__menu dark:bg-black overflow-y-auto"
         openKeys={openKeys}
         onOpenChange={handleOpenChange}
       />

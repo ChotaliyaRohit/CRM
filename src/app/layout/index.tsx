@@ -165,7 +165,7 @@ const MainLayout = ({ children }: any) => {
                 <span className='pending-btn'> {timeIcon} Cannot start another PO while the scheduler is running.</span>
               </div>
             }
-            <Content className="mt-[20px] rounded-[1rem] bg-white max-h-full overflow-auto block-main dark:bg-dark-gray-200">
+            <Content className="mt-[20px] rounded-[1rem] max-h-full overflow-auto block-main dark:bg-dark-gray-200">
               <ParentChild children={children} />
             </Content>
           </Layout>

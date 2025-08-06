@@ -25,19 +25,6 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD }));
-        const fetchLeadSource = async () => {
-            setLoading(true);
-            const data = DUMMY_LEAD_SOURCE_ITEMS.find(source => source.key == id);
-            console.log('data', data, id);
-
-            if (data) {
-                setLeadSourceData(data);
-                form.setFieldsValue(data);
-            } 
-
-            setLoading(false);
-        };
-
         // id ? fetchLeadSource() : setLoading(false);
     }, [form, router]);
 
@@ -61,11 +48,10 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
     return (
         <>
             <CrmCommonHeader isDynamicRoute={true} />
-            <Layout style={{ minHeight: '100vh', marginTop: '20px' }} className='gap-4 bg-transparent layout-main'>
                 {loading  ? (
                     <Spin size="large" className="flex justify-center items-center h-full" />
                 ) : (
-                    <div >
+                    <div className='inner-layout'>
                         <CommonFormForTab
                             initialValues={leadSourceData}
                             onFinish={onFinish}
@@ -76,7 +62,6 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
                     </div>
 
                 )}
-            </Layout>
         </>
     )
 }

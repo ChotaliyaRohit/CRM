@@ -39,7 +39,7 @@ const ParentChild = ({ children }: { children: any }) => {
   if (!isMounted) {
     return null; 
   }
-  return <div className={`block-main__top py-5 px-5 ${loadingApiStatus && !['/', '/machine-shop-planning', '/qc-check', '/chart'].includes(pathName) ? 'comman-loading' : ''}`}>{children}</div>;
+  return <div className={`block-main__top ${loadingApiStatus && !['/', '/machine-shop-planning', '/qc-check', '/chart'].includes(pathName) ? 'comman-loading' : ''}`}>{children}</div>;
 
 };
 
