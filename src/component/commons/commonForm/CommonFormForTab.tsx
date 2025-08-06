@@ -60,7 +60,7 @@ const CommonFormForTab: React.FC<any> = ({
         dispatch(setActiveKey(['1']));
     };
     return (
-        <div className='inner-layout'>
+        // <div className='inner-layout'>
             <Layout style={{ minHeight: '100%' }} className='gap-4 bg-transparent layout-main'>
                 <Form
                     form={form}
@@ -73,7 +73,7 @@ const CommonFormForTab: React.FC<any> = ({
                     {
                         loader && <Loader />
                     }
-                    <div className='basicInfo bg-white shadow-md rounded-[1rem]'>
+                    {/* <div className='basicInfo bg-white shadow-md rounded-[1rem]'> */}
                         {body}
                         {shouldButtonShow && <Flex className='mt-6' style={{ justifyContent: 'flex-end', gap: '12px', padding: '0 17px' }}>
                             <Button className="btn-outline" onClick={onClose}>
@@ -83,10 +83,10 @@ const CommonFormForTab: React.FC<any> = ({
                                 {(formLoading || loader) ? loadIcon : saveIcon} Save{' '}
                             </Button>
                         </Flex>}
-                    </div>
+                    {/* </div> */}
                 </Form>
             </Layout>
-        </div >
+        // </div >
     );
 };
 
