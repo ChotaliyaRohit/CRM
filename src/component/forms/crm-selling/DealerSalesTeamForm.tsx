@@ -87,7 +87,7 @@ const DealerSalesTeamForm: React.FC<DealerSalesTeamFormProps> = ({ form, initial
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Sales Team</Title>
             <CommonTableComponent
                 columns={DealerSalesTeamColumns(handleRemoveRow('salesTeam'))}

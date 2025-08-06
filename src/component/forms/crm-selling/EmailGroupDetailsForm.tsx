@@ -56,7 +56,7 @@ const EmailGroupDetailsForm: React.FC<CampaignDetailsFormProps> = ({ form, disab
     };
 
     return (
-        <div className="p-4">
+        <div >
 
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4"> {/* Adjusted grid for flexibility */}
                 <Skeleton active={true} loading={false}>

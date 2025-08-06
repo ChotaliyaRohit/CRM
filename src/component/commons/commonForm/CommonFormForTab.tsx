@@ -60,29 +60,33 @@ const CommonFormForTab: React.FC<any> = ({
         dispatch(setActiveKey(['1']));
     };
     return (
-        <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-            <Form
-                form={form}
-                layout="vertical"
-                className={`main-form flex justify-between h-full flex-col ${loader ? 'loader_blur' : ''}`}
-                initialValues={initialValues}
-                onFinish={handleFinish}
-                onFinishFailed={onFinishFailed}
-            >
-                {
-                    loader && <Loader />
-                }
-                {body}
-                {shouldButtonShow && <Flex style={{ justifyContent: 'flex-end', gap: '12px', margin: '12px 0', padding: '0 17px' }}>
-                    <Button className="btn-outline" onClick={onClose}>
-                        {closeIcon}Cancel
-                    </Button>
-                    <Button disabled={formLoading || loader} type="primary" htmlType="submit" className="btn-main">
-                        {(formLoading || loader) ? loadIcon : saveIcon} Save{' '}
-                    </Button>
-                </Flex>}
-            </Form>
-        </Layout>
+        <div className='inner-layout'>
+            <Layout style={{ minHeight: '100%' }} className='gap-4 bg-transparent layout-main'>
+                <Form
+                    form={form}
+                    layout="vertical"
+                    className={`main-form flex justify-between h-full flex-col ${loader ? 'loader_blur' : ''}`}
+                    initialValues={initialValues}
+                    onFinish={handleFinish}
+                    onFinishFailed={onFinishFailed}
+                >
+                    {
+                        loader && <Loader />
+                    }
+                    <div className='basicInfo bg-white shadow-md rounded-[1rem]'>
+                        {body}
+                        {shouldButtonShow && <Flex className='mt-6' style={{ justifyContent: 'flex-end', gap: '12px', padding: '0 17px' }}>
+                            <Button className="btn-outline" onClick={onClose}>
+                                {closeIcon}Cancel
+                            </Button>
+                            <Button disabled={formLoading || loader} type="primary" htmlType="submit" className="btn-main">
+                                {(formLoading || loader) ? loadIcon : saveIcon} Save{' '}
+                            </Button>
+                        </Flex>}
+                    </div>
+                </Form>
+            </Layout>
+        </div >
     );
 };
 

@@ -31,7 +31,7 @@ const WarehouseDetailsForm: React.FC<WarehouseDetailsFormProps> = ({ form, disab
   }, [form, disabled]); // Depend on form and disabled
 
   return (
-    <div className="p-4">
+    <div >
       <Title level={4}>Warehouse Details</Title>
       <Form.List name="warehouseDetails">
         {(fields, { add, remove }) => {

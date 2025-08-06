@@ -11,7 +11,7 @@ interface QuotationAddressContactFormProps {
 
 const QuotationAddressContactForm: React.FC<QuotationAddressContactFormProps> = ({ form }) => {
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Billing Address</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Customer Address" name="customerBillingAddress" inputPlaceholder="Enter Customer Billing Address" />

@@ -16,7 +16,7 @@ const RawMaterialSpecificationDetailsForm: React.FC<RawMaterialSpecificationDeta
     const supplierPreference = Form.useWatch('supplierPreference', form);
     const showCheckboxes = supplierPreference === 'By Customer' || supplierPreference === 'Approved Supplier';
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">New Specification</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Customer Name " name="customerName" selectOptions={commonOptions.filter(opt => ['John', 'Mark', 'Jane'].includes(opt.label))} selectPlaceholder="Select Customer" rules={[{ required: true, message: 'Customer Name is required!' }]} />
