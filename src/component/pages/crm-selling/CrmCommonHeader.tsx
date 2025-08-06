@@ -24,7 +24,7 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
     const closeDrawer = () => setIsDrawerOpen(false)
 
     return (
-        <Flex wrap className='gap-4 items-center justify-between common-header mb-4 p-4 rounded-[1rem] shadow-md bg-white'>
+        <Flex wrap className='gap-4 items-center justify-between common-header mb-6 p-4 rounded-[1rem] shadow-md bg-white'>
             <BreadcrumbMain breadCum={breadCrum} />
 
             {!isDynamicRoute && (

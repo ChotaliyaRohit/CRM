@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap'); */
+/* Plus Jakarta Sans */
+/* @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,6 +43,10 @@
     --light-gray-100: #F4F8FF;
     --light-gray-200: #EAECF0;
     --color-black-800: #282828;
+}
+
+strong{
+    font-weight: 700;
 }
 
 .shadow-md {
@@ -119,6 +126,7 @@
 }
 
 .block-sidebar__search {
+    padding: 5px 20px 5px;
     .ant-tabs {
         .ant-tabs-tab {
             .ant-tabs-tab-btn {
@@ -1035,6 +1043,7 @@
 .user-details {
     font-size: 16px;
     font-weight: theme('fontWeight.bold');
+    padding: 5px 10px;
 }
 
 .add-button {
@@ -2753,6 +2762,7 @@ html.dark {
 }
 
 .demo-logo-vertical {
+    padding: 5px 20px 10px;
     img {
         margin: auto;
     }
@@ -3204,4 +3214,9 @@ html.dark {
             }
          }
     }
+}
+
+
+.block-sidebar__bottom{
+    background: linear-gradient(90deg,rgba(147, 51, 234, 1) 0%, rgba(126, 34, 206, 1) 100%);
 }
