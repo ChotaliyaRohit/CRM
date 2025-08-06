@@ -229,7 +229,7 @@ const Sidebar = ({ resCollapsed }: any) => {
       }}
       collapsible
       collapsed={collapsed}
-      className={`!bg-white dark:!bg-black ${collapsed ? '!w-[80px]' : ' xl:!w-[250px] 2xl:!w-[271px]'
+      className={`shadow-md !bg-white dark:!bg-black ${collapsed ? '!w-[80px]' : ' xl:!w-[250px] 2xl:!w-[271px]'
         } bg-blue-50 !max-w-[unset] !min-w-[unset] !flex-[unset] block-sidebar ${breakpoint ? '!w-0' : ''} ${resCollapsed ? '!w-[250px]' : 'block-sidebar--open'} `}
     >
       <div className={`${collapsed ? 'sidebar-collapsed' : 'demo-logo-vertical mb-[1px] text-center'}`}>
@@ -267,18 +267,27 @@ const Sidebar = ({ resCollapsed }: any) => {
           type="text"
           icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
           onClick={() => setCollapsed(!collapsed)}
-          className="!w-[23px] h-[56px] p-0 !text-sm rounded-r-[5px] rounded-none !bg-white dark:!bg-black dark:text-white hover:!text-blue hidden xl:block"
+          className="!w-[20px] h-[56px] p-0 !text-sm rounded-r-[5px] rounded-none !bg-white dark:!bg-black dark:text-white hover:!text-blue hidden xl:block"
         />
       </div>
 
       <div
-        className={`block-sidebar__bottom border-solid border-t-[1px] border-t-[#F2F2F2] dark:border-t-[#2E3A47] ${collapsed ? 'hidden' : 'flex'
-          } pt-3  items-center flex-col`}
+        className={`block-sidebar__bottom  dark:border-t-[#2E3A47] ${collapsed ? 'hidden' : 'flex'
+          } p-4  items-start flex-col`}
       >
-        <Image src={PPCLogo} height={100} width={100} alt="Smart PPC" />
+        {/* <Image src={PPCLogo} height={100} width={100} alt="Smart PPC" />
         <Title className="pt-2 !mb-0 text-color" level={5}>
           V 1.0
-        </Title>
+        </Title> */}
+        <div className='bootom-main flex items-center gap-3'>
+          <div className='author-name'>
+            <h4 className='text-white font-semibold text-[15px] bg-[#a855f7] rounded-full p-[7px]'>MK</h4>
+          </div>
+          <div className='author-details flex flex-col'>
+            <h5 className='text-white text-[14px] leading-1'>Mansi Kotak</h5>
+            <span className='text-white text-[12px] leading-1'>Administrator</span>
+          </div>
+        </div>
       </div>
     </Sider>
   );

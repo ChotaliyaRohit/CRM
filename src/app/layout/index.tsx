@@ -155,9 +155,9 @@ const MainLayout = ({ children }: any) => {
   return !['/login', '/register'].some(route => pathname.startsWith(route)) ? (
     <>
       {loading ? <Loader /> :
-        <Layout className="min-h-screen bg-gray-light dark:bg-dark-blue flex-row">
+        <Layout className="h-screen bg-[#f7fafd] dark:bg-dark-blue flex-row">
           <Sidebar resCollapsed={resCollapsed} />
-          <Layout className="px-5 py-5 bg-gray-light dark:bg-dark-blue">
+          <Layout className="px-6 py-5 bg-[#f7fafd] dark:bg-dark-blue">
             <Header resCollapsed={resCollapsed} setResCollapsed={setResCollapsed} />
             {
               pathname === '/hmi-production' && algoProcessing &&
@@ -165,7 +165,7 @@ const MainLayout = ({ children }: any) => {
                 <span className='pending-btn'> {timeIcon} Cannot start another PO while the scheduler is running.</span>
               </div>
             }
-            <Content className="mt-[20px] rounded-[1rem] max-h-full overflow-auto block-main dark:bg-dark-gray-200">
+            <Content className="mt-[20px] rounded-[1rem] max-h-full block-main dark:bg-dark-gray-200">
               <ParentChild children={children} />
             </Content>
           </Layout>
