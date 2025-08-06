@@ -15,7 +15,7 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
 import { Form, message, Tabs } from "antd/es";
@@ -57,6 +57,12 @@ import InputMaterialAttributesDetailsForm from "@/component/forms/crm-selling/In
 import RawMaterialSpecificationDetailsForm from "@/component/forms/crm-selling/RawMaterialSpecificationDetailsForm";
 import { ShouldOtherTabsDisabled } from "@/utils/functions/ShouldOtherTabsDisabled";
 import CustomerDetailsForm from "@/component/forms/crm-selling/CustomerDetailsForm";
+import ItemMasterForm from "@/component/forms/crm-selling/stock-item/DetailsForm";
+import ImageDetails from "@/component/forms/crm-selling/stock-item/ImageDetails";
+import { PropertyColumns } from "@/component/columns/crm-selling/PropertyItemColumns";
+import SaleItemForm from "@/component/forms/crm-selling/stock-item/SaleItemDetailsForm";
+import SaleItemDetailsForm from "@/component/forms/crm-selling/stock-item/SaleItemDetailsForm";
+import WarehouseDetailsForm from "@/component/forms/crm-selling/stock-item/WarehouseDetails";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -134,6 +140,12 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
 
     // NEW: Input Material Attributes form instances
     const [inputMaterialAttributesDetailsForm] = Form.useForm();
+    const [itemForm] = Form.useForm();
+    const [itemImageForm] = Form.useForm();
+    const [salesItemForm] = Form.useForm();
+    const [itemWarehouseForm] = Form.useForm();
+
+
     const dispatch = useDispatch(); // Ensure useDispatch is defined here
     const formInstancesMap: { [key: string]: any } = {
         "lead-details": leadForm,
@@ -178,10 +190,25 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "department-master-details": departmentMasterDetailsForm, // NEW};
         "raw-material-specification-details": rawMaterialSpecificationDetailsForm, // NEW
         "input-material-attributes-details": inputMaterialAttributesDetailsForm,   // NEW
+        "item-details": itemForm,   // NEW
+"item-image-details": itemImageForm,   // NEW
+"sales-item-details": salesItemForm,   // NEW
+"warehouse-details": itemWarehouseForm,   // NEW
+
+
     }
     const salesTypeTabs: any = {
         [MODULES.LEAD]: [
             { key: "lead-details", tab: "Details", hasForm: true, component: LeadForm },
+        ],
+           [MODULES.STOCKITEM]: [
+            { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
+            { key: "item-image-details", tab: "Images", hasForm: true, component: ImageDetails },
+            { key: "properties-items", tab: "Properties", hasForm: false, data: DUMMY_PROPERTY_DATA, columns: PropertyColumns() },
+            { key: "sales-item-details", tab: "Sales Price", hasForm: true, component: SaleItemDetailsForm },
+            { key: "warehouse-details", tab: "Warehouse", hasForm: true, component: WarehouseDetailsForm },
+
+
         ],
         [MODULES.OPPORTUNITY]: [
             { key: "opportunity-details", tab: "Details", hasForm: true, component: OpportunityForm },
