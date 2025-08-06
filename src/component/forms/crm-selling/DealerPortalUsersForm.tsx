@@ -84,7 +84,7 @@ const DealerPortalUsersForm: React.FC<DealerPortalUsersFormProps> = ({ form, ini
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Dealer Portal Users</Title>
             <CommonTableComponent
                 columns={DealerPortalUserColumns(handleRemoveRow('portalUsers'))}

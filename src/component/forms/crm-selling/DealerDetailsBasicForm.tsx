@@ -15,7 +15,7 @@ const DealerDetailsBasicForm: React.FC<DealerDetailsBasicFormProps> = ({ form, d
     const isInternalDealer = Form.useWatch('isInternalDealer', form);
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Dealer Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 <InputBox disabled={disabled} label="Dealer Name " name="dealerName" inputPlaceholder="Enter Dealer Name" rules={[{ required: true, message: 'Dealer Name is required!' }]} max={250} />

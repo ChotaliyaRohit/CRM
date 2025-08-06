@@ -89,7 +89,7 @@ const SalesOrderDetailsForm: React.FC<SalesOrderDetailsFormProps> = ({ form }) =
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Basic Information</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 <InputBox label="Series " name="series" inputPlaceholder="Enter Series" rules={[{ required: true, message: 'Series is required!' }]} />

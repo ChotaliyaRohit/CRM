@@ -75,7 +75,7 @@ const SalesPersonDetailsForm: React.FC<SalesPersonDetailsFormProps> = ({ form })
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Name and Employee ID</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Sales Person Name " name="salesPersonName" inputPlaceholder="Enter Name" rules={[{ required: true, message: 'Sales Person Name is required!' }]} />

@@ -12,7 +12,7 @@ interface ImageDetailsProps {
 
 const ImageDetails: React.FC<ImageDetailsProps> = ({ form, disabled }) => {
   return (
-    <div className="p-4">
+    <div >
       <div className="grid grid-cols-3 gap-x-6 gap-y-4">
         <Skeleton active={true} loading={false}>
           {/* Column 1 */}
@@ -22,7 +22,7 @@ const ImageDetails: React.FC<ImageDetailsProps> = ({ form, disabled }) => {
             name="itemCode"
             inputPlaceholder="Auto Generated"
           />
-       
+
           <InputBox
             disabled={disabled}
             label="Image Category"
@@ -32,7 +32,7 @@ const ImageDetails: React.FC<ImageDetailsProps> = ({ form, disabled }) => {
           <Form.Item name="allowJobWork" valuePropName="checked">
             <Switch disabled={disabled} /> Status
           </Form.Item>
- 
+
         </Skeleton>
       </div>
     </div>

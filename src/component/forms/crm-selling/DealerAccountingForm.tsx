@@ -122,7 +122,7 @@ const DealerAccountingForm: React.FC<DealerAccountingFormProps> = ({ form, initi
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Credit Limit & Payment Terms</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4 mb-4">
                 <SelectBox disabled={disabled} keyField='value' valueField='label' label="Default Payment Terms Template" name="defaultPaymentTermsTemplate" selectOptions={commonOptions.filter(opt => ['Dealer Standard', 'Dealer Advance'].includes(opt.label))} selectPlaceholder="Select Template" />

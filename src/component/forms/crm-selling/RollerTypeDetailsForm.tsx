@@ -13,7 +13,7 @@ interface RollerTypeDetailsFormProps {
 
 const RollerTypeDetailsForm: React.FC<RollerTypeDetailsFormProps> = ({ form, disabled }) => {
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Roller Type Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Roller_Type_Code" name="rollerTypeCode" inputPlaceholder="Auto-Generated" disabled />

@@ -151,7 +151,7 @@ const CustomerSalesTeamForm: React.FC<CustomerSalesTeamFormProps> = ({ form }) =
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Sales Team</Title>
             <div className="mt-4">
                 <CommonTableComponent

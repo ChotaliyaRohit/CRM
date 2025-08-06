@@ -12,7 +12,7 @@ interface ItemMasterFormProps {
 
 const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
   return (
-    <div className="p-4">
+    <div >
       <div className="grid grid-cols-3 gap-x-6 gap-y-4">
         <Skeleton active={true} loading={false}>
           {/* Column 1 */}
