@@ -45,7 +45,7 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
                             className="btn-outline"
                             onClick={showDrawer}
                         >
-                            Open Drawer
+                            Filters
                         </Button>
                     </div>
 

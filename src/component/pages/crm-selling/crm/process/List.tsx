@@ -77,10 +77,7 @@ const ProcessMasterList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Process" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={ProcessMasterColumns()}
                         data={tableData}
@@ -91,7 +88,6 @@ const ProcessMasterList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };
