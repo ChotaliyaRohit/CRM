@@ -679,45 +679,41 @@ export const DUMMY_CATEGORIES = [
 ];
 // src/dummyData/index.ts
 
-export const DUMMY_DISCOUNTS = [
-    {
-        key: '1',
-        id: 1,
-        name: 'Summer Sale',
-        discountType: 'percentage',
-        discountPercentage: 15,
-        discountFixedAmount: null,
-        minimumOrderQty: 5,
-        autoApply: true,
-    },
-    {
-        key: '2',
-        id: 2,
-        name: 'Clearance Discount',
-        discountType: 'fixed',
-        discountPercentage: null,
-        discountFixedAmount: 500,
-        minimumOrderQty: 1,
-        autoApply: false,
-    },
-    {
-        key: '3',
-        id: 3,
-        name: 'Bulk Buyer Offer',
-        discountType: 'percentage',
-        discountPercentage: 10,
-        discountFixedAmount: null,
-        minimumOrderQty: 20,
-        autoApply: true,
-    },
-    {
-        key: '4',
-        id: 4,
-        name: 'New Customer Deal',
-        discountType: 'fixed',
-        discountPercentage: null,
-        discountFixedAmount: 250,
-        minimumOrderQty: 2,
-        autoApply: false,
-    },
-];
+export const DUMMY_DISCOUNTS = Array.from({ length: 10 }, (_, i) => ({
+    key: `DISC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    name: `Discount ${(i + 1)}`,
+    discountType: ['percentage', 'fixed'][i % 2],
+    discountPercentage: i % 2 === 0 ? 10 : null,
+    discountFixedAmount: i % 2 === 0 ? null : 100,
+    minimumOrderQty: i % 2 === 0 ? 10 : null,
+    autoApply: i % 2 === 0,
+}))
+
+
+export const DUMMY_PRICING = Array.from({ length: 10 }, (_, i) => ({
+    key: `PRIC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))
+
+export const DUMMY_CUSTOMER_SPECIFICATION_OPTIONS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))
+
+export const DUMMY_CUSTOMER_TYPE_PRICING = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))

@@ -15,7 +15,7 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
 import { Form, message, Tabs } from "antd/es";
@@ -57,6 +57,9 @@ import InputMaterialAttributesDetailsForm from "@/component/forms/crm-selling/In
 import RawMaterialSpecificationDetailsForm from "@/component/forms/crm-selling/RawMaterialSpecificationDetailsForm";
 import { ShouldOtherTabsDisabled } from "@/utils/functions/ShouldOtherTabsDisabled";
 import CustomerDetailsForm from "@/component/forms/crm-selling/CustomerDetailsForm";
+import { CustomerSpecificationColumns } from "@/component/columns/crm-selling/CustomerSpeciifcationColumns";
+import PricingForm from "@/component/forms/crm-selling/PricingDetailsForm";
+import { CustomerTypePricingColumns } from "@/component/columns/crm-selling/CustomerTypePricingColumns";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -134,6 +137,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
 
     // NEW: Input Material Attributes form instances
     const [inputMaterialAttributesDetailsForm] = Form.useForm();
+    const [pricingDetailsForm] = Form.useForm();
     const dispatch = useDispatch(); // Ensure useDispatch is defined here
     const formInstancesMap: { [key: string]: any } = {
         "lead-details": leadForm,
@@ -178,6 +182,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "department-master-details": departmentMasterDetailsForm, // NEW};
         "raw-material-specification-details": rawMaterialSpecificationDetailsForm, // NEW
         "input-material-attributes-details": inputMaterialAttributesDetailsForm,   // NEW
+        "pricing-details": pricingDetailsForm,
     }
     const salesTypeTabs: any = {
         [MODULES.LEAD]: [
@@ -383,6 +388,12 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         ],
         [MODULES.INPUT_MATERIAL_ATTRIBUTES]: [   // NEW: Input Material Attributes module tabs
             { key: "input-material-attributes-details", tab: "Details", hasForm: true, component: InputMaterialAttributesDetailsForm },
+        ],
+        [MODULES.PRICING]: [
+            { key: "pricing-details", tab: "Details", hasForm: true, component: PricingForm },
+            // { key: "opportunity-contacts", tab: "Contacts", hasForm: true, component: OpportunityContactForm },
+            { key: "customer-specific-pricing", tab: "Customer Specific Pricing", hasForm: false, data: DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, columns: CustomerSpecificationColumns() },
+            { key: "customer-type-pricing", tab: "Customer Type Pricing", hasForm: false, data: DUMMY_CUSTOMER_TYPE_PRICING, columns: CustomerTypePricingColumns() },
         ],
     };
     const tabsToRender = salesTypeTabs[fromModule] || [];

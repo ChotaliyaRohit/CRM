@@ -140,6 +140,8 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <CategoryFilterForm />;
         case MODULES.DISCOUNT:
             return <DiscountFilterForm />;
+        case MODULES.PRICING:
+            return <DiscountFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

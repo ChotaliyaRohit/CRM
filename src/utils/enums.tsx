@@ -114,6 +114,7 @@ export enum MODULES {
     VARIANT = "variant",
     CATEGORY = "category",
     DISCOUNT = 'discount',
+    PRICING = 'pricing',
 }
 export enum ALL_TABS {
     LEAD = 1,

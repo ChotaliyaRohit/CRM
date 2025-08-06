@@ -246,6 +246,14 @@ const sidebarMenuArray = [
             },
             {
                 "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Pricing ",
+                "formLink": "/pricing",
+                "formOrder": 8
+            },
+            {
+                "formGroupId": 1,
                 "formId": 30,
                 "formName": "Prospect",
                 "displayName": "Prospect",
