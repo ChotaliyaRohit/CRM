@@ -677,3 +677,47 @@ export const DUMMY_CATEGORIES = [
         categoryName: 'Turret',
     },
 ];
+// src/dummyData/index.ts
+
+export const DUMMY_DISCOUNTS = [
+    {
+        key: '1',
+        id: 1,
+        name: 'Summer Sale',
+        discountType: 'percentage',
+        discountPercentage: 15,
+        discountFixedAmount: null,
+        minimumOrderQty: 5,
+        autoApply: true,
+    },
+    {
+        key: '2',
+        id: 2,
+        name: 'Clearance Discount',
+        discountType: 'fixed',
+        discountPercentage: null,
+        discountFixedAmount: 500,
+        minimumOrderQty: 1,
+        autoApply: false,
+    },
+    {
+        key: '3',
+        id: 3,
+        name: 'Bulk Buyer Offer',
+        discountType: 'percentage',
+        discountPercentage: 10,
+        discountFixedAmount: null,
+        minimumOrderQty: 20,
+        autoApply: true,
+    },
+    {
+        key: '4',
+        id: 4,
+        name: 'New Customer Deal',
+        discountType: 'fixed',
+        discountPercentage: null,
+        discountFixedAmount: 250,
+        minimumOrderQty: 2,
+        autoApply: false,
+    },
+];
