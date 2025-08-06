@@ -267,7 +267,7 @@ const Sidebar = ({ resCollapsed }: any) => {
           type="text"
           icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
           onClick={() => setCollapsed(!collapsed)}
-          className="!w-[20px] h-[56px] p-0 !text-sm rounded-r-[5px] rounded-none !bg-white dark:!bg-black dark:text-white hover:!text-blue hidden xl:block"
+          className="!w-[18px] h-[56px] p-0 !text-sm rounded-r-[5px] rounded-none !bg-white dark:!bg-black dark:text-white hover:!text-blue hidden xl:block"
         />
       </div>
 

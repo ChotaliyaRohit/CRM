@@ -157,7 +157,7 @@ const MainLayout = ({ children }: any) => {
       {loading ? <Loader /> :
         <Layout className="h-screen bg-[#f7fafd] dark:bg-dark-blue flex-row">
           <Sidebar resCollapsed={resCollapsed} />
-          <Layout className="px-6 py-5 bg-[#f7fafd] dark:bg-dark-blue">
+          <Layout className="px-6 py-5 bg-[#f7fafd] dark:bg-dark-blue overflow-auto">
             <Header resCollapsed={resCollapsed} setResCollapsed={setResCollapsed} />
             {
               pathname === '/hmi-production' && algoProcessing &&
