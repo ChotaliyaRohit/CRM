@@ -648,3 +648,30 @@ export const DUMMY_PROCESSES = Array.from({ length: 12 }, (_, i) => ({
     status: i % 2 === 0,
 
 }))
+
+export const DUMMY_PARAMETER = Array.from({ length: 12 }, (_, i) => ({
+    key: `PARA00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    parameterName: `Parameter ${(i + 1)}`,
+    description: `Description for Parameter ${(i + 1)}`,
+    instrument: `Instrument ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))
+export const DUMMY_INSTRUMEENT = Array.from({ length: 12 }, (_, i) => ({
+    key: `INST00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    instrumentName: `Instrument ${(i + 1)}`,
+    description: `Description for Instrument ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))
+export const PROCESS_RECIPE = Array.from({ length: 12 }, (_, i) => ({
+    key: `PRRE00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    itemCode: `TP-08-5210${(i + 1)}-SKF `,
+    materialGrade: `EN${(i + 1)}`,
+    totalLoss: `${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))

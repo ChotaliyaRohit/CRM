@@ -450,6 +450,18 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Process Name', value: 'processName' },
     { label: 'Description', value: 'description' },
   ],
+   [MODULES.PARAMETER_MASTER]: [
+    { label: 'Parameter Name', value: 'ParameterName' },
+    { label: 'Description', value: 'description' },
+  ],
+   [MODULES.INSTRUMEENT_MASTER]: [
+    { label: 'Instrument Name', value: 'instrumentName' },
+    { label: 'Description', value: 'description' },
+  ],
+   [MODULES.PROCESS_RECIPE_MASTER]: [
+    { label: 'Item Code', value: 'itemCode' },
+    { label: 'Material Grade', value: 'materialGrade' },
+  ],
 };
 
 const uomData = [

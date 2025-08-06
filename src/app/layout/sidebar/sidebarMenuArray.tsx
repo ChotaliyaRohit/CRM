@@ -217,6 +217,30 @@ const sidebarMenuArray = [
             },
             {
                 "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "parameterListing",
+                "displayName": "Parameter Master",
+                "formLink": "/parameter",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
+                "formId": 37, // Use a new unique ID
+                "formName": "instrumentListing",
+                "displayName": "Instrument Master",
+                "formLink": "/instrument",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
+                "formId": 38, // Use a new unique ID
+                "formName": "processRecipe",
+                "displayName": "Process Recipe",
+                "formLink": "/process-recipe",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
                 "formId": 30,
                 "formName": "Prospect",
                 "displayName": "Prospect",
