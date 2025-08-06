@@ -68,7 +68,7 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <OpportunityTypeFilterForm />;
         case MODULES.LEAD_TYPE: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
-        case MODULES.ITEM_TYPE: // NEW: Case for Opportunity Type module
+        case MODULES.ITEM_CATEGORY: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.ITEM_FAMILY: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;

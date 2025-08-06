@@ -24,7 +24,7 @@ const ItemTypeList: React.FC = () => {
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
 
     useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_TYPE }));
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_CATEGORY }));
     }, [eventType, pathname, dispatch]);
 
     const handleSaveInlineEdit = async (updatedRecord: any) => {

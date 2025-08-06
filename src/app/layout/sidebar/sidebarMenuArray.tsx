@@ -170,8 +170,8 @@ const sidebarMenuArray = [
                 "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemType",
-                "displayName": "Item Type",
-                "formLink": "/item-type",
+                "displayName": "Item Category",
+                "formLink": "/item-category",
                 "formOrder": 2
             },
             {

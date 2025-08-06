@@ -13,16 +13,26 @@ interface ItemTypeDetailsFormProps {
 const ItemTypeDetailsForm: React.FC<ItemTypeDetailsFormProps> = ({ form, disabled }) => {
     return (
         <div className="p-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         disabled={disabled}
-                        label="Item Type Name"
+                        label="Category Name"
                         name="name"
-                        inputPlaceholder="Enter item type name"
+                        inputPlaceholder="Enter category name"
                         required
                         // rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
+                    />
+                    <InputBox
+                        disabled={disabled}
+                        label='Description'
+                        name='description'
+                        inputPlaceholder='Enter Description'
+                        // rows={4}
+                        // autoSize={{ minRows: 4, maxRows: 6 }}
+                        // isTextArea
+                        max={500}
                     />
                 </Skeleton>
             </div>
