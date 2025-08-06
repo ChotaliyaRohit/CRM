@@ -56,12 +56,11 @@ const ContractList = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Contract" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
                 {/* Sidebar Filters */}
-                <SideFilterPanel />
+               
                 {/* Main Content */}
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
+                    
                     <CommonTableComponent
                         columns={ContractColumns({ handleClick: handleClick })} // Use Contract columns
                         data={tableData}
@@ -72,7 +71,6 @@ const ContractList = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

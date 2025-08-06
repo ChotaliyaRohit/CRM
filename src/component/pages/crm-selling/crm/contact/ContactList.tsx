@@ -57,12 +57,11 @@ const ContactList = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Contact" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
                 {/* Sidebar Filters */}
-                <SideFilterPanel />
+               
                 {/* Main Content */}
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
+                    
                     <CommonTableComponent
                         columns={ContactColumns({ handleClick: handleClick })} // Use Contract columns
                         data={tableData}
@@ -73,7 +72,6 @@ const ContactList = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

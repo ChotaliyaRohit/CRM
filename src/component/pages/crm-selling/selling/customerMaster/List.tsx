@@ -73,10 +73,7 @@ const CustomerMasterList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Customer" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={CustomerMasterColumns()}
                         data={tableData}
@@ -87,7 +84,6 @@ const CustomerMasterList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

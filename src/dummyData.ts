@@ -677,8 +677,6 @@ export const DUMMY_CATEGORIES = [
         categoryName: 'Turret',
     },
 ];
-// src/dummyData/index.ts
-
 export const DUMMY_DISCOUNTS = Array.from({ length: 10 }, (_, i) => ({
     key: `DISC00${(i + 1).toString().padStart(3, '0')}`,
     id: i + 1,
@@ -717,3 +715,24 @@ export const DUMMY_CUSTOMER_TYPE_PRICING = Array.from({ length: 10 }, (_, i) => 
     price: 1000,
     lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
 }))
+
+
+export const DUMMY_ITEM_MASTER_DATA = Array.from({ length: 10 }, (_, i) => ({
+    key: `IC-${100 + i}`,
+    itemCode: `IC-${100 + i}`,
+    itemFamily: i % 2 === 0 ? 'CNC Turning Centers' : 'CNC Vertical Centers',
+    itemSeries: `P${(400 + i).toString().padStart(3, '0')}FCxxC`,
+    itemName: `${(40 + i).toString().padStart(2, '0')} Chip`,
+    itemSource: i % 2 === 0 ? 'Purchase' : 'Job Work',
+    itemType: i % 3 === 0 ? 'Finished Good' : (i % 3 === 1 ? 'Semi - Finished Good' : 'Raw Material'),
+    materialGrade: i % 2 === 0 ? 'EC-001' : 'EX-41G',
+    salesUOM: i % 2 === 0 ? 'mm' : 'pieces',
+    defaultWarehouse: `WC-${(1 + i).toString().padStart(3, '0')}`,
+}));
+
+export const DUMMY_PROPERTY_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    propertyName: i % 2 === 0 ? 'Height' : 'Weight',
+    value: i % 2 === 0 ? `${25 + i} cm` : `${25 + i} kg`,
+}));

@@ -77,10 +77,9 @@ const List: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Category" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
+               
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
+                    
                     <CommonTableComponent
                         columns={CategoryColumns()}
                         data={tableData}
@@ -91,7 +90,6 @@ const List: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

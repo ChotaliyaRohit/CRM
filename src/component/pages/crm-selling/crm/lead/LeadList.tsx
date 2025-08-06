@@ -91,23 +91,17 @@ const LeadList = () => {
   return (
     <>
       <CrmCommonHeader />
-      <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-        {/* Sidebar Filters */}
-        <SideFilterPanel />
-        {/* Main Content */}
-        <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-          <CrmFilter />
-          {/* {error && <div className="text-red-500 text-center">Error: {error}</div>} */}
-          <CommonTableComponent
-            columns={LeadColumns()}
-            data={tableData}
-            allowInlineEdit={false}
-            allowRowSelect={true} // Enable row selection
-            onRowSelect={handleRowSelect}
-            selectedRowKeys={selectedKeys}
-          />
-        </Form>
-      </Layout >
+      <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+        <CommonTableComponent
+          className="customTable shadow-md rounded-[1rem]"
+          columns={LeadColumns()}
+          data={tableData}
+          allowInlineEdit={false}
+          allowRowSelect={true} // Enable row selection
+          onRowSelect={handleRowSelect}
+          selectedRowKeys={selectedKeys}
+        />
+      </Form>
     </>
   );
 };

@@ -41,12 +41,9 @@ const OpportunityList = () => {
     return (
         <>
             <CrmCommonHeader />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                {/* Sidebar Filters */}
-                <SideFilterPanel />
-                {/* Main Content */}
+               
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
+                    
                     <CommonTableComponent
                         columns={OpportunityColumns()}
                         data={tableData}
@@ -57,7 +54,6 @@ const OpportunityList = () => {
                         selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys
                     />
                 </Form>
-            </Layout >
         </>
     );
 };

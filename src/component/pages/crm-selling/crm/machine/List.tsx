@@ -77,10 +77,7 @@ const MachineList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Machine" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={MachineColumns()}
                         data={tableData}
@@ -91,7 +88,6 @@ const MachineList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

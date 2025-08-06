@@ -403,6 +403,14 @@ const sidebarMenuArray = [
                 "formLink": "/contract-template",
                 "formOrder": 2
             },
+                        {
+                "formGroupId": 1,
+                "formId": 31,
+                "formName": "stockItem",
+                "displayName": "Stock Item",
+                "formLink": "/stock-item",
+                "formOrder": 2
+            },
 
             // {
             //     "formGroupId": 1,
