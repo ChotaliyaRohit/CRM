@@ -32,7 +32,7 @@ const InputMaterialAttributesDetailsForm: React.FC<InputMaterialAttributesDetail
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">New Attributes</Title>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Input Material ID " name="inputMaterialId" selectOptions={commonOptions.filter(opt => ['Steel Coil', 'Steel Sheet', 'Aluminum Bar'].includes(opt.label))} selectPlaceholder="Select Input Material ID" rules={[{ required: true, message: 'Input Material ID is required!' }]} />

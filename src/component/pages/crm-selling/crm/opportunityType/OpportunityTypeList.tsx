@@ -78,10 +78,7 @@ const OpportunityTypeList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Opportunity Type" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={OpportunityTypeColumns()}
                         data={tableData}
@@ -92,7 +89,6 @@ const OpportunityTypeList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

@@ -50,14 +50,18 @@ export const ItemTypeColumns = (): ColumnsType<ItemTypeDataType> => {
             },
         },
         {
-            title: 'Item Type Name',
+            title: 'Category',
             dataIndex: 'name',
             key: 'name', sorter: {
                 compare: commonSorter('itemTypeNamer'),
                 multiple: 1
             },
-        },
+        }, {
+            title: 'Description',
+            dataIndex: 'description',
+            key: 'description',
 
+        },
         {
             title: 'Last Updated',
             dataIndex: 'lastUpdated',

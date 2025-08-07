@@ -10,7 +10,7 @@ interface DealerSettingsFormProps {
 
 const DealerSettingsForm: React.FC<DealerSettingsFormProps> = ({ form }) => {
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Settings</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 ">
                 <Form.Item name="allowSalesInvoiceCreationWithoutSalesOrder" valuePropName="checked">

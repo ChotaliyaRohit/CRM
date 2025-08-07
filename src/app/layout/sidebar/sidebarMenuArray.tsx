@@ -170,8 +170,8 @@ const sidebarMenuArray = [
                 "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemType",
-                "displayName": "Item Type",
-                "formLink": "/item-type",
+                "displayName": "Item Category",
+                "formLink": "/item-category",
                 "formOrder": 2
             },
             {
@@ -238,6 +238,47 @@ const sidebarMenuArray = [
                 "displayName": "Process Recipe",
                 "formLink": "/process-recipe",
                 "formOrder": 7
+              
+            }, 
+            {
+                "formGroupId": 1,
+                "formId": 38, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Attribute",
+                "formLink": "/attribute",
+                "formOrder": 8
+              
+            }, 
+            
+            {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Variant ",
+                "formLink": "/variant",
+                "formOrder": 8
+            }, {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Attribute Category ",
+                "formLink": "/category",
+                "formOrder": 8
+            }, {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Discount ",
+                "formLink": "/discount",
+                "formOrder": 8
+            },
+            {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Pricing ",
+                "formLink": "/pricing",
+                "formOrder": 8
             },
             {
                 "formGroupId": 1,
@@ -389,7 +430,16 @@ const sidebarMenuArray = [
                 "displayName": "Contract Template",
                 "formLink": "/contract-template",
                 "formOrder": 2
-            }
+            },
+                        {
+                "formGroupId": 1,
+                "formId": 31,
+                "formName": "stockItem",
+                "displayName": "Stock Item",
+                "formLink": "/stock-item",
+                "formOrder": 2
+            },
+
             // {
             //     "formGroupId": 1,
             //     "formId": 30,

@@ -37,9 +37,9 @@ const Header = ({ setResCollapsed, resCollapsed }: any) => {
     Cookies.remove('refreshToken')
     Cookies.remove('isSubscriptionExpired')
     dispatch(clearAll())
-    setTimeout(() => {
-      route.push('/login');
-    }, 1000)
+    // setTimeout(() => {
+    //   route.push('/login');
+    // }, 1000)
   };
   const [form] = Form.useForm();
 
@@ -135,7 +135,7 @@ const Header = ({ setResCollapsed, resCollapsed }: any) => {
     }
   }, [modals.updatePasswordModal, loader]);
   return (
-    <div className="bg-white dark:bg-dark-gray-200 px-5 py-4 rounded-[1rem] block-header flex justify-between gap-5 items-center relative">
+    <div className="bg-white dark:bg-dark-gray-200 px-5 py-4 rounded-[1rem] block-header flex justify-between gap-5 items-center relative shadow-md">
       {/* {pathname === '/machine-shop-planning' && (
         <div className="schedule-message absolute flex items-center px-2 text-white rounded">
           {watchIcon}Scheduling is in progress. All data will be refreshed

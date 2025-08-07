@@ -2,11 +2,11 @@ import dayjs from "dayjs";
 export const OPPORTUNITY_DATA = Array.from({ length: 20 }, (_, i) => ({
     id: i + 1,
     key: `${i + 1}`,
-    leadId: `LEAD-${1000 + i}`,
+    leadId: `Opportunity-${1000 + i}`,
     status: i % 2 === 0 ? 'Active' : 'Inactive',
     jobTitle: i % 3 === 0 ? 'Software Engineer' : 'Product Manager',
     organizationName: ['ABC Company', 'TechCorp', 'Retailify'][i % 3],
-    leadTitle: `Lead for Project ${i + 1}`,
+    leadTitle: `Opportunity for Project ${i + 1}`,
     name: `User ${i + 1}`,
     age: 22 + (i % 15),
     annualRevenue: 1000000 * (i + 1),
@@ -675,3 +675,92 @@ export const PROCESS_RECIPE = Array.from({ length: 12 }, (_, i) => ({
     status: i % 2 === 0,
 
 }))
+
+
+export const DUMMY_ATTRIBUTES = Array.from({ length: 12 }, (_, i) => ({
+    key: `ATTR00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    attributeName: `Attribute ${(i + 1)}`,
+    attributeValue: `Value for Attribute ${(i + 1)}`,
+}))
+
+export const DUMMY_VARIANTS = Array.from({ length: 12 }, (_, i) => ({
+    key: `VAR00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    productName: `Product ${(i + 1)}`,
+    attributeName: `Attribute ${(i + 1)}`,
+    variantName: `Variant ${(i + 1)}`,
+    variantSpecificCost: 10000,
+    description: `Description for Variant ${(i + 1)}`,
+}))
+export const DUMMY_CATEGORIES = [
+    {
+        key: 'CAT001',
+        id: 1,
+        categoryName: 'Capacity',
+    },
+    {
+        key: 'CAT002',
+        id: 2,
+        categoryName: 'Turret',
+    },
+];
+export const DUMMY_DISCOUNTS = Array.from({ length: 10 }, (_, i) => ({
+    key: `DISC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    name: `Discount ${(i + 1)}`,
+    discountType: ['percentage', 'fixed'][i % 2],
+    discountPercentage: i % 2 === 0 ? 10 : null,
+    discountFixedAmount: i % 2 === 0 ? null : 100,
+    minimumOrderQty: i % 2 === 0 ? 10 : null,
+    autoApply: i % 2 === 0,
+}))
+
+
+export const DUMMY_PRICING = Array.from({ length: 10 }, (_, i) => ({
+    key: `PRIC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))
+
+export const DUMMY_CUSTOMER_SPECIFICATION_OPTIONS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))
+
+export const DUMMY_CUSTOMER_TYPE_PRICING = Array.from({ length: 10 }, (_, i) => ({
+    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    customerGroup: `Customer Group ${(i + 1)}`,
+    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
+    price: 1000,
+    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+}))
+
+
+export const DUMMY_ITEM_MASTER_DATA = Array.from({ length: 10 }, (_, i) => ({
+    key: `IC-${100 + i}`,
+    itemCode: `IC-${100 + i}`,
+    itemFamily: i % 2 === 0 ? 'CNC Turning Centers' : 'CNC Vertical Centers',
+    itemSeries: `P${(400 + i).toString().padStart(3, '0')}FCxxC`,
+    itemName: `${(40 + i).toString().padStart(2, '0')} Chip`,
+    itemSource: i % 2 === 0 ? 'Purchase' : 'Job Work',
+    itemType: i % 3 === 0 ? 'Finished Good' : (i % 3 === 1 ? 'Semi - Finished Good' : 'Raw Material'),
+    materialGrade: i % 2 === 0 ? 'EC-001' : 'EX-41G',
+    salesUOM: i % 2 === 0 ? 'mm' : 'pieces',
+    defaultWarehouse: `WC-${(1 + i).toString().padStart(3, '0')}`,
+}));
+
+export const DUMMY_PROPERTY_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    propertyName: i % 2 === 0 ? 'Height' : 'Weight',
+    value: i % 2 === 0 ? `${25 + i} cm` : `${25 + i} kg`,
+}));

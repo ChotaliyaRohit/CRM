@@ -1,16 +1,30 @@
-import React, { useState } from "react";
-import { Form, Button, Flex, Layout } from "antd/es";
-import { closeIcon, loadIcon, saveIcon } from "@/utils/icons/icons";
-import { useDispatch } from "react-redux";
-import Loader from "../loader/Loader";
+import React, { useState } from 'react';
+import { Form, Button, Flex, Layout, FormInstance } from 'antd';
+import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';
+import { useDispatch } from 'react-redux';
+import Loader from '../loader/Loader';
 import {
   reduxSliceData,
   addCloseModal,
   closeModal,
   setActiveKey,
-} from "@/redux/features/reduxData";
-import ProcessRecipeTable from "../processRecipe/ProcessRecipeTable";
-const CommonFormForTab: React.FC<any> = ({
+} from '@/redux/features/reduxData';
+
+interface CommonFormForTabProps {
+  form: FormInstance;
+  body: React.ReactNode;
+  shouldButtonShow?: boolean;
+  onFinish: (data: any) => Promise<void>;
+  closeName?: string;
+  initialValues?: Record<string, any>;
+  setFileList?: (list: any[]) => void;
+  loader?: boolean;
+  onFinishFailed?: (errorInfo: any) => void;
+  commonState?: (data: any[]) => void;
+  hasClass?: boolean;
+}
+
+const CommonFormForTab: React.FC<CommonFormForTabProps> = ({
   form,
   body,
   shouldButtonShow = true,
@@ -21,10 +35,11 @@ const CommonFormForTab: React.FC<any> = ({
   loader,
   onFinishFailed,
   commonState,
-  isProcessRecipe = false,
-}: any) => {
+  hasClass,
+}) => {
   const dispatch = useDispatch();
   const [formLoading, setFormLoading] = useState(false);
+
   const handleFinish = async (data: any) => {
     form.validateFields();
 
@@ -33,7 +48,7 @@ const CommonFormForTab: React.FC<any> = ({
     try {
       await onFinish(data);
     } catch (error) {
-      console.error("Error submitting form:", error);
+      console.error('Error submitting form:', error);
     } finally {
       setTimeout(() => {
         setFormLoading(false);
@@ -46,64 +61,66 @@ const CommonFormForTab: React.FC<any> = ({
     if (setFileList) {
       setFileList([]);
     }
-    dispatch(reduxSliceData({ key: "unitStatus", data: true }));
-    if (typeof commonState === "function") {
-      commonState([]); // Clear selected items
+    dispatch(reduxSliceData({ key: 'unitStatus', data: true }));
+    if (typeof commonState === 'function') {
+      commonState([]);
     }
-    setTimeout(() => {
-      dispatch(reduxSliceData({ key: "loadingApiStatus", data: false }));
-    }, 100); // Adjust the delay time (1000ms = 1 second)
 
-    form.resetFields();
+    setTimeout(() => {
+      dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }));
+    }, 100);
 
     if (closeName) {
       dispatch(addCloseModal(closeName));
     } else {
       dispatch(closeModal());
     }
-    dispatch(setActiveKey(["1"]));
+
+    dispatch(setActiveKey(['1']));
   };
 
   return (
-    <Layout
-      style={{ minHeight: "100vh" }}
-      className="gap-4 bg-transparent layout-main"
-    >
-      <Form
-        form={form}
-        layout="vertical"
-        className={`main-form flex justify-between h-full flex-col ${loader ? "loader_blur" : ""}`}
-        initialValues={initialValues}
-        onFinish={handleFinish}
-        onFinishFailed={onFinishFailed}
+    <div className="inner-layout">
+      <Layout
+        style={{ minHeight: '100%' }}
+        className="gap-4 bg-transparent layout-main"
       >
-        {loader && <Loader />}
-        {body}
-        {shouldButtonShow && (
-          <Flex
-            style={{
-              justifyContent: "flex-end",
-              gap: "12px",
-              margin: "12px 0",
-              padding: "0 17px",
-            }}
-          >
-            <Button className="btn-outline" onClick={onClose}>
-              {closeIcon}Cancel
-            </Button>
-            <Button
-              disabled={formLoading || loader}
-              type="primary"
-              htmlType="submit"
-              className="btn-main"
-            >
-              {formLoading || loader ? loadIcon : saveIcon} Save{" "}
-            </Button>
-          </Flex>
-        )}
-      </Form>
-      {isProcessRecipe && <ProcessRecipeTable />}
-    </Layout>
+        <Form
+          form={form}
+          layout="vertical"
+          className={`main-form flex justify-between h-full flex-col ${
+            loader ? 'loader_blur' : ''
+          }`}
+          initialValues={initialValues}
+          onFinish={handleFinish}
+          onFinishFailed={onFinishFailed}
+        >
+          {loader && <Loader />}
+<div 
+ className={`${!hasClass ? 'p-4 bg-white shadow-md rounded-[1rem] mb-6' : ''}`}>
+                {body}
+            {shouldButtonShow && (
+              <Flex
+                className="mt-6 mb-6"
+                style={{ justifyContent: 'flex-end', gap: '12px',}}
+              >
+                <Button className="btn-outline" onClick={onClose}>
+                  {closeIcon}Cancel
+                </Button>
+                <Button
+                  disabled={formLoading || loader}
+                  type="primary"
+                  htmlType="submit"
+                  className="btn-main"
+                >
+                  {(formLoading || loader) ? loadIcon : saveIcon} Save
+                </Button>
+              </Flex>
+            )}
+          </div>
+        </Form>
+      </Layout>
+    </div>
   );
 };
 

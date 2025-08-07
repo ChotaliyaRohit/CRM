@@ -76,7 +76,7 @@ const QuotationTermsForm: React.FC<QuotationTermsFormProps> = ({ form }) => {
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Payment Terms</Title>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 <SelectBox valueField='value' keyField='value' label="Payment Terms Template" name="paymentTermsTemplate" selectOptions={commonOptions.filter(opt => ['Standard Payment', 'Advance Payment'].includes(opt.label))} selectPlaceholder="Select Template" />

@@ -34,6 +34,10 @@ import RawMaterialSpecificationFilterForm from '@/component/forms/crm-selling/Ra
 import RfqFilterForm from '@/component/forms/filterForm/RfqFilterFprm';
 import CustomerTypeFilterForm from '@/component/forms/filterForm/CustomerTypeFilterForm';
 import ProcessMasterFilterForm from '@/component/forms/filterForm/ProcessMasterFilterForm';
+import VariantFilterForm from '@/component/forms/filterForm/VariantFilterForm';
+import AttributeFilterForm from '@/component/forms/filterForm/AttributeFilterForm';
+import CategoryFilterForm from '@/component/forms/filterForm/CategoryFilterForm';
+import DiscountFilterForm from '@/component/forms/filterForm/DiscountFilterForm';
 import ParameterMasterFilterForm from '@/component/forms/filterForm/ParameterMasterFilterForm';
 import InstrumentMasterFilterForm from '@/component/forms/filterForm/InstrumentMasterFilterForm';
 import ProcessRecipeMasterFilterForm from '@/component/forms/filterForm/ProcessRecipeMasterFilterForm';
@@ -67,7 +71,7 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <OpportunityTypeFilterForm />;
         case MODULES.LEAD_TYPE: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
-        case MODULES.ITEM_TYPE: // NEW: Case for Opportunity Type module
+        case MODULES.ITEM_CATEGORY: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
         case MODULES.ITEM_FAMILY: // NEW: Case for Opportunity Type module
             return <OpportunityTypeFilterForm />;
@@ -129,12 +133,6 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <CustomerTypeFilterForm />;
         case MODULES.PROCESS_MASTER:
             return <ProcessMasterFilterForm />;
-        case MODULES.PARAMETER_MASTER:
-            return <ParameterMasterFilterForm />;
-        case MODULES.INSTRUMEENT_MASTER:
-            return <InstrumentMasterFilterForm />;
-        case MODULES.PROCESS_RECIPE_MASTER:
-            return <ProcessRecipeMasterFilterForm />;
         default:
             return <div>No filters available for this module.</div>;
     }

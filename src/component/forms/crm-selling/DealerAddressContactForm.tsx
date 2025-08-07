@@ -13,7 +13,7 @@ interface DealerAddressContactFormProps {
 
 const DealerAddressContactForm: React.FC<DealerAddressContactFormProps> = ({ form, disabled = false }) => {
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Primary Address & Contact</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <SelectBox disabled={disabled} valueField='value' keyField='label' label="Dealer Primary Address" name="dealerPrimaryAddress" selectOptions={commonOptions} selectPlaceholder="Select Address" />

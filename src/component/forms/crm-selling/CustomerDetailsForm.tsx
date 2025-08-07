@@ -16,7 +16,7 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
     // No need to watch 'isInternalCustomer' as it's not in the image.
 
     return (
-        <div className="p-4">
+        <div >
             {/* The image does not show "Customer Details" title within the form,
                 but the breadcrumb "Customer > New Customer" implies it's a new customer form.
                 I will omit the explicit "Customer Details" Title inside the form body

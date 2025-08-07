@@ -70,7 +70,6 @@ const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ par
             <CrmCommonHeader isDynamicRoute={true}
                 addBtnTitle={id === 'new' ? 'Add Market Segment' : 'Edit Market Segment'}
             />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
                 {loading && id !== 'new' ? (
                     <Spin size="large" className="flex justify-center items-center h-full" />
                 ) : (
@@ -84,7 +83,6 @@ const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ par
                         />
                     </div>
                 )}
-            </Layout>
         </>
     );
 };

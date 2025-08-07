@@ -80,10 +80,7 @@ const ItemTypeList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Lead Type" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={RawMaterialColumns()}
                         data={tableData}
@@ -94,7 +91,6 @@ const ItemTypeList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

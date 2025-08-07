@@ -12,8 +12,8 @@ interface CustomerTypeFormProps {
 
 const CustomerTypeForm: React.FC<CustomerTypeFormProps> = ({ form, disabled }) => {
     return (
-        <div className="p-4">
-            <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
+        <div >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         label='Customer Type'
@@ -28,7 +28,7 @@ const CustomerTypeForm: React.FC<CustomerTypeFormProps> = ({ form, disabled }) =
                         name='description'
                         disabled={disabled}
                         inputPlaceholder='Enter Description'
-                        rows={4}
+                        // rows={4}
                         autoSize={{ minRows: 4, maxRows: 6 }}
                         isTextArea
                         max={500}

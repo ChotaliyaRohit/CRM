@@ -100,7 +100,7 @@ const ContractTemplateDetailsForm: React.FC<ContractTemplateDetailsFormProps> = 
 
 
     return (
-        <div className="p-4">
+        <div >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox

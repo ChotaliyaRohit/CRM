@@ -89,7 +89,7 @@ const QuotationDetailsForm: React.FC<QuotationDetailsFormProps> = ({ form }) => 
     };
 
     return (
-        <div className="p-4">
+        <div >
             {/* Top Section - Series, Date, Order Type, Quotation To, Customer, Valid Till */}
             <Title level={4} className="mb-4">Basic Information</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">

@@ -44,10 +44,7 @@ const LeadSourceListPage: React.FC = () => {
     return (
         <>
             <CrmCommonHeader />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={LeadSourceColumns()}
                         data={tableData}
@@ -58,7 +55,6 @@ const LeadSourceListPage: React.FC = () => {
                         selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

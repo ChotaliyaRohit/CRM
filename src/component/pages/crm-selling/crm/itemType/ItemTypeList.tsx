@@ -24,7 +24,7 @@ const ItemTypeList: React.FC = () => {
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
 
     useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_TYPE }));
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_CATEGORY }));
     }, [eventType, pathname, dispatch]);
 
     const handleSaveInlineEdit = async (updatedRecord: any) => {
@@ -78,10 +78,7 @@ const ItemTypeList: React.FC = () => {
     return (
         <>
             <CrmCommonHeader addBtnTitle="Add Lead Type" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <SideFilterPanel />
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
                     <CommonTableComponent
                         columns={ItemTypeColumns()}
                         data={tableData}
@@ -92,7 +89,6 @@ const ItemTypeList: React.FC = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
         </>
     );
 };

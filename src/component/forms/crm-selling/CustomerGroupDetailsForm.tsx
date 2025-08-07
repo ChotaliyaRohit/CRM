@@ -76,7 +76,7 @@ const CustomerGroupDetailsForm: React.FC<CustomerGroupDetailsFormProps> = ({ for
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Customer Group Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox disabled={disabled} label="Customer Group Name " name="customerGroupName" inputPlaceholder="Enter Customer Group Name" rules={[{ required: true, message: 'Customer Group Name is required!' }]} />

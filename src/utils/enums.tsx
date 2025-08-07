@@ -101,7 +101,7 @@ export enum MODULES {
     RAW_MATERIAL_SPECIFICATION = "raw-material-specification", // Add this new module
     INPUT_MATERIAL_ATTRIBUTES = "input-material-attributes",
     INDUSTRY_TYPE = "industry-type",
-    ITEM_TYPE = "item-type",
+    ITEM_CATEGORY = "item-category",
     ITEM_PROPERTY = "item-property",
     RAW_MATERIAL = "raw-material",
     RFQ = "rfq",
@@ -113,6 +113,13 @@ export enum MODULES {
     PARAMETER_MASTER = "parameter",
     INSTRUMEENT_MASTER = "instrument",
     PROCESS_RECIPE_MASTER = "process-recipe",
+    ATTRIBUTE = "attribute",
+    VARIANT = "variant",
+    CATEGORY = "category",
+    DISCOUNT = 'discount',
+    PRICING = 'pricing',
+    STOCKITEM = 'stock-item',
+
 }
 export enum ALL_TABS {
     LEAD = 1,

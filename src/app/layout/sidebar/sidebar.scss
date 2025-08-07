@@ -299,14 +299,14 @@
     .ant-layout-sider-children{
         display: flex;
         flex-direction: column;
-        padding: 5px 24px 21px;
+        // padding: 5px 20px 20px;
         
-        @media (max-width:1535px){
-            padding: 5px 20px 21px;
-        }
-        @media (max-width:1199px){
-            padding: 30px 20px 21px;
-        }
+        // @media (max-width:1535px){
+        //     padding: 5px 18px 20px;
+        // }
+        // @media (max-width:1199px){
+        //     padding: 30px 18px 20px;
+        // }
     }
 
     &.ant-layout-sider-collapsed{
@@ -327,12 +327,21 @@
     &__toggle{
         position: absolute;
         top: 50vh;
-        right: -16px;
+        right: -18px;
         transform: translateY(-50%);
 
         .anticon{
             font-size: 12px !important;
         }
+    }
+
+    .block-sidebar__menu.ant-menu-inline{
+        padding-left: theme('spacing.5');
+        padding-right: theme('spacing.5');
+    }
+    .block-sidebar__menu.ant-menu-vertical{
+        padding-left: theme('spacing.0');
+        padding-right: theme('spacing.0');
     }
 
 }

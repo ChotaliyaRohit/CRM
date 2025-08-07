@@ -85,15 +85,8 @@ const List = () => {
     return (
         <>
             <CrmCommonHeader isMajorModal={true} handleAddForm={() => handleClick(COMMON_TEXTS.ADD)} />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                {/* Sidebar Filters */}
-                <SideFilterPanel />
-                {/* Main Content */}
+
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CrmFilter />
-                    {/* If you have a delete modal, render it here, e.g.:
-                    {deleteModalId && <DeleteModal deleteUrl={service?.API_URL?.appointmentList?.listing} />}
-                    */}
                     <CommonTableComponent
                         columns={CustomerColumns({ handleClick: handleClick })}
                         data={tableData}
@@ -104,7 +97,6 @@ const List = () => {
                         selectedRowKeys={selectedKeys}
                     />
                 </Form>
-            </Layout>
             <CrmCommonModal
                 form={form}
                 onFinish={onFinish}

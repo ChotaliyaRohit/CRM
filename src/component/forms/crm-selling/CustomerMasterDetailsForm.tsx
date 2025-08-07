@@ -13,7 +13,7 @@ interface CustomerMasterDetailsFormProps {
 
 const CustomerMasterDetailsForm: React.FC<CustomerMasterDetailsFormProps> = ({ form }) => {
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-4">Customer Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <InputBox label="Customer Name " name="customerName" inputPlaceholder="Enter Customer Name" rules={[{ required: true, message: 'Customer Name is required!' }]} />

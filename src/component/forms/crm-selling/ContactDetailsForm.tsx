@@ -67,7 +67,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ form }) => {
     };
 
     return (
-        <div className="p-4">
+        <div >
             <Title level={4} className="mb-2">Contact Information</Title>
             <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 <InputBox required label="First Name" name="firstName" inputPlaceholder="Enter First Name" />
