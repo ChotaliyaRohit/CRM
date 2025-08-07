@@ -439,6 +439,22 @@ const sidebarMenuArray = [
                 "formLink": "/stock-item",
                 "formOrder": 2
             },
+            {
+                "formGroupId": 1,
+                "formId": 40,
+                "formName": "specificationCategory",
+                "displayName": "Specification Category",
+                "formLink": "/specification-category",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 41,
+                "formName": "itemSpecification",
+                "displayName": "Item Specification",
+                "formLink": "/item-specification",
+                "formOrder": 2
+            },
 
             // {
             //     "formGroupId": 1,

@@ -163,8 +163,11 @@ export const DUMMY_OPPORTUNITY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => 
 export const DUMMY_LEAD_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
     id: `OT00${i + 1}`,
-    name: `Lead Type ${i + 1}`,
-    description: `Description for lead type ${i + 1}.`,
+    family: `Family ${i + 1}`,
+    name: `Series ${i + 1}`,
+    category: `Category ${i + 1}`,
+    specifications: `Specifications for ${i + 1}.`,
+    description: `Description ${i + 1}.`,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }));
 export const DUMMY_LEAD_STATUS_ITEMS = Array.from({ length: 5 }, (_, i) => ({
@@ -764,3 +767,19 @@ export const DUMMY_PROPERTY_DATA = Array.from({ length: 5 }, (_, i) => ({
     propertyName: i % 2 === 0 ? 'Height' : 'Weight',
     value: i % 2 === 0 ? `${25 + i} cm` : `${25 + i} kg`,
 }));
+
+export const DUMMY_SPECIFICATION_CATEGORY_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    specificationCategory: `Specification Category ${i + 1}`,
+    description: `Description for opportunity type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_ITEM_SPECIFICATION_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    itemSpecification: `Item Specification ${i + 1}`,
+    specificationCategory: `Specification Category ${i + 1}`,
+    description: `Description for opportunity type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
