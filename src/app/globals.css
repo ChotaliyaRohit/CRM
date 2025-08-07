@@ -2788,6 +2788,10 @@ html.dark {
 .block-main__top {
     .main-form {
         width: theme('width.full');
+        background-color: theme('backgroundColor.white');
+        border-radius: theme('borderRadius.2xl') !important;
+        margin-bottom: theme('spacing.4');
+        display: inline-block;
     }
 }
 

@@ -393,7 +393,7 @@ const TableComponent = <T extends { key: React.Key }>({
                 showQuickJumper: true,
               }
           }
-          className={`block-table overflow-auto ${className}`}
+          className={`block-table overflow-auto rounded-[1rem] shadow-md ${className}`}
           components={{
             body: {
               cell: EditableCell,
