@@ -133,6 +133,24 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
             return <CustomerTypeFilterForm />;
         case MODULES.PROCESS_MASTER:
             return <ProcessMasterFilterForm />;
+        case MODULES.ATTRIBUTE:
+            return <AttributeFilterForm />;
+        case MODULES.VARIANT:
+            return <VariantFilterForm />;
+        case MODULES.VARIANT:
+            return <VariantFilterForm />;
+        case MODULES.CATEGORY:
+            return <CategoryFilterForm />;
+        case MODULES.DISCOUNT:
+            return <DiscountFilterForm />;
+        case MODULES.PRICING:
+            return <DiscountFilterForm />;    
+        case MODULES.PARAMETER_MASTER:
+            return <ParameterMasterFilterForm />;    
+        case MODULES.INSTRUMEENT_MASTER:
+            return <InstrumentMasterFilterForm />;    
+        case MODULES.PROCESS_RECIPE_MASTER:
+            return <ProcessMasterFilterForm />;    
         default:
             return <div>No filters available for this module.</div>;
     }

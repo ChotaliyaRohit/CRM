@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import { Table, Button, Modal, Form, message } from "antd";
 import InputBox from "@/component/commons/commonInput/Input";
 import SelectBox from "@/component/commons/selectbox/selectbox";
-import { RecipeMasterColumns, RecipeMasterEditColumns } from "@/component/columns/crm-selling/RecipeMasterColumn";
+import { RecipeMasterColumns } from "@/component/columns/crm-selling/RecipeMasterColumn";
 import CommonTableComponent from "@/component/commons/tableComponent/CommonTableComponent";
 import CommonModal from "../modal/commonModal";
 import { addOpenModal } from "@/redux/features/reduxData";
 import { useDispatch } from "react-redux";
+import { RecipeMasterEditColumns } from "@/component/columns/crm-selling/RecipeMasterEditColumn";
+import { DUMMY_MACHINE_OPTIONS, DUMMY_MOCK_PROCESSES, DUMMY_PROCESS_OPTIONS } from "@/dummyData";
 
 interface Parameter {
   name: string;
@@ -38,66 +40,7 @@ interface ProcessInput {
   parameters: Parameter[];
 }
 
-const mockProcesses = [
-  {
-    key: "1",
-    machine: "MC-001",
-    processName: "Wire Draw",
-    eligibleLoss: 0,
-    parameters: [
-      {
-        name: "Big OD",
-        uom: "mm",
-        ucl: 12,
-        lcl: 10,
-        deviationAllowed: "Yes",
-        description: "Allowed as per machine",
-      },
-      {
-        name: "Mid OD",
-        uom: "mm",
-        ucl: 12,
-        lcl: 10,
-        deviationAllowed: "Yes",
-        description: "Allowed as per machine",
-      },
-      {
-        name: "Small OD",
-        uom: "mm",
-        ucl: 12,
-        lcl: 10,
-        deviationAllowed: "Yes",
-        description: "Allowed as per machine",
-      },
-    ],
-  },
-  {
-    key: "2",
-    machine: "MC-001",
-    processName: "Heading",
-    eligibleLoss: 5,
-    parameters: [
-      {
-        name: "Big OD",
-        uom: "mm",
-        ucl: 12,
-        lcl: 10,
-        deviationAllowed: "No",
-        description: "-",
-      },
-    ],
-  },
-];
 
-const mockMachineOptions = [
-  { value: "MC-001", label: "MC-001" },
-  { value: "MC-002", label: "MC-002" },
-];
-
-const mockProcessOptions = [
-  { value: "Wire Draw", label: "Wire Draw" },
-  { value: "Heading", label: "Heading" },
-];
 
 const ProcessParameterForm: React.FC<ProcessParameterFormProps> = ({
   parameters,
@@ -242,7 +185,7 @@ const ProcessParameterForm: React.FC<ProcessParameterFormProps> = ({
 
 
 const ProcessRecipeTable: React.FC = () => {
-  const [processes, setProcesses] = useState<Process[]>(mockProcesses);
+  const [processes, setProcesses] = useState<Process[]>(DUMMY_MOCK_PROCESSES);
   const [form] = Form.useForm();
   const [parameters, setParameters] = useState<Parameter[]>([]);
       const dispatch = useDispatch();
@@ -339,7 +282,7 @@ const ProcessRecipeTable: React.FC = () => {
                 rules={[{ required: true, message: "Please select Machine" }]}
               >
                 <SelectBox
-                  selectOptions={mockMachineOptions}
+                  selectOptions={DUMMY_MACHINE_OPTIONS}
                   style={{ width: "100%" }}
                   selectPlaceholder="Select Machine"
                   label="Machine"
@@ -355,7 +298,7 @@ const ProcessRecipeTable: React.FC = () => {
                 rules={[{ required: true, message: "Please select Process" }]}
               >
                 <SelectBox
-                  selectOptions={mockProcessOptions}
+                  selectOptions={DUMMY_PROCESS_OPTIONS}
                   style={{ width: "100%" }}
                   selectPlaceholder="Select Process"
                   label="Process"
@@ -395,7 +338,6 @@ const ProcessRecipeTable: React.FC = () => {
                 setParameters={setParameters}
               />
             </div>
-            {/* Action Buttons */}
             <div
               style={{ display: "flex", justifyContent: "flex-end", gap: 12 }}
             >

@@ -84,15 +84,15 @@ const salesStageOptions = [
   { value: "closed_lost", label: "Closed Lost" },
 ];
 const commonOptions = [
-  { value: "option1", label: "Option 1" },
-  { value: "option2", label: "Option 2" },
-  { value: "option3", label: "Option 3" },
-  { value: "option4", label: "Option 4" },
+  { value: 'option1', label: 'Option 1' },
+  { value: 'option2', label: 'Option 2' },
+  { value: 'option3', label: 'Option 3' },
+  { value: 'option4', label: 'Option 4' },
 ];
 
 const opportunityTypeOptions = [
-  { value: "new_business", label: "New Business" },
-  { value: "existing_customer", label: "Existing Customer" },
+  { value: 'new_business', label: 'New Business' },
+  { value: 'existing_customer', label: 'Existing Customer' },
 ];
 
 const sourceOptions = [

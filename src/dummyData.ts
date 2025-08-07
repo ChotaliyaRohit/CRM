@@ -783,3 +783,45 @@ export const DUMMY_ITEM_SPECIFICATION_ITEMS = Array.from({ length: 5 }, (_, i) =
     description: `Description for opportunity type ${i + 1}.`,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }))
+
+
+export const DUMMY_MOCK_PROCESSES = Array.from({ length: 2 }, (_, i) => ({
+  key: `${i + 1}`,
+  machine: "MC-001",
+  processName: i === 0 ? "Wire Draw" : "Heading",
+  eligibleLoss: i === 0 ? 0 : 5,
+  parameters: i === 0
+    ? Array.from({ length: 3 }, (_, j) => ({
+        name: ["Big OD", "Mid OD", "Small OD"][j],
+        uom: "mm",
+        ucl: 12,
+        lcl: 10,
+        deviationAllowed: "Yes",
+        description: "Allowed as per machine",
+      }))
+    : [
+        {
+          name: "Big OD",
+          uom: "mm",
+          ucl: 12,
+          lcl: 10,
+          deviationAllowed: "No",
+          description: "-",
+        },
+      ],
+}));
+
+const machineLabels = ["MC-001", "MC-002"];
+
+export const DUMMY_MACHINE_OPTIONS = Array.from({ length: machineLabels.length }, (_, i) => ({
+  value: machineLabels[i],
+  label: machineLabels[i],
+}));
+
+
+const processLabels = ["Wire Draw", "Heading"];
+
+export const DUMMY_PROCESS_OPTIONS = Array.from({ length: processLabels.length }, (_, i) => ({
+  value: processLabels[i],
+  label: processLabels[i],
+}));
