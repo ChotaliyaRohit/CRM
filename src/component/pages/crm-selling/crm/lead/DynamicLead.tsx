@@ -48,21 +48,21 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
     return (
         <>
             <CrmCommonHeader isDynamicRoute={true} />
-                {loading  ? (
-                    <Spin size="large" className="flex justify-center items-center h-full" />
-                ) : (
-                    <div className='inner-layout'>
-                        <CommonFormForTab
-                            initialValues={leadSourceData}
-                            onFinish={onFinish}
-                            form={form}
-                            body={<LeadForm form={form} />}
-                            onFormSubmitFailed={onFormFailed}
-                            hasClass={true} 
-                        />
-                    </div>
+            {loading ? (
+                <Spin size="large" className="flex justify-center items-center h-full" />
+            ) : (
+                <div className='inner-layout'>
+                    <CommonFormForTab
+                        initialValues={leadSourceData}
+                        onFinish={onFinish}
+                        form={form}
+                        body={<LeadForm form={form} />}
+                        onFinishFailed={onFormFailed}
+                        hasClass={true}
+                    />
+                </div>
 
-                )}
+            )}
         </>
     )
 }

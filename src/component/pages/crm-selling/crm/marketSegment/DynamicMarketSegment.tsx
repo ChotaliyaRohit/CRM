@@ -70,19 +70,19 @@ const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ par
             <CrmCommonHeader isDynamicRoute={true}
                 addBtnTitle={id === 'new' ? 'Add Market Segment' : 'Edit Market Segment'}
             />
-                {loading && id !== 'new' ? (
-                    <Spin size="large" className="flex justify-center items-center h-full" />
-                ) : (
-                    <div >
-                        <CommonFormForTab
-                            initialValues={marketSegmentData}
-                            onFinish={onFinish}
-                            form={form}
-                            body={<MarketSegmentDetailsForm form={form} />}
-                            onFormSubmitFailed={onFormFailed}
-                        />
-                    </div>
-                )}
+            {loading && id !== 'new' ? (
+                <Spin size="large" className="flex justify-center items-center h-full" />
+            ) : (
+                <div >
+                    <CommonFormForTab
+                        initialValues={marketSegmentData}
+                        onFinish={onFinish}
+                        form={form}
+                        body={<MarketSegmentDetailsForm form={form} />}
+                        onFinishFailed={onFormFailed}
+                    />
+                </div>
+            )}
         </>
     );
 };

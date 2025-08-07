@@ -39,13 +39,7 @@ export const ProcessMasterColumns = (): ColumnsType<ProcessMasterDataType> => {
     };
 
     const columns: ColumnsType<ProcessMasterDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Process Name',
             dataIndex: 'processName',

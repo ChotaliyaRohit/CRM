@@ -79,7 +79,7 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
                     onFinish={onFinish}
                     form={form}
                     body={<OpportunityTypeDetailsForm form={form} />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
 
             )}

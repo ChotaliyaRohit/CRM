@@ -77,7 +77,7 @@ const DynamicProcessMaster: React.FC<DynamicPageProps> = ({ params }) => {
                     onFinish={onFinish}
                     form={form}
                     body={<ProcessMasterForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
             )}
         </>

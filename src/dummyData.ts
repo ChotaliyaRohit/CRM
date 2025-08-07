@@ -601,6 +601,7 @@ export const DUMMY_RFQ_ITEMS = Array.from({ length: 12 }, (_, i) => ({
     deliveryScheduled: `2025-07-${(i + 1).toString().padStart(2, '0')}`, // YYYY-MM-DD format for DatePicker
     quotationValidityDays: 90,
     status: ['Accepted', 'Pending', 'Rejected'][i % 3],
+    requestedQuantity: 100,
 }))
 
 // --- Department Dummy Data ---
@@ -699,22 +700,26 @@ export const DUMMY_PRICING = Array.from({ length: 10 }, (_, i) => ({
 }))
 
 export const DUMMY_CUSTOMER_SPECIFICATION_OPTIONS = Array.from({ length: 10 }, (_, i) => ({
-    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    key: `CSO00${(i + 1).toString().padStart(3, '0')}`,
+    itemCode: `CSO00${(i + 1).toString().padStart(3, '0')}`,
     id: i + 1,
-    customerGroup: `Customer Group ${(i + 1)}`,
-    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
-    price: 1000,
-    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+    qty: 10,
+    rateINR: 1250.5,
+    amountINR: 12505,
 }))
 
+
+
 export const DUMMY_CUSTOMER_TYPE_PRICING = Array.from({ length: 10 }, (_, i) => ({
-    key: `SPEC00${(i + 1).toString().padStart(3, '0')}`,
+    key: `CTPR00${(i + 1).toString().padStart(3, '0')}`,
     id: i + 1,
-    customerGroup: `Customer Group ${(i + 1)}`,
-    productCode: `PRD-${(i + 1).toString().padStart(3, '0')}`,
-    price: 1000,
-    lastUpdated: `2025-08-${(i + 1).toString().padStart(2, '0')}`,
+    customerType: `Customer Type ${(i + 1)}`,
+    discount: 10.5,
+    effectiveFrom: '2025-08-01',
+    effectiveTo: '2025-12-31',
+    applyAll: true,
 }))
+
 
 
 export const DUMMY_ITEM_MASTER_DATA = Array.from({ length: 10 }, (_, i) => ({

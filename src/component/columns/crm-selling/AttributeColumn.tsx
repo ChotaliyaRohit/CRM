@@ -34,13 +34,7 @@ export const AttributeColumns = (): ColumnsType<AttributeDataType> => {
         }
     };
     const columns: ColumnsType<AttributeDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Attribute Name',
             dataIndex: 'attributeName',

@@ -45,7 +45,7 @@ const DynamicContact = () => {
                     onFinish={onFinish}
                     form={form}
                     body={<ContactDetailsForm form={form} />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
             </div>
         </>
