@@ -139,7 +139,7 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                                                         </Button>
                                                     }
                                                 </div>
-                                                <div className="grid grid-cols-3 gap-4 mt-4">
+                                                <div className="grid grid-cols-3 gap-4 mt-8">
 
                                                     <Skeleton active={true} loading={false}>
                                                         <InputBox disabled={disabled}
@@ -387,7 +387,7 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                                 {fields.map((field, index) => (
                                     <>
                                         <div key={field.key} className="border border-gray-300 rounded-md bg-white shadow-sm relative"> {/* Added card styling */}
-                                            <div className="dlt-icon" style={{ position: 'absolute', top: 10, right: 10 }}>
+                                            <div className="dlt-icon" style={{ position: 'absolute', top: 0, right: 10 }}>
                                                 {fields?.length > 1 && (
                                                     <Button
                                                         className="dlt-icon"
@@ -406,7 +406,7 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                                                 )}
                                             </div>
 
-                                            <div className="grid grid-cols-3 gap-4 mt-4">
+                                            <div className="grid grid-cols-3 gap-4 mt-8">
                                                 <Skeleton active={true} loading={false}>
                                                     <InputBox disabled={disabled}
                                                         label='Address'
