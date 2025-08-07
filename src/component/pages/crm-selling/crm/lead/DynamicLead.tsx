@@ -10,6 +10,7 @@ import { Layout, Spin, Form, Button, message } from 'antd/es';
 import { DUMMY_LEAD_SOURCE_ITEMS } from '@/dummyData';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import LeadForm from '@/component/forms/crm-selling/LeadForm';
+import { TabWiseCrmModules } from '../../TabWiseCrmModules';
 interface LeadSourceDetailsPageProps {
     params: {
         id: string | null; // The dynamic ID from the URL
@@ -48,7 +49,8 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
     return (
         <>
             <CrmCommonHeader isDynamicRoute={true} />
-            {loading ? (
+            <TabWiseCrmModules fromModule={MODULES.LEAD} defaultKey='lead-details' />
+            {/* {loading ? (
                 <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (
                 <div className='inner-layout'>
@@ -62,7 +64,7 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
                     />
                 </div>
 
-            )}
+            )} */}
         </>
     )
 }

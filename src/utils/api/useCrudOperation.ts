@@ -1,6 +1,6 @@
 // src/hooks/useCrudOperations.ts
 import axios from 'axios';
-import { message } from 'antd';
+import { message } from 'antd/es';
 import API_URL from '../apiUri';
 
 const API_BASE_URL = API_URL.base

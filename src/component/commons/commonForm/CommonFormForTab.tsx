@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Button, Flex, Layout, FormInstance } from 'antd';
+import { Form, Button, Flex, Layout, FormInstance } from 'antd/es';
 import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';
 import { useDispatch } from 'react-redux';
 import Loader from '../loader/Loader';
@@ -88,21 +88,20 @@ const CommonFormForTab: React.FC<CommonFormForTabProps> = ({
         <Form
           form={form}
           layout="vertical"
-          className={`main-form flex justify-between h-full flex-col ${
-            loader ? 'loader_blur' : ''
-          }`}
+          className={`main-form flex justify-between h-full flex-col ${loader ? 'loader_blur' : ''
+            }`}
           initialValues={initialValues}
           onFinish={handleFinish}
           onFinishFailed={onFinishFailed}
         >
           {loader && <Loader />}
-<div 
- className={`${!hasClass ? 'p-4 bg-white shadow-md rounded-[1rem] mb-6' : ''}`}>
-                {body}
+          <div
+            className={`${!hasClass ? 'p-4 bg-white shadow-md rounded-[1rem] mb-6' : ''}`}>
+            {body}
             {shouldButtonShow && (
               <Flex
                 className="mt-6 mb-6"
-                style={{ justifyContent: 'flex-end', gap: '12px',}}
+                style={{ justifyContent: 'flex-end', gap: '12px', }}
               >
                 <Button className="btn-outline" onClick={onClose}>
                   {closeIcon}Cancel

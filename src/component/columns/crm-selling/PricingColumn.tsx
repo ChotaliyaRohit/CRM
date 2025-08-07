@@ -1,6 +1,6 @@
 // src/component/columns/masters/PricingColumns.tsx
 import { ColumnsType } from 'antd/es/table';
-import { Button, Flex } from 'antd';
+import { Button, Flex } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { COMMON_TEXTS } from '@/utils/enums';
