@@ -58,6 +58,7 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
                             form={form}
                             body={<LeadForm form={form} />}
                             onFormSubmitFailed={onFormFailed}
+                            hasClass={true} 
                         />
                     </div>
 
