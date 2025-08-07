@@ -3249,17 +3249,11 @@ html.dark {
 /* Customize scrollbar track and thumb */
 *::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
     background-color: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
     background-color: #888;
     border-radius: 10px;
-}
-
-/* ====== Firefox Specific ====== */
-.custom-scroll {
-    scrollbar-width: thin;
-    /* Makes scrollbar thinner */
-    scrollbar-color: #888 transparent;
 }
