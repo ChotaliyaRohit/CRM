@@ -23,10 +23,8 @@ const RequirementTypeForm: React.FC<RequirementTypeFormProps> = ({ form, disable
                         required
                         max={100}
                     />
-                   
-                    <Form.Item name="status" label="Status" valuePropName="checked" className="col-span-1">
-                        <Switch disabled={disabled} />
-                    </Form.Item>
+
+
                 </Skeleton>
             </div>
         </div>
