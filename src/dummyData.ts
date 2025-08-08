@@ -70,20 +70,24 @@ export const DUMMY_PROSPECT_OPPORTUNITIES = Array.from({ length: 10 }, (_, i) =>
 
 export const DUMMY_LEAD_LISTING_DATA = Array.from({ length: 20 }, (_, i) => ({
     key: `${i + 1}`,
-    id: i + 1,
-    leadId: `LEAD-${1000 + i}`,
+    // id: i + 1,
+    // leadId: `LEAD-${1000 + i}`,
     name: `User ${i + 1}`,
-    status: i % 2 === 0 ? 'Active' : 'Inactive',
-    jobTitle: i % 2 === 0 ? 'Software Engineer' : 'Product Manager',
-    leadTitle: `Lead for Project ${i + 1}`,
-    organizationName: i % 3 === 0 ? 'TechCorp' : i % 3 === 1 ? 'Retailify' : 'BuildSmart',
-    age: 25 + (i % 10),
-    annualRevenue: 1_000_000 * (i + 1),
-    territory: ['North', 'South', 'East', 'West'][i % 4],
-    noOfEmployees: 10 + (i % 5) * 10,
-    industry: ['Tech', 'Retail', 'Manufacturing', 'Finance'][i % 4],
-    city: ['New York', 'Los Angeles', 'Chicago', 'Houston'][i % 4],
+    product: ['CNC Machine', 'Lathe', '3D Printer', 'Laser Cutter'][i % 4],
+    sourceType: ['Website', 'Referral', 'Trade Show', 'Cold Call'][i % 4],
+    status: ['Negotiation', 'Qualified', 'Won', 'Lost'][i % 4],
+    assignTo: ['Mark', 'John', 'Sarah', 'Emma'][i % 4],
+    // jobTitle: i % 2 === 0 ? 'Software Engineer' : 'Product Manager',
+    // leadTitle: `Lead for Project ${i + 1}`,
+    // organizationName: i % 3 === 0 ? 'TechCorp' : i % 3 === 1 ? 'Retailify' : 'BuildSmart',
+    // age: 25 + (i % 10),
+    // annualRevenue: 1_000_000 * (i + 1),
+    // territory: ['North', 'South', 'East', 'West'][i % 4],
+    // noOfEmployees: 10 + (i % 5) * 10,
+    // industry: ['Tech', 'Retail', 'Manufacturing', 'Finance'][i % 4],
+    // city: ['New York', 'Los Angeles', 'Chicago', 'Houston'][i % 4],
 }));
+
 
 export const DUMMY_APPOINTMENT_ITEMS = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
@@ -163,8 +167,11 @@ export const DUMMY_OPPORTUNITY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => 
 export const DUMMY_LEAD_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
     id: `OT00${i + 1}`,
-    name: `Lead Type ${i + 1}`,
-    description: `Description for lead type ${i + 1}.`,
+    family: `Family ${i + 1}`,
+    name: `Series ${i + 1}`,
+    category: `Category ${i + 1}`,
+    specifications: `Specifications for ${i + 1}.`,
+    description: `Description ${i + 1}.`,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }));
 export const DUMMY_LEAD_STATUS_ITEMS = Array.from({ length: 5 }, (_, i) => ({
@@ -650,6 +657,34 @@ export const DUMMY_PROCESSES = Array.from({ length: 12 }, (_, i) => ({
 
 }))
 
+export const DUMMY_PARAMETER = Array.from({ length: 12 }, (_, i) => ({
+    key: `PARA00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    parameterName: `Parameter ${(i + 1)}`,
+    description: `Description for Parameter ${(i + 1)}`,
+    instrument: `Instrument ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))
+export const DUMMY_INSTRUMEENT = Array.from({ length: 12 }, (_, i) => ({
+    key: `INST00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    instrumentName: `Instrument ${(i + 1)}`,
+    description: `Description for Instrument ${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))
+export const PROCESS_RECIPE = Array.from({ length: 12 }, (_, i) => ({
+    key: `PRRE00${(i + 1).toString().padStart(3, '0')}`,
+    id: i + 1,
+    itemCode: `TP-08-5210${(i + 1)}-SKF `,
+    materialGrade: `EN${(i + 1)}`,
+    totalLoss: `${(i + 1)}`,
+    status: i % 2 === 0,
+
+}))
+
+
 export const DUMMY_ATTRIBUTES = Array.from({ length: 12 }, (_, i) => ({
     key: `ATTR00${(i + 1).toString().padStart(3, '0')}`,
     id: i + 1,
@@ -740,4 +775,82 @@ export const DUMMY_PROPERTY_DATA = Array.from({ length: 5 }, (_, i) => ({
     no: i + 1,
     propertyName: i % 2 === 0 ? 'Height' : 'Weight',
     value: i % 2 === 0 ? `${25 + i} cm` : `${25 + i} kg`,
+}));
+
+export const DUMMY_SPECIFICATION_CATEGORY_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    specificationCategory: `Specification Category ${i + 1}`,
+    description: `Description for opportunity type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+export const DUMMY_ITEM_SPECIFICATION_ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    id: `OT00${i + 1}`,
+    itemSpecification: `Item Specification ${i + 1}`,
+    specificationCategory: `Specification Category ${i + 1}`,
+    description: `Description for opportunity type ${i + 1}.`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+}))
+
+
+export const DUMMY_MOCK_PROCESSES = Array.from({ length: 2 }, (_, i) => ({
+  key: `${i + 1}`,
+  machine: "MC-001",
+  processName: i === 0 ? "Wire Draw" : "Heading",
+  eligibleLoss: i === 0 ? 0 : 5,
+  parameters: i === 0
+    ? Array.from({ length: 3 }, (_, j) => ({
+        name: ["Big OD", "Mid OD", "Small OD"][j],
+        uom: "mm",
+        ucl: 12,
+        lcl: 10,
+        deviationAllowed: "Yes",
+        description: "Allowed as per machine",
+      }))
+    : [
+        {
+          name: "Big OD",
+          uom: "mm",
+          ucl: 12,
+          lcl: 10,
+          deviationAllowed: "No",
+          description: "-",
+        },
+      ],
+}));
+
+const machineLabels = ["MC-001", "MC-002"];
+
+export const DUMMY_MACHINE_OPTIONS = Array.from({ length: machineLabels.length }, (_, i) => ({
+  value: machineLabels[i],
+  label: machineLabels[i],
+}));
+
+
+const processLabels = ["Wire Draw", "Heading"];
+
+export const DUMMY_PROCESS_OPTIONS = Array.from({ length: processLabels.length }, (_, i) => ({
+  value: processLabels[i],
+  label: processLabels[i],
+}));
+export const DUMMY_REQUIREMENT_TYPE_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    requirementType: `Requirement Type ${(i + 1)}`,
+}));
+
+
+export const DUMMY_PRODUCT_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    product: `MAT-MR-2025-000${(i + 1)}`,
+    qty:`${(i + 1) * 10} `,
+    expectedDeliveryDate: `${(i + 1).toString().padStart(2, '0')}-08-2025`,
+    description: `Description for Product ${(i + 1)}`,
+}));
+export const DUMMY_PRODUCT_IMAGE_DATA = Array.from({ length: 2 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+   attachmentName: `Product ${(i + 1)} Attachment`,
+    description: `Description for Product ${(i + 1)}`,
 }));

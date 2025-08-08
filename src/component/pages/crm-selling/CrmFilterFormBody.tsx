@@ -38,6 +38,9 @@ import VariantFilterForm from '@/component/forms/filterForm/VariantFilterForm';
 import AttributeFilterForm from '@/component/forms/filterForm/AttributeFilterForm';
 import CategoryFilterForm from '@/component/forms/filterForm/CategoryFilterForm';
 import DiscountFilterForm from '@/component/forms/filterForm/DiscountFilterForm';
+import ParameterMasterFilterForm from '@/component/forms/filterForm/ParameterMasterFilterForm';
+import InstrumentMasterFilterForm from '@/component/forms/filterForm/InstrumentMasterFilterForm';
+import ProcessRecipeMasterFilterForm from '@/component/forms/filterForm/ProcessRecipeMasterFilterForm';
 
 interface CrmFilterFormBodyProps {
     currentModule: MODULES;
@@ -141,7 +144,13 @@ const CrmFilterFormBody: React.FC<CrmFilterFormBodyProps> = ({ currentModule }) 
         case MODULES.DISCOUNT:
             return <DiscountFilterForm />;
         case MODULES.PRICING:
-            return <DiscountFilterForm />;
+            return <DiscountFilterForm />;    
+        case MODULES.PARAMETER_MASTER:
+            return <ParameterMasterFilterForm />;    
+        case MODULES.INSTRUMEENT_MASTER:
+            return <InstrumentMasterFilterForm />;    
+        case MODULES.PROCESS_RECIPE_MASTER:
+            return <ProcessMasterFilterForm />;    
         default:
             return <div>No filters available for this module.</div>;
     }

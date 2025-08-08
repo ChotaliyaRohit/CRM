@@ -218,11 +218,39 @@ const sidebarMenuArray = [
             {
                 "formGroupId": 1,
                 "formId": 36, // Use a new unique ID
+                "formName": "parameterListing",
+                "displayName": "Parameter Master",
+                "formLink": "/parameter",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
+                "formId": 37, // Use a new unique ID
+                "formName": "instrumentListing",
+                "displayName": "Instrument Master",
+                "formLink": "/instrument",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
+                "formId": 38, // Use a new unique ID
+                "formName": "processRecipe",
+                "displayName": "Process Recipe",
+                "formLink": "/process-recipe",
+                "formOrder": 7
+              
+            }, 
+            {
+                "formGroupId": 1,
+                "formId": 38, // Use a new unique ID
                 "formName": "attributeListing",
                 "displayName": "Attribute",
                 "formLink": "/attribute",
                 "formOrder": 8
-            }, {
+              
+            }, 
+            
+            {
                 "formGroupId": 1,
                 "formId": 36, // Use a new unique ID
                 "formName": "attributeListing",
@@ -409,6 +437,29 @@ const sidebarMenuArray = [
                 "formName": "stockItem",
                 "displayName": "Stock Item",
                 "formLink": "/stock-item",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 40,
+                "formName": "specificationCategory",
+                "displayName": "Specification Category",
+                "formLink": "/specification-category",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 41,
+                "formName": "itemSpecification",
+                "displayName": "Item Specification",
+                "formLink": "/item-specification",
+            },
+            {
+                "formGroupId": 1,
+                "formId": 42,
+                "formName": "requirementType",
+                "displayName": "Requirement Type",
+                "formLink": "/requirement-type",
                 "formOrder": 2
             },
 
