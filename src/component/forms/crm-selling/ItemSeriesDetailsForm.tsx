@@ -18,6 +18,15 @@ const ItemSeriesDetailsForm: React.FC<ItemSeriesDetailsFormProps> = ({
     <div className="p-4">
       <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
         <Skeleton active={true} loading={false}>
+
+          <InputBox
+            disabled={disabled}
+            label="Family Name"
+            name="name"
+            inputPlaceholder="Enter item Family name"
+            required
+            max={100}
+          />
           <InputBox
             disabled={disabled}
             label="Series Name"
@@ -26,7 +35,7 @@ const ItemSeriesDetailsForm: React.FC<ItemSeriesDetailsFormProps> = ({
             required
             max={100}
           />
-          <InputBox
+          {/* <InputBox
             inputPlaceholder="Enter Series Specification Category"
             rows={4}
             autoSize={{ minRows: 4, maxRows: 6 }}
@@ -49,7 +58,7 @@ const ItemSeriesDetailsForm: React.FC<ItemSeriesDetailsFormProps> = ({
             label="Select Specifications"
             name="specifications"
             max={500}
-          />
+          /> */}
           <InputBox
             inputPlaceholder="Enter description"
             rows={4}

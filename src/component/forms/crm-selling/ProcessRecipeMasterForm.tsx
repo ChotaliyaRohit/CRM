@@ -1,4 +1,3 @@
-// src/component/forms/masters/ProcessRecipeMasterForm.tsx
 import React from 'react';
 import { Form, Typography, Skeleton, Switch } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
@@ -6,51 +5,61 @@ import SelectBox from '@/component/commons/selectbox/selectbox';
 
 const { Title } = Typography;
 
-interface ProcessRecipeMasterFormProps {
-    form: any;
-    disabled: boolean;
+interface ParameterFormProps {
+  form: any;
+  disabled: boolean;
 }
 
-const ProcessRecipeMasterForm: React.FC<ProcessRecipeMasterFormProps> = ({ form, disabled }) => {
-    return (
-        <div className="p-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                <Skeleton active={true} loading={false}>
-                   <SelectBox
-                        disabled={disabled}
-                        label="Item Code"
-                        name="itemCode"
-                        keyField="value"
-                        valueField="label"
-                        mode={false}
-                        required={false}
-                        selectOptions={[
-                            { value: '0001', label: '0001' },
-                            { value: '0002', label: '0002' },
-                        ]}
-                        selectPlaceholder="Select Item Code"
-                    />
-                   <SelectBox
-                        disabled={disabled}
-                        label="Material Grade"
-                        name="materialGrade"
-                        keyField="value"
-                        valueField="label"
-                        mode={false}
-                        required={false}
-                        selectOptions={[
-                            { value: 'Height', label: 'height' },
-                            { value: 'Weight', label: 'weight' },
-                        ]}
-                        selectPlaceholder="Select Material Grade"
-                    />
-                    <Form.Item name="status" label="Status" valuePropName="checked" className="col-span-1">
-                        <Switch disabled={disabled} />
-                    </Form.Item>
-                </Skeleton>
-            </div>
-        </div>
-    );
+const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
+  return (
+    <div className="p-4">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+        <Skeleton active={true} loading={false}>
+          {/* Left Column */}
+          <InputBox
+            disabled={disabled}
+            label="Parameter Name"
+            name="parameterName"
+            inputPlaceholder="Parameter Name"
+            required
+            rules={[{ required: true, message: 'Parameter Name is required!' }]}
+          />
+          <SelectBox
+            disabled={disabled}
+            label="Instrument"
+            name="instrument"
+            keyField="value"
+            valueField="label"
+            selectOptions={[
+              { value: 'Instrument 1', label: 'Instrument 1' },
+              { value: 'Instrument 2', label: 'Instrument 2' },
+              { value: 'Instrument 3', label: 'Instrument 3' },
+            ]}
+            selectPlaceholder="Select Instrument"
+            required
+            rules={[{ required: true, message: 'Instrument is required!' }]}
+          />
+        </Skeleton>
+        <Skeleton active={true} loading={false}>
+          {/* Right Column */}
+          <InputBox
+            disabled={disabled}
+            label="Description"
+            name="description"
+            isTextArea
+            rows={2}
+            autoSize={{ minRows: 2, maxRows: 4 }}
+            inputPlaceholder="Description"
+            required
+            rules={[{ required: true, message: 'Description is required!' }]}
+          />
+          <Form.Item name="status" label="Status" valuePropName="checked" required>
+            <Switch disabled={disabled} />
+          </Form.Item>
+        </Skeleton>
+      </div>
+    </div>
+  );
 };
 
-export default ProcessRecipeMasterForm;
+export default ParameterForm;

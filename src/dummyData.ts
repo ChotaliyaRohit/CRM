@@ -623,17 +623,17 @@ export const DUMMY_DEPARTMENTS = Array.from({ length: 5 }, (_, i) => ({
 }))
 
 // --- Machine Dummy Data ---
-export const DUMMY_MACHINES = Array.from({ length: 10 }, (_, i) => ({
-    key: `MACH${(i + 1).toString().padStart(3, '0')}`,
-    id: `MACH${(i + 1).toString().padStart(3, '0')}`,
-    machineName: `Machine ${(i + 1)}`,
-    department: `Department ${(i + 1)}`,
-    machineType: `Machine Type ${(i + 1)}`,
-    workStation: `Workstation ${(i + 1)}`,
-    capacity: `Capacity ${(i + 1)}`,
-    active: i % 2 === 0,
-    lastUpdated: `2024-07-${(i + 1).toString().padStart(2, '0')}`,
-}))
+export const DUMMY_MACHINES= Array.from({ length: 10 }, (_, i) => ({
+    key: `M-${(1 + i).toString().padStart(3, '0')}`,
+    machineId: `M-${(1 + i).toString().padStart(3, '0')}`,
+    machineName: i % 3 === 0 ? 'Rough Grinder 2 mm' : (i % 3 === 1 ? 'Heating Machine' : '1000-C Furnace'),
+    mainCategory: i % 2 === 0 ? 'Machining' : 'Heat Treatment',
+    subCategory: i % 2 === 0 ? 'CNC Turning' : 'Induction Hardening',
+    department: 'Heading',
+    process: 'Heading',
+    status: i % 2 === 0,
+}));
+
 // src/dummyData.ts
 
 // ... (previous dummy data)
@@ -853,4 +853,14 @@ export const DUMMY_PRODUCT_IMAGE_DATA = Array.from({ length: 2 }, (_, i) => ({
     no: i + 1,
    attachmentName: `Product ${(i + 1)} Attachment`,
     description: `Description for Product ${(i + 1)}`,
+}));
+
+export const DUMMY_PARAMETERS_DATA = Array.from({ length: 17 }, (_, i) => ({
+    key: `P-${i + 1}`,
+    srNo: i + 1,
+    parameterName: ['Big OD', 'Mid OD', 'Taper Variation', 'Z.H. Ovality', 'Length', 'Face Runout', 'Radius Runout (RCD & RCR)', 'Dimention Runout', 'Indiameter Dimention', 'Height', 'Hole Depth', 'Hardness (HRC)', 'Width', 'Face Radius', 'Face Ra', 'OD Profile', 'OD Ra'][i],
+    uom: i % 2 === 0 ? 'mm' : 'mm',
+    instrument: `Instrument-${(i % 3) + 1}`,
+    description: i % 2 === 0 ? 'Be careful while using the instrument' : 'Check with supervisor',
+    actions: '',
 }));

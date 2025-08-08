@@ -10,7 +10,7 @@ import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import { DiscountColumns } from '@/component/forms/crm-selling/DiscountForm';
+import { DiscountColumns } from '@/component/forms/crm-selling/PricingForm';
 
 const List: React.FC = () => {
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);

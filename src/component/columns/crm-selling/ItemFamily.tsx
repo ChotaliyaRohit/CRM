@@ -50,26 +50,28 @@ export const ItemFamilyColumns = (): ColumnsType<ItemFamilyDataType> => {
             },
         },
         {
-            title: 'Item Type Name',
+            title: 'Category',
             dataIndex: 'name',
             key: 'name', sorter: {
                 compare: commonSorter('ItemFamilyNamer'),
                 multiple: 1
             },
-        }, {
+        }, 
+          {
+            title: 'Family Name',
+            dataIndex: 'name',
+            key: 'name', sorter: {
+                compare: commonSorter('ItemFamilyNamer'),
+                multiple: 1
+            },
+        }, 
+        {
             title: 'Description',
             dataIndex: 'description',
             key: 'description', sorter: {
                 compare: commonSorter('description'),
                 multiple: 1
             },
-        },
-
-
-        {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
         },
         {
             title: 'Action',

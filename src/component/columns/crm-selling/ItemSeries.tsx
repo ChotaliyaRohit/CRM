@@ -55,7 +55,7 @@ export const ItemSeriesColumns = (): ColumnsType<ItemSeriesDataType> => {
 
 
     {
-      title: "Family",
+      title: "Family Name",
       dataIndex: "family",
       key: "family",
       sorter: {
@@ -72,24 +72,24 @@ export const ItemSeriesColumns = (): ColumnsType<ItemSeriesDataType> => {
         multiple: 1,
       },
     },
-        {
-      title: "Series Specification Category",
-      dataIndex: "category",
-      key: "category",
-      sorter: {
-        compare: commonSorter("ItemSeriesCategory"),
-        multiple: 1,
-      },
-    },
-    {
-      title: "Specifications",
-      dataIndex: "specifications",
-      key: "specifications",
-      sorter: {
-        compare: commonSorter("ItemSeriesSpecifications"),
-        multiple: 1,
-      },
-    },
+    //     {
+    //   title: "Series Specification Category",
+    //   dataIndex: "category",
+    //   key: "category",
+    //   sorter: {
+    //     compare: commonSorter("ItemSeriesCategory"),
+    //     multiple: 1,
+    //   },
+    // },
+    // {
+    //   title: "Specifications",
+    //   dataIndex: "specifications",
+    //   key: "specifications",
+    //   sorter: {
+    //     compare: commonSorter("ItemSeriesSpecifications"),
+    //     multiple: 1,
+    //   },
+    // },
     {
       title: "Description",
       dataIndex: "description",

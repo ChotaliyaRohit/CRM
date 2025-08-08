@@ -16,116 +16,94 @@ const BASE_PRICE_OPTIONS = [
 
 const PricingForm: React.FC<any> = ({ form, disabled }: any) => {
     return (
-        <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-            <Skeleton active={true} loading={false}>
-                <InputBox
-                    disabled={true}
-                    label="Pricing ID"
-                    name="pricingId"
-                    inputPlaceholder="Auto-Increment"
-                />
-                <SelectBox
-                    disabled={disabled}
-                    label="Product/Catalog Item"
-                    name="productCatalogItem"
-                    keyField="value"
-                    valueField="label"
-                    selectOptions={PRODUCT_OPTIONS}
-                    selectPlaceholder="Select Item"
-                />
-                <InputBox
-                    disabled={true}
-                    label="Product Category"
-                    name="productCategory"
-                    inputPlaceholder="Auto-Fetched"
-                />
-                <SelectBox
-                    disabled={disabled}
-                    label="Base Price"
-                    name="basePrice"
-                    keyField="value"
-                    valueField="label"
-                    selectOptions={BASE_PRICE_OPTIONS}
-                    selectPlaceholder="Select Base Price"
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Retail Price"
-                    name="retailPrice"
-                    inputPlaceholder="Retail Price"
-                    validateAsNumber={true}
-                    AllowFloatValue={true}
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Wholesale Price"
-                    name="wholesalePrice"
-                    inputPlaceholder="Wholesale Price"
-                    validateAsNumber={true}
-                    AllowFloatValue={true}
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Bulk Price"
-                    name="bulkPrice"
-                    inputPlaceholder="Bulk Price"
-                    validateAsNumber={true}
-                    AllowFloatValue={true}
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Special Price"
-                    name="specialPrice"
-                    inputPlaceholder="Special Price"
-                    validateAsNumber={true}
-                    AllowFloatValue={true}
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Discount (%)"
-                    name="discount"
-                    inputPlaceholder="Discount"
-                    validateAsNumber={true}
-                    AllowFloatValue={true}
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Minimum Order Quantity (MOQ)"
-                    name="moq"
-                    inputPlaceholder="MOQ"
-                    validateAsNumber={true}
-                    AllowFloatValue={false}
-                />
-                {/* <InputBox
-                    disabled={disabled}
-                    label="Effective From"
-                    name="effectiveFrom"
-                    inputPlaceholder="Select Start Date"
-                    type="date"
-                />
-              */}
-                <Datepicker
-                    disabled={disabled}
-                    label="Effective From"
-                    name="effectiveFrom"
-                    placeholder="Select Start Date"
-                />
-                <Datepicker
-                    disabled={disabled}
-                    label="Effective To"
-                    name="effectiveTo"
-                    placeholder="Select End Date"
-                />
-                <InputBox
-                    disabled={disabled}
-                    label="Notes / Remarks"
-                    name="notes"
-                    inputPlaceholder="Notes / Remarks"
-                    max={250}
-                    validateAsString={true}
-                />
-            </Skeleton>
-        </div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+        <Skeleton active={true} loading={false}>
+          {/* Left Column */}
+          <InputBox
+            disabled={true} // Auto-Increment
+            label="Pricing ID *"
+            name="pricingId"
+            inputPlaceholder="Auto-Increment"
+            required
+          />
+          <InputBox
+            disabled={disabled}
+            label="Base Price"
+            name="basePrice"
+            inputPlaceholder="Base Price"
+            rules={[
+              {
+                pattern: /^[0-9]*\.?[0-9]*$/,
+                message: 'Only numeric characters are allowed',
+              },
+            ]}
+          />
+          <InputBox
+            disabled={disabled}
+            label="Flat Amount"
+            name="flatAmount"
+            inputPlaceholder="Flat Amount"
+            rules={[
+              {
+                pattern: /^[0-9]*\.?[0-9]*$/,
+                message: 'Only numeric characters are allowed',
+              },
+            ]}
+          />
+          <InputBox
+            disabled={true} // Auto Calculated
+            label="Selling Price/Goods to be Sold Price"
+            name="sellingPrice"
+            inputPlaceholder="Auto Calculated"
+          />
+        </Skeleton>
+        <Skeleton active={true} loading={false}>
+          {/* Right Column */}
+          <SelectBox
+            disabled={disabled}
+            label="Select Rork C" // Based on visual, assuming this label
+            name="workCode"
+            keyField="value"
+            valueField="label"
+            selectOptions={[
+              { value: 'WorkCode1', label: 'WorkCode1' },
+              { value: 'WorkCode2', label: 'WorkCode2' },
+            ]}
+            selectPlaceholder=""
+            required
+            rules={[{ required: true, message: 'Work Code is required!' }]}
+          />
+          <SelectBox
+            disabled={disabled}
+            label="Pricing Tier"
+            name="pricingTier"
+            keyField="value"
+            valueField="label"
+            selectOptions={[
+              { value: 'Tier1', label: 'Tier1' },
+              { value: 'Tier2', label: 'Tier2' },
+            ]}
+            selectPlaceholder=""
+            required
+            rules={[{ required: true, message: 'Pricing Tier is required!' }]}
+          />
+          <SelectBox
+            disabled={disabled}
+            label="Currency"
+            name="currency"
+            keyField="value"
+            valueField="label"
+            selectOptions={[
+              { value: 'USD', label: 'USD' },
+              { value: 'EUR', label: 'EUR' },
+              { value: 'INR', label: 'INR' },
+            ]}
+            selectPlaceholder=""
+            required
+            rules={[{ required: true, message: 'Currency is required!' }]}
+          />
+        </Skeleton>
+      </div>
     );
 };
 

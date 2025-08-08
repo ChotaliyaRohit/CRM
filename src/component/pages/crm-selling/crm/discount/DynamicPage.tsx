@@ -11,6 +11,7 @@ import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import AttributeForm from '@/component/forms/crm-selling/AttributeForm';
+import NewDiscountForm from '@/component/forms/crm-selling/DiscountForm';
 
 interface DynamicPageProps {
     params: {
@@ -76,7 +77,7 @@ const DynamicAttribute: React.FC<DynamicPageProps> = ({ params }) => {
                     initialValues={attributeData}
                     onFinish={onFinish}
                     form={form}
-                    body={<AttributeForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
+                    body={<NewDiscountForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
                     onFinishFailed={onFormFailed}
                 />
             )}
