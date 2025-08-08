@@ -45,7 +45,14 @@ export const CustomerColumns = () => {
     const { fieldPermissions } = useSelector((state: any) => state.reduxData);
     const columns: ColumnsType<CustomerDataType> = [
         {
-            title: 'ID',
+            title: '', // Checkbox column
+            dataIndex: 'checkbox',
+            key: 'checkbox',
+            width: 50,
+            render: () => <Checkbox />,
+        },
+        {
+            title: 'Customer ID',
             dataIndex: 'id',
             key: 'id',
             sorter: {
@@ -54,50 +61,80 @@ export const CustomerColumns = () => {
             },
         },
         {
-            title: 'Customer Name',
-            dataIndex: 'customerName',
-            key: 'customerName',
+            title: 'Name',
+            dataIndex: 'name',
+            key: 'name',
             sorter: {
-                compare: commonSorter('customerName'),
+                compare: commonSorter('name'),
                 multiple: 1
-            }, ellipsis: true,
+            },
+            ellipsis: true,
         },
         {
-            title: 'Customer Group',
-            dataIndex: 'customerGroup',
-            key: 'customerGroup',
+            title: 'Annual Revenue',
+            dataIndex: 'annualRevenue',
+            key: 'annualRevenue',
             sorter: {
-                compare: commonSorter('customerGroup'),
+                compare: commonSorter('annualRevenue'),
                 multiple: 1
             },
         },
         {
-            title: 'Territory',
-            dataIndex: 'territory',
-            key: 'territory',
+            title: 'Fax',
+            dataIndex: 'fax',
+            key: 'fax',
             sorter: {
-                compare: commonSorter('territory'),
+                compare: commonSorter('fax'),
                 multiple: 1
             },
         },
         {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
+            title: 'No. of Employees',
+            dataIndex: 'numberOfEmployees',
+            key: 'numberOfEmployees',
+            sorter: {
+                compare: commonSorter('numberOfEmployees'),
+                multiple: 1
+            },
         },
         {
-            title: 'Action',
-            dataIndex: 'action',
-            key: 'action',
+            title: 'Industry',
+            dataIndex: 'industry',
+            key: 'industry',
+            sorter: {
+                compare: commonSorter('industry'),
+                multiple: 1
+            },
+        },
+        {
+            title: 'Market Segment',
+            dataIndex: 'marketSegment',
+            key: 'marketSegment',
+            sorter: {
+                compare: commonSorter('marketSegment'),
+                multiple: 1
+            },
+        },
+        {
+            title: 'Customer Type',
+            dataIndex: 'customerType',
+            key: 'customerType',
+        },
+        {
+            title: 'Color Code',
+            dataIndex: 'colorCode',
+            key: 'colorCode',
+            render: (color: string) => <div style={{ width: 20, height: 20, backgroundColor: color }} />,
+        },
+        {
+            title: 'Actions',
+            dataIndex: 'actions',
+            key: 'actions',
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
-                            {vieweyeIcon}
-                        </Button>
-
                         {canUpdate && <Button
                             title='Edit'
                             onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
@@ -107,13 +144,6 @@ export const CustomerColumns = () => {
                         </Button>}
                         {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
-                        <Button
-                            title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
-                            className="btn-outline"
-                        >
-                            <HeartOutlined />
-                        </Button>
                     </Flex>
                 );
             },
@@ -122,6 +152,7 @@ export const CustomerColumns = () => {
 
     return columns;
 };
+
 export const CustomerCreditLimitColumns = (onSaveInlineEdit: (record: any) => Promise<void>) => [
     {
         title: 'No.',

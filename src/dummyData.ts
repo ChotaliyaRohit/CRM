@@ -262,11 +262,72 @@ export const DUMMY_TEMPLATE_FULFILLMENT_TERMS = [
 // src/dummyData.ts
 
 // DUMMY_CUSTOMER_ITEMS (for the listing page)
-export const DUMMY_CUSTOMER_ITEMS = [
-    { key: '1', id: 'CUST001', customerName: 'Smart Innovations Inc.', customerGroup: 'Enterprise', territory: 'North America', lastUpdated: '1w' },
-    { key: '2', id: 'CUST002', customerName: 'Tech Solutions LLC', customerGroup: 'SMB', territory: 'Europe', lastUpdated: '3d' },
-    { key: '3', id: 'CUST003', customerName: 'Global Manufacturing Co.', customerGroup: 'Enterprise', territory: 'Asia', lastUpdated: '2w' },
-];
+export const DUMMY_CUSTOMER_ITEMS = Array.from({ length: 3 }, (_, i) => ({
+    key: `CUST${(i + 1).toString().padStart(3, '0')}`,
+    id: `CUST${(i + 1).toString().padStart(3, '0')}`,
+    name: `Customer ${i + 1}`,
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`,
+    fax: '555-0101',
+    numberOfEmployees: 100,
+    industry: 'Technology',
+    marketSegment: 'Enterprise',
+    customerType: 'Premium',
+    colorCode: '#FF0000',
+    annualRevenue: 1000000
+
+}))
+
+// [
+//     {
+//         key: '1',
+//         id: 'CUST001',
+//         name: 'Smart Innovations Inc.',
+//         annualRevenue: 1000000,
+//         fax: '555-0101',
+//         numberOfEmployees: 100,
+//         industry: 'Technology',
+//         marketSegment: 'Enterprise',
+//         customerType: 'Premium',
+//         colorCode: '#FF0000', // Red
+//     },
+//     {
+//         key: '2',
+//         id: 'CUST002',
+//         name: 'Tech Solutions LLC',
+//         annualRevenue: 500000,
+//         fax: '555-0202',
+//         numberOfEmployees: 50,
+//         industry: 'Consulting',
+//         marketSegment: 'SMB',
+//         customerType: 'Royal',
+//         colorCode: '#00FF00', // Green
+//     },
+//     {
+//         key: '3',
+//         id: 'CUST003',
+//         name: 'Global Manufacturing Co.',
+//         annualRevenue: 5000000,
+//         fax: '555-0303',
+//         numberOfEmployees: 500,
+//         industry: 'Manufacturing',
+//         marketSegment: 'Enterprise',
+//         customerType: 'Premium',
+//         colorCode: '#0000FF', // Blue
+//     },
+//     {
+//         key: '4',
+//         id: 'CUST004',
+//         name: 'Future Retail Group',
+//         annualRevenue: 750000,
+//         fax: '555-0404',
+//         numberOfEmployees: 75,
+//         industry: 'Retail',
+//         marketSegment: 'SMB',
+//         customerType: 'Premium',
+//         colorCode: '#FFFF00', // Yellow
+//     },
+// ];
+
 
 // DUMMY_CUSTOMER_CREDIT_LIMITS (for Credit Limit & Payment Terms table)
 export const DUMMY_CUSTOMER_CREDIT_LIMITS = [
@@ -628,7 +689,7 @@ export const DUMMY_DEPARTMENTS = Array.from({ length: 5 }, (_, i) => ({
 }))
 
 // --- Machine Dummy Data ---
-export const DUMMY_MACHINES= Array.from({ length: 10 }, (_, i) => ({
+export const DUMMY_MACHINES = Array.from({ length: 10 }, (_, i) => ({
     key: `M-${(1 + i).toString().padStart(3, '0')}`,
     machineId: `M-${(1 + i).toString().padStart(3, '0')}`,
     machineName: i % 3 === 0 ? 'Rough Grinder 2 mm' : (i % 3 === 1 ? 'Heating Machine' : '1000-C Furnace'),
