@@ -48,8 +48,8 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
     };
     return (
         <>
-            <CrmCommonHeader isDynamicRoute={true} />
-            <TabWiseCrmModules fromModule={MODULES.LEAD} defaultKey='lead-details' />
+            <CrmCommonHeader isDynamicRoute={true} fromModule={MODULES.LEAD}/>
+            <TabWiseCrmModules fromModule={MODULES.LEAD} defaultKey={MODULES.LEAD_DETAILS} />
             {/* {loading ? (
                 <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (

@@ -1,11 +1,11 @@
 import { MODULES } from "./enums";
 
-const CUSTOM_WIDTH_100 = 100
-const CUSTOM_WIDTH_150 = 150
-const MOBILE_NUMBER_MAX_LENGTH = 10
-const MOBILE_NUMBER_MIN_LENGTH = 8
-const ADD_CONTACT_MAX_LENGTH = 5
-const ADD_ADDRESS_MAX_LENGTH = 5
+const CUSTOM_WIDTH_100 = 100;
+const CUSTOM_WIDTH_150 = 150;
+const MOBILE_NUMBER_MAX_LENGTH = 10;
+const MOBILE_NUMBER_MIN_LENGTH = 8;
+const ADD_CONTACT_MAX_LENGTH = 5;
+const ADD_ADDRESS_MAX_LENGTH = 5;
 const genderOptions = [
   { value: 'male', label: 'Male' },
   { value: 'female', label: 'Female' },
@@ -23,6 +23,34 @@ const leadStatusOptions = [
   { value: 'qualified', label: 'Qualified' },
   { value: 'lead', label: 'Lead' }, // Based on your image
 ];
+
+const requirementTypeOptions = [
+  { value: 'catelog', label: 'Catelog' },
+  { value: 'jobWork', label: 'Job Work' },
+];
+
+const assignToOptions = [
+  { value: 'mahesh', label: 'Mahesh' },
+  { value: 'John', label: 'John Deo' },
+  { value: 'Mark', label: 'Mark Wood' },
+];
+const leadTempratureOptions = [
+  { value: 'cold', label: 'Cold Lead' },
+  { value: 'warm', label: 'Warm Lead' },
+  { value: 'hot', label: 'Hot Lead' },
+];
+const countryOptions = [
+  { value: 'india', label: 'India' },
+  { value: 'usa', label: 'USA' },
+  { value: 'aus', label: 'Australia' },
+];
+const followUpOptions = [
+  { value: "pricing", label: "Pricing" },
+  { value: "closure", label: "Closure" },
+  { value: "classification", label: "Classification" },
+          ]
+
+
 
 const leadTypeOptions = [
   { value: 'cold', label: 'Cold Lead' },
@@ -116,11 +144,19 @@ const languageOptions = [
 ];
 
 
+const sourceTypeOptions =  [
+          { value: "Website", label: "Website" },
+          { value: "Referral", label: "Referral" },
+          { value: "Trade Show", label: "Trade Show" },
+          { value: "Cold Call", label: "Cold Call" },
+        ];
+
 const statusOptions = [
   { value: 'open', label: 'Open' },
   { value: 'closed', label: 'Closed' },
   { value: 'on_hold', label: 'On Hold' },
 ];
+
 
 
 const MaterialRequestListingData = Array.from({ length: 1 }, (_, i) => ({
@@ -184,7 +220,6 @@ const DefaultConditions = [
   { label: 'Greater Than', value: 'greaterThan' }, // Example additional condition
   { label: 'Less Than', value: 'lessThan' },   // Example additional condition
 ];
-
 
 const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
   [MODULES.LEAD]: [
@@ -463,8 +498,21 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
   ],
 
   [MODULES.CATEGORY]: [
+    { label: "ID", value: "id" },
+    { label: "Category Name", value: "categoryName" },
+  ],
+   [MODULES.SPECIFICATION_CATEGORY]: [
+    { label: 'Specification Category', value: 'specificationNategory' },
+    { label: 'Description', value: 'description' },
+  ],
+   [MODULES.ITEM_SPECIFICATION]: [
+    { label: 'Specification Category', value: 'specificationNategory' },
+    { label: 'Item Specification', value: 'itemSpecification' },
+    { label: 'Description', value: 'description' },
+  ],
+  [MODULES.REQUIREMENT_TYPE]: [
     { label: 'ID', value: 'id' },
-    { label: 'Category Name', value: 'categoryName' },
+    { label: 'Requirement Type', value: 'requirementType' },
   ],
 };
 
@@ -527,5 +575,11 @@ export {
   MOBILE_NUMBER_MIN_LENGTH,
   ADD_ADDRESS_MAX_LENGTH,
   ADD_CONTACT_MAX_LENGTH,
-  ruleForNumber
+  ruleForNumber,
+  requirementTypeOptions,
+  assignToOptions,
+  leadTempratureOptions,
+  countryOptions,
+  followUpOptions,
+  sourceTypeOptions
 }

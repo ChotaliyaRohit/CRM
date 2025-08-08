@@ -67,6 +67,7 @@ export enum COMMON_TEXTS {
 }
 export enum MODULES {
     LEAD = "lead",
+    LEAD_DETAILS = "lead-details",
     OPPORTUNITY = "opportunity",
     LEAD_SOURCE = "lead-source",
     LEAD_CONTACT = "Lead Contact",
@@ -110,12 +111,18 @@ export enum MODULES {
     MACHINE = "machine",
     CUSTOMER_TYPE = "customer-type",
     PROCESS_MASTER = "process",
+    PARAMETER_MASTER = "parameter",
+    INSTRUMEENT_MASTER = "instrument",
+    PROCESS_RECIPE_MASTER = "process-recipe",
     ATTRIBUTE = "attribute",
     VARIANT = "variant",
     CATEGORY = "category",
     DISCOUNT = 'discount',
     PRICING = 'pricing',
     STOCKITEM = 'stock-item',
+    SPECIFICATION_CATEGORY = 'specification-category',
+    ITEM_SPECIFICATION = 'item-specification',
+    REQUIREMENT_TYPE = 'requirement-type',
 
 }
 export enum ALL_TABS {

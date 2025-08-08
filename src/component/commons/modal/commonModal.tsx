@@ -20,6 +20,7 @@ interface CommonModalProps {
 const CommonModal: FC<CommonModalProps> = ({ onFinish, body, className, title, modalOpenKey, buttonText }) => {
     const dispatch = useDispatch();
     const modals = useSelector((state: any) => state.modals);
+    console.log('CommonModal modals:', modals);
     const [form] = Form.useForm();
 
     const handleCancel: () => void = () => {
@@ -43,6 +44,8 @@ const CommonModal: FC<CommonModalProps> = ({ onFinish, body, className, title, m
             onCancel={handleCancel}
             footer={null}
             className={`filter-modal ${className}`}
+            width={1780}
+            height={800}
         >
             <Form form={form} layout="vertical" onFinish={onFinish}>
                 {body}

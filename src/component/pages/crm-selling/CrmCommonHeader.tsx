@@ -3,7 +3,7 @@ import { ReloadOutlined, PlusOutlined, MenuOutlined } from '@ant-design/icons'
 import { Button, Divider, Drawer, Flex, Skeleton } from 'antd/es'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import DeleteModal from '@/component/commons/deleteModal/DeleteModal'
 import service from '@/component/commons/service/service'
 import BreadcrumbMain from '@/component/commons/breadcrumbMain/breadcrumbMain'
@@ -12,10 +12,17 @@ import MoreOptionsDropdown from './MenuOptions'
 import SelectBox from '@/component/commons/selectbox/selectbox'
 import { CreatorIcon, TagIcon, UserIcon } from '@/utils/icons/icons'
 import Input from 'antd/es/input/Input'
+import { MODULES } from '@/utils/enums'
+import FilterModal from '@/component/commons/modal/FilterModal'
+import OpportunityItemFields from '@/component/forms/crm-selling/OpportunityItemFields'
+import FollowUpForm from '@/component/forms/crm-selling/FollowUpFormFilds'
+import { addOpenModal } from '@/redux/features/reduxData'
+import CommonModal from '@/component/commons/modal/commonModal'
 
-const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRoute = false }: any) => {
+const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRoute = false,fromModule }: any) => {
     const { currentModule, deleteModalId } = useSelector((state: any) => state.reduxData)
     const router = useRouter()
+    const dispatch = useDispatch();
 
     const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
@@ -23,8 +30,10 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
     const closeDrawer = () => setIsDrawerOpen(false)
 
     return (
+        <>
         <Flex wrap className='gap-4 items-center justify-between common-header mb-6 p-4 rounded-[1rem] shadow-md bg-white'>
             <BreadcrumbMain breadCum={breadCrum} />
+               {fromModule === MODULES.LEAD && <Button onClick={()=> dispatch(addOpenModal('commanModal'))}>Follow Up</Button>}
 
             {!isDynamicRoute && (
                 <div className="top-filter flex gap-3">
@@ -141,6 +150,15 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
                 </div>
             </Drawer>
         </Flex>
+        <CommonModal
+                className="edit-modal"
+                title="Follow Up"
+                body={
+                     FollowUpForm()
+                }
+                onFinish={()=>{}}
+            />
+        </>
     )
 }
 
