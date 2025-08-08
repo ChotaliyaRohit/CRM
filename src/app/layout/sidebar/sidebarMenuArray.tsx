@@ -453,6 +453,13 @@ const sidebarMenuArray = [
                 "formName": "itemSpecification",
                 "displayName": "Item Specification",
                 "formLink": "/item-specification",
+            },
+            {
+                "formGroupId": 1,
+                "formId": 42,
+                "formName": "requirementType",
+                "displayName": "Requirement Type",
+                "formLink": "/requirement-type",
                 "formOrder": 2
             },
 

@@ -24,6 +24,34 @@ const leadStatusOptions = [
   { value: "lead", label: "Lead" }, // Based on your image
 ];
 
+const requirementTypeOptions = [
+  { value: 'catelog', label: 'Catelog' },
+  { value: 'jobWork', label: 'Job Work' },
+];
+
+const assignToOptions = [
+  { value: 'mahesh', label: 'Mahesh' },
+  { value: 'John', label: 'John Deo' },
+  { value: 'Mark', label: 'Mark Wood' },
+];
+const leadTempratureOptions = [
+  { value: 'cold', label: 'Cold Lead' },
+  { value: 'warm', label: 'Warm Lead' },
+  { value: 'hot', label: 'Hot Lead' },
+];
+const countryOptions = [
+  { value: 'india', label: 'India' },
+  { value: 'usa', label: 'USA' },
+  { value: 'aus', label: 'Australia' },
+];
+const followUpOptions = [
+  { value: "pricing", label: "Pricing" },
+  { value: "closure", label: "Closure" },
+  { value: "classification", label: "Classification" },
+          ]
+
+
+
 const leadTypeOptions = [
   { value: "cold", label: "Cold Lead" },
   { value: "warm", label: "Warm Lead" },
@@ -113,11 +141,21 @@ const languageOptions = [
   { value: "gujarati", label: "Gujarati" },
 ];
 
+
+const sourceTypeOptions =  [
+          { value: "Website", label: "Website" },
+          { value: "Referral", label: "Referral" },
+          { value: "Trade Show", label: "Trade Show" },
+          { value: "Cold Call", label: "Cold Call" },
+        ];
+
 const statusOptions = [
   { value: "open", label: "Open" },
   { value: "closed", label: "Closed" },
   { value: "on_hold", label: "On Hold" },
 ];
+
+
 
 const MaterialRequestListingData = Array.from({ length: 1 }, (_, i) => ({
   key: `${i + 1}`,
@@ -494,6 +532,10 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Item Specification', value: 'itemSpecification' },
     { label: 'Description', value: 'description' },
   ],
+  [MODULES.REQUIREMENT_TYPE]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Requirement Type', value: 'requirementType' },
+  ],
 };
 
 const uomData = [
@@ -556,4 +598,12 @@ export {
   ADD_ADDRESS_MAX_LENGTH,
   ADD_CONTACT_MAX_LENGTH,
   ruleForNumber,
+  requirementTypeOptions,
+  assignToOptions,
+  leadTempratureOptions,
+  countryOptions,
+  followUpOptions,
+  sourceTypeOptions
+
 };
+

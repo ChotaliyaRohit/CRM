@@ -67,6 +67,7 @@ export enum COMMON_TEXTS {
 }
 export enum MODULES {
     LEAD = "lead",
+    LEADDETAILS = "lead-details",
     OPPORTUNITY = "opportunity",
     LEAD_SOURCE = "lead-source",
     LEAD_CONTACT = "Lead Contact",
@@ -121,6 +122,7 @@ export enum MODULES {
     STOCKITEM = 'stock-item',
     SPECIFICATION_CATEGORY = 'specification-category',
     ITEM_SPECIFICATION = 'item-specification',
+    REQUIREMENT_TYPE = 'requirement-type',
 
 }
 export enum ALL_TABS {

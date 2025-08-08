@@ -15,10 +15,10 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
-import { Form, message, Tabs } from "antd/es";
+import { Button, Form, message, Tabs } from "antd/es";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CustomerDetailsBasicForm from "@/component/forms/crm-selling/CustomerDetailsBasicForm";
@@ -66,11 +66,17 @@ import WarehouseDetailsForm from "@/component/forms/crm-selling/stock-item/Wareh
 import { CustomerSpecificationColumns } from "@/component/columns/crm-selling/CustomerSpeciifcationColumns";
 import PricingForm from "@/component/forms/crm-selling/PricingDetailsForm";
 import { CustomerTypePricingColumns } from "@/component/columns/crm-selling/CustomerTypePricingColumns";
+import LeadContactForm from "@/component/forms/crm-selling/LeadContactForm";
+import { ProductDetailsColumns } from "@/component/columns/crm-selling/ProductDetailsColumns";
+import ProductListItemFiels from "@/component/forms/crm-selling/ProductListItemFields";
+import ProductListItemFields from "@/component/forms/crm-selling/ProductListItemFields";
+import LeadImageForm from "@/component/forms/crm-selling/LeadImageForm";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [activeTabKey, setActiveTabKey] = useState<string>(defaultKey);
     const [leadForm] = Form.useForm();
+    const [leadContactForm] = Form.useForm();
     const [opportunityDetailsForm] = Form.useForm();
     const [opportunityContactForm] = Form.useForm();
     const [tableForm] = Form.useForm(); // For CrmTableForm modal
@@ -149,8 +155,11 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [salesItemForm] = Form.useForm();
     const [itemWarehouseForm] = Form.useForm();
     const dispatch = useDispatch(); // Ensure useDispatch is defined here
+    
     const formInstancesMap: { [key: string]: any } = {
         "lead-details": leadForm,
+        "lead-contacts": leadContactForm,
+        "lead-image": leadContactForm,
         "opportunity-details": opportunityDetailsForm,
         "opportunity-contacts": opportunityContactForm,
         "prospect-overview": prospectOverviewForm,
@@ -201,6 +210,9 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const salesTypeTabs: any = {
         [MODULES.LEAD]: [
             { key: "lead-details", tab: "Details", hasForm: true, component: LeadForm },
+            { key: "lead-image", tab: "Image", hasForm: true, component: LeadImageForm },
+            { key: "lead-contacts", tab: "Contacts", hasForm: true, component: LeadContactForm },
+            { key: "lead-product-list", tab: "Product List", hasForm: false, data:DUMMY_PRODUCT_DATA, columns: ProductDetailsColumns() },
         ],
         [MODULES.STOCKITEM]: [
             { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
@@ -566,12 +578,16 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
                     )
                 })}
             </Tabs>
+            
             <FilterModal
                 className="edit-modal"
                 title="Editing Row #1"
                 body={
-                    fromModule === MODULES.PROSPECT ?
-                        ProspectOpportunityFields() : OpportunityItemFields()
+                    fromModule === MODULES.PROSPECT
+                    ? ProspectOpportunityFields()
+                    : fromModule === MODULES.LEAD
+                    ? ProductListItemFields()
+                    : OpportunityItemFields()
                 }
             />
             {/* <CrmTableForm
