@@ -40,15 +40,7 @@ export const RawMaterialColumns = (): ColumnsType<RawMaterialDataType> => {
     };
 
     const columns: ColumnsType<RawMaterialDataType> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            fixed: 'left', sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
-        },
+
         {
             title: 'Material Type',
             dataIndex: 'name',

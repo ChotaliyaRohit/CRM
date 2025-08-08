@@ -13,28 +13,46 @@ interface LeadSourceDetailsFormProps {
 const LeadSourceDetailsForm: React.FC<LeadSourceDetailsFormProps> = ({ form }) => {
     return (
         <div >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
-                        label="Source Name"
-                        name="sourceName"
-                        inputPlaceholder="Enter Source Name"
-                        rules={[{ required: true, message: 'Source Name is required!' }]}
+                        label="Name"
+                        name="name"
+                        inputPlaceholder="Enter Name"
+                        rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
+                    />
+                    <InputBox
+                        label="Display Order"
+                        name="displayOrder"
+                        required
+                        inputPlaceholder="Enter display order"
+                        validateAsNumber={false}
+                        validateAsString={false}
+                        max={5}
+                        rules={[
+                            {
+                                pattern: /^[0-9]*$/,
+                                message: 'Only numeric characters are allowed',
+                            },
+                        ]}
                     />
                 </Skeleton>
             </div>
 
-            <Title level={4} className="mt-8 mb-4">Details</Title>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-4 mt-6">
                 <Skeleton active={true} loading={false}>
-                    <CKEditorField
-                        label="Source Details" // Label for the editor field
-                        name="sourceDetails"
-                        required={false} // Adjust as needed
-                        height="400px" // Recommended height
-                        placeholder="Enter lead source details..."
+                    <InputBox
+                        inputPlaceholder="Enter description"
+                        rows={4}
+                        autoSize={{ minRows: 4, maxRows: 6 }}
+                        isTextArea
+                        label="Description"
+                        name="description"
+                        max={500}
                     />
+
+
                 </Skeleton>
             </div>
         </div>

@@ -66,6 +66,7 @@ export const LeadTypeColumns = (): ColumnsType<LeadTypeDataType> => {
             },
             ellipsis: true,
         },
+        { title: 'Display Order', dataIndex: 'displayOrder', key: 'displayOrder' },
         {
             title: 'Last Updated',
             dataIndex: 'lastUpdated',

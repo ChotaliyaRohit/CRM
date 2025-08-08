@@ -12,6 +12,7 @@ import { reduxSliceData } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import { capitalizeFirstLetter } from '@/utils/functions/commonFunction';
+import IndustryForm from '@/component/forms/crm-selling/IndustryDetailsForm';
 
 interface DynamicCustomerPageProps {
     params: {
@@ -81,7 +82,7 @@ const DynamicPage: React.FC<DynamicCustomerPageProps> = ({ params }) => {
                     initialValues={opportunityTypeData}
                     onFinish={onFinish}
                     form={form}
-                    body={<OpportunityTypeDetailsForm form={form} />}
+                    body={<IndustryForm form={form} />}
                     onFinishFailed={onFormFailed}
                 />
             )}

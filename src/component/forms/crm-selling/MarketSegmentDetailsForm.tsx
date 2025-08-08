@@ -18,7 +18,6 @@ const MarketSegmentDetailsForm: React.FC<MarketSegmentDetailsFormProps> = ({ for
                         label="Market Segment"
                         name="segmentName"
                         inputPlaceholder="Enter Market Segment Name"
-                        rules={[{ required: true, message: 'Market Segment Name is required!' }]}
                         max={100}
                     />
                 </Skeleton>

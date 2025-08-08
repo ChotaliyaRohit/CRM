@@ -43,7 +43,7 @@ export const AttributeColumns = (): ColumnsType<AttributeDataType> => {
             sorter: { compare: commonSorter('attributeName'), multiple: 1 },
         },
         {
-            title: 'Attribute Value',
+            title: 'Description',
             dataIndex: 'attributeValue',
             key: 'attributeValue',
             sorter: { compare: commonSorter('attributeValue'), multiple: 1 },
@@ -52,7 +52,6 @@ export const AttributeColumns = (): ColumnsType<AttributeDataType> => {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 150,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');

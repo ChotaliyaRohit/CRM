@@ -63,7 +63,6 @@ const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ par
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
-        message.error('Form submission failed. Please check inputs.');
     };
     return (
         <>

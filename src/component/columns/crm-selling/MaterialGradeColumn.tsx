@@ -41,13 +41,7 @@ export const MaterialGradeColumns = (): ColumnsType<MaterialGradeDataType> => {
 
     const columns: ColumnsType<MaterialGradeDataType> = [
 
-        {
-            title: 'Material Grade Id',
-            dataIndex: 'materialGradeId',
-            key: 'materialGradeId',
-            width: 150,
-            sorter: (a, b) => a.materialGradeId.localeCompare(b.materialGradeId),
-        },
+
         {
             title: 'Material Type ',
             dataIndex: 'gradeName',

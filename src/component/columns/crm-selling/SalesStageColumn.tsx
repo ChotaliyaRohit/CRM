@@ -39,38 +39,30 @@ export const SalesStageColumns = (): ColumnsType<SalesStageDataType> => {
     };
 
     const columns: ColumnsType<SalesStageDataType> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            width: 100,
-            fixed: 'left',
-            sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
-        },
+
         {
             title: 'Stage Name',
             dataIndex: 'stageName',
             key: 'stageName',
-            width: 250,
             sorter: {
                 compare: commonSorter('stageName'),
                 multiple: 1
             },
+        }, {
+            title: 'Description',
+            dataIndex: 'description',
+            key: 'description',
+            sorter: { compare: commonSorter('description'), multiple: 1 },
         },
         {
             title: 'Last Updated', // Inferred from '1w'
             dataIndex: 'lastUpdated',
             key: 'lastUpdated',
-            width: 150,
         },
         {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 180,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');

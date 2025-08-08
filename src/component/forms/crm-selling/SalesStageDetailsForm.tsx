@@ -18,8 +18,17 @@ const SalesStageDetailsForm: React.FC<SalesStageDetailsFormProps> = ({ form }) =
                         label="Stage Name"
                         name="stageName"
                         inputPlaceholder="Enter Stage Name"
-                        rules={[{ required: true, message: 'Stage Name is required!' }]}
+                        required
                         max={100}
+                    />
+                    <InputBox
+                        inputPlaceholder="Enter description"
+                        rows={4}
+                        autoSize={{ minRows: 4, maxRows: 6 }}
+                        isTextArea
+                        label="Description"
+                        name="description"
+                        max={500}
                     />
                 </Skeleton>
             </div>

@@ -51,6 +51,11 @@ export const CustomerTypeColumns = (): ColumnsType<CustomerTypeDataType> => {
             sorter: { compare: commonSorter('description'), multiple: 1 },
         },
         {
+            title: 'Discount (%)',
+            dataIndex: 'discountPercentage',
+            key: 'discountPercentage',
+            sorter: { compare: commonSorter('discountPercentage'), multiple: 1 },
+        }, {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',

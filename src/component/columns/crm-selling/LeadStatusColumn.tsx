@@ -67,7 +67,7 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
                 multiple: 1
             },
             ellipsis: true,
-        },
+        }, { title: 'Display Order', dataIndex: 'displayOrder', key: 'displayOrder' },
         {
             title: 'Last Updated',
             dataIndex: 'lastUpdated',

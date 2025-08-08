@@ -50,7 +50,7 @@ export const ItemPropertyColumns = (): ColumnsType<ItemPropertyDataType> => {
             },
         },
         {
-            title: 'Item Property ',
+            title: 'Name ',
             dataIndex: 'name',
             key: 'name', sorter: {
                 compare: commonSorter('ItemPropertyNamer'),
@@ -58,7 +58,7 @@ export const ItemPropertyColumns = (): ColumnsType<ItemPropertyDataType> => {
             },
         },
         {
-            title: 'Property UOM ',
+            title: ' UOM ',
             dataIndex: 'description',
             key: 'description', sorter: {
                 compare: commonSorter('ItemPropertyNamer'),

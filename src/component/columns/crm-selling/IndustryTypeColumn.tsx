@@ -50,22 +50,22 @@ export const IndustryTypeColumns = (): ColumnsType<LeadTypeDataType> => {
             },
         },
         {
-            title: 'Name',
+            title: 'Industry',
             dataIndex: 'name',
             key: 'name', sorter: {
                 compare: commonSorter('name'),
                 multiple: 1
             },
         },
-        {
-            title: 'Description',
-            dataIndex: 'description',
-            key: 'description', sorter: {
-                compare: commonSorter('description'),
-                multiple: 1
-            },
-            ellipsis: true,
-        },
+        // {
+        //     title: 'Description',
+        //     dataIndex: 'description',
+        //     key: 'description', sorter: {
+        //         compare: commonSorter('description'),
+        //         multiple: 1
+        //     },
+        //     ellipsis: true,
+        // },
         {
             title: 'Last Updated',
             dataIndex: 'lastUpdated',
@@ -75,7 +75,6 @@ export const IndustryTypeColumns = (): ColumnsType<LeadTypeDataType> => {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 300,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');

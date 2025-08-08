@@ -27,7 +27,7 @@ const ItemPropertyForm: React.FC<ItemPropertyFormProps> = ({ form, disabled }) =
                     /> */}
                     <SelectBox
                         disabled={disabled}
-                        label="Item Property"
+                        label="Name"
                         name="itemProperty"
                         keyField="value"
                         valueField="label"
@@ -37,13 +37,13 @@ const ItemPropertyForm: React.FC<ItemPropertyFormProps> = ({ form, disabled }) =
                             { value: 'Height', label: 'height' },
                             { value: 'Weight', label: 'weight' },
                         ]}
-                        selectPlaceholder="Select Item Property"
+                        selectPlaceholder="Select name"
                     />
                     <InputBox
-                        label='PropertyUOM'
+                        label='UOM'
                         name='propertyUOM'
                         disabled={disabled}
-                        inputPlaceholder='Enter PropertyUOM'
+                        inputPlaceholder='Enter UOM'
                         required
                         rules={[{ required: true, message: 'PropertyUOM is required!' }]}
                         max={100}

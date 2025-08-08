@@ -61,8 +61,8 @@ const sidebarMenuArray = [
                 "formGroupId": 1,
                 "formId": 36, // Use a new unique ID
                 "formName": "attributeListing",
-                "displayName": "Attribute",
-                "formLink": "/attribute",
+                "displayName": "Lead Source Attribute",
+                "formLink": "/lead-source-attribute",
                 "formOrder": 8
             },
             {
@@ -87,7 +87,7 @@ const sidebarMenuArray = [
                 "formId": 30,
                 "formName": "IndustryType",
                 "displayName": "Industry",
-                "formLink": "/industry-type",
+                "formLink": "/industry",
                 "formOrder": 2
             },
             {

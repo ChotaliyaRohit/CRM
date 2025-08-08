@@ -18,7 +18,7 @@ const RawMaterialForm: React.FC<RawMaterialFormProps> = ({ form, disabled }) => 
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         disabled={disabled}
-                        label="Item Material Type"
+                        label=" Material Type"
                         name="name"
                         inputPlaceholder="Enter Material Type"
                         required

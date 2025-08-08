@@ -146,7 +146,9 @@ export const DUMMY_LINK_REFERENCES = Array.from({ length: 2 }, (_, i) => ({
 export const DUMMY_LEAD_SOURCE_ITEMS = Array.from({ length: 10 }, (_, i) => ({
     key: `${i + 1}`,
     id: `LS00${i + 1}`,
-    sourceName: `Source ${i + 1}`,
+    name: `Source ${i + 1}`,
+    displayOrder: i + 1,
+    description: `Description for source ${i + 1}.`,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }))
 
@@ -154,7 +156,8 @@ export const DUMMY_SALES_STAGE_ITEMS = Array.from({ length: 8 }, (_, i) => ({
     key: `${i + 1}`,
     id: `SS00${i + 1}`,
     stageName: `Stage ${i + 1}`,
-    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
+    lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`,
+    description: `Description for stage ${i + 1}.`
 }))
 
 export const DUMMY_OPPORTUNITY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
@@ -172,6 +175,7 @@ export const DUMMY_LEAD_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
     category: `Category ${i + 1}`,
     specifications: `Specifications for ${i + 1}.`,
     description: `Description ${i + 1}.`,
+    displayOrder: i + 1,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }));
 export const DUMMY_LEAD_STATUS_ITEMS = Array.from({ length: 5 }, (_, i) => ({
@@ -180,6 +184,7 @@ export const DUMMY_LEAD_STATUS_ITEMS = Array.from({ length: 5 }, (_, i) => ({
     name: `Lead Status ${i + 1}`,
     status: i % 2 === 0 ? 'Active' : 'Inactive',
     description: `Description for lead status ${i + 1}.`,
+    displayOrder: i + 1,
     lastUpdated: `2024-06-${(i + 1).toString().padStart(2, '0')} ${10 + i}:00 AM`
 }));
 export const DUMMY_INDUSTRY_TYPE_ITEMS = Array.from({ length: 5 }, (_, i) => ({
@@ -643,6 +648,8 @@ export const DUMMY_CUSTOMER_TYPES = Array.from({ length: 12 }, (_, i) => ({
     id: i + 1,
     customerType: `Customer Type ${(i + 1)}`,
     description: `Description for Customer Type ${(i + 1)}`,
+    discountPercentage: i % 2 === 0 ? 10 : null,
+
 }))
 // src/dummyData.ts
 
@@ -752,6 +759,8 @@ export const DUMMY_CUSTOMER_TYPE_PRICING = Array.from({ length: 10 }, (_, i) => 
     discount: 10.5,
     effectiveFrom: '2025-08-01',
     effectiveTo: '2025-12-31',
+    discountPercentage: i % 2 === 0 ? 10 : null,
+
     applyAll: true,
 }))
 
@@ -795,44 +804,44 @@ export const DUMMY_ITEM_SPECIFICATION_ITEMS = Array.from({ length: 5 }, (_, i) =
 
 
 export const DUMMY_MOCK_PROCESSES = Array.from({ length: 2 }, (_, i) => ({
-  key: `${i + 1}`,
-  machine: "MC-001",
-  processName: i === 0 ? "Wire Draw" : "Heading",
-  eligibleLoss: i === 0 ? 0 : 5,
-  parameters: i === 0
-    ? Array.from({ length: 3 }, (_, j) => ({
-        name: ["Big OD", "Mid OD", "Small OD"][j],
-        uom: "mm",
-        ucl: 12,
-        lcl: 10,
-        deviationAllowed: "Yes",
-        description: "Allowed as per machine",
-      }))
-    : [
-        {
-          name: "Big OD",
-          uom: "mm",
-          ucl: 12,
-          lcl: 10,
-          deviationAllowed: "No",
-          description: "-",
-        },
-      ],
+    key: `${i + 1}`,
+    machine: "MC-001",
+    processName: i === 0 ? "Wire Draw" : "Heading",
+    eligibleLoss: i === 0 ? 0 : 5,
+    parameters: i === 0
+        ? Array.from({ length: 3 }, (_, j) => ({
+            name: ["Big OD", "Mid OD", "Small OD"][j],
+            uom: "mm",
+            ucl: 12,
+            lcl: 10,
+            deviationAllowed: "Yes",
+            description: "Allowed as per machine",
+        }))
+        : [
+            {
+                name: "Big OD",
+                uom: "mm",
+                ucl: 12,
+                lcl: 10,
+                deviationAllowed: "No",
+                description: "-",
+            },
+        ],
 }));
 
 const machineLabels = ["MC-001", "MC-002"];
 
 export const DUMMY_MACHINE_OPTIONS = Array.from({ length: machineLabels.length }, (_, i) => ({
-  value: machineLabels[i],
-  label: machineLabels[i],
+    value: machineLabels[i],
+    label: machineLabels[i],
 }));
 
 
 const processLabels = ["Wire Draw", "Heading"];
 
 export const DUMMY_PROCESS_OPTIONS = Array.from({ length: processLabels.length }, (_, i) => ({
-  value: processLabels[i],
-  label: processLabels[i],
+    value: processLabels[i],
+    label: processLabels[i],
 }));
 export const DUMMY_REQUIREMENT_TYPE_DATA = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
@@ -844,14 +853,14 @@ export const DUMMY_PRODUCT_DATA = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
     no: i + 1,
     product: `MAT-MR-2025-000${(i + 1)}`,
-    qty:`${(i + 1) * 10} `,
+    qty: `${(i + 1) * 10} `,
     expectedDeliveryDate: `${(i + 1).toString().padStart(2, '0')}-08-2025`,
     description: `Description for Product ${(i + 1)}`,
 }));
 export const DUMMY_PRODUCT_IMAGE_DATA = Array.from({ length: 2 }, (_, i) => ({
     key: `${i + 1}`,
     no: i + 1,
-   attachmentName: `Product ${(i + 1)} Attachment`,
+    attachmentName: `Product ${(i + 1)} Attachment`,
     description: `Description for Product ${(i + 1)}`,
 }));
 

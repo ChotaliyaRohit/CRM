@@ -41,29 +41,39 @@ export const LeadSourceColumns = (): ColumnsType<LeadSourceDataType> => {
             title: 'ID',
             dataIndex: 'id',
             key: 'id',
-            fixed: 'left',
-            sorter: {
+            fixed: 'left', sorter: {
                 compare: commonSorter('id'),
                 multiple: 1
             },
         },
         {
-            title: 'Source Name',
-            dataIndex: 'sourceName',
-            key: 'sourceName',
-            width: 250,
-            sorter: {
-                compare: commonSorter('sourceName'),
+            title: 'Name',
+            dataIndex: 'name',
+            key: 'name', sorter: {
+                compare: commonSorter('name'),
                 multiple: 1
             },
         },
         {
-            title: 'Last Updated', // Inferred from '1w'
+            title: 'Description',
+            dataIndex: 'description',
+            key: 'description', sorter: {
+                compare: commonSorter('description'),
+                multiple: 1
+            },
+            ellipsis: true,
+        },
+        { title: 'Display Order', dataIndex: 'displayOrder', key: 'displayOrder' },
+        {
+            title: 'Last Updated',
             dataIndex: 'lastUpdated',
             key: 'lastUpdated',
-        }, {
+        },
+        {
             title: 'Action',
             dataIndex: 'action',
+            key: 'action',
+            width: 300,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
@@ -90,11 +100,9 @@ export const LeadSourceColumns = (): ColumnsType<LeadSourceDataType> => {
                             <HeartOutlined />
                         </Button>
                     </Flex>
-                )
+                );
             },
         },
-        // You can add more columns here if they become relevant
-        // For example, an 'Actions' column for edit/delete
     ];
 
     return columns;

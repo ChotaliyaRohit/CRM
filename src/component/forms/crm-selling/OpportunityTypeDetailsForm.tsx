@@ -12,7 +12,7 @@ interface OpportunityTypeDetailsFormProps {
 const OpportunityTypeDetailsForm: React.FC<OpportunityTypeDetailsFormProps> = ({ form }) => {
     return (
         <div >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         label="Name"
@@ -20,6 +20,21 @@ const OpportunityTypeDetailsForm: React.FC<OpportunityTypeDetailsFormProps> = ({
                         inputPlaceholder="Enter Name"
                         rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
+                    />
+                    <InputBox
+                        label="Display Order"
+                        name="displayOrder"
+                        required
+                        inputPlaceholder="Enter display order"
+                        validateAsNumber={false}
+                        validateAsString={false}
+                        max={5}
+                        rules={[
+                            {
+                                pattern: /^[0-9]*$/,
+                                message: 'Only numeric characters are allowed',
+                            },
+                        ]}
                     />
                 </Skeleton>
             </div>
@@ -36,21 +51,7 @@ const OpportunityTypeDetailsForm: React.FC<OpportunityTypeDetailsFormProps> = ({
                         max={500}
                     />
 
-                    <InputBox
-                        label="Display Order"
-                        name="displayOrder"
-                        required
-                        inputPlaceholder="Enter display order"
-                        validateAsNumber={false}
-                        validateAsString={false}
-                        max={5}
-                        rules={[
-                            {
-                                pattern: /^[0-9]*$/,
-                                message: 'Only numeric characters are allowed',
-                            },
-                        ]}
-                    />
+
                 </Skeleton>
             </div>
         </div>

@@ -101,7 +101,7 @@ export enum MODULES {
     DEPARTMENT = "department", // Add this new module}
     RAW_MATERIAL_SPECIFICATION = "raw-material-specification", // Add this new module
     INPUT_MATERIAL_ATTRIBUTES = "input-material-attributes",
-    INDUSTRY_TYPE = "industry-type",
+    INDUSTRY_TYPE = "industry",
     ITEM_CATEGORY = "item-category",
     ITEM_PROPERTY = "item-property",
     RAW_MATERIAL = "raw-material",
@@ -114,7 +114,7 @@ export enum MODULES {
     PARAMETER_MASTER = "parameter",
     INSTRUMEENT_MASTER = "instrument",
     PROCESS_RECIPE_MASTER = "process-recipe",
-    ATTRIBUTE = "attribute",
+    ATTRIBUTE = "lead-source-attribute",
     VARIANT = "variant",
     CATEGORY = "category",
     DISCOUNT = 'discount',

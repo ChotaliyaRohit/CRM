@@ -24,15 +24,7 @@ const AttributeForm: React.FC<AttributeFormProps> = ({ form, disabled }) => {
                         rules={[{ required: true, message: 'Attribute Name is required!' }]}
                         max={100}
                     />
-                    <InputBox
-                        label='Attribute Value'
-                        name='attributeValue'
-                        disabled={disabled}
-                        inputPlaceholder='Enter Attribute Value'
-                        required
-                        rules={[{ required: true, message: 'Attribute Value is required!' }]}
-                        max={100}
-                    />
+
                     <InputBox
                         label='Description'
                         name='description'
@@ -40,7 +32,7 @@ const AttributeForm: React.FC<AttributeFormProps> = ({ form, disabled }) => {
                         inputPlaceholder='Enter Description'
                         rows={4}
                         autoSize={{ minRows: 4, maxRows: 6 }}
-                        isTextArea
+                        // isTextArea
                         max={500}
                     />
                 </Skeleton>

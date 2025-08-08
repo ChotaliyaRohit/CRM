@@ -39,18 +39,18 @@ export const MarketSegmentColumns = (): ColumnsType<MarketSegmentDataType> => {
     };
 
     const columns: ColumnsType<MarketSegmentDataType> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            width: 100,
-            fixed: 'left', sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
+        // {
+        //     title: 'ID',
+        //     dataIndex: 'id',
+        //     key: 'id',
+        //     width: 100,
+        //     fixed: 'left', sorter: {
+        //         compare: commonSorter('id'),
+        //         multiple: 1
+        //     },
 
 
-        },
+        // },
         {
             title: 'Market Segment',
             dataIndex: 'segmentName',
