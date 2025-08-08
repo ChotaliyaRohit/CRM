@@ -38,13 +38,7 @@ export const VariantColumns = (): ColumnsType<VariantDataType> => {
     };
 
     const columns: ColumnsType<VariantDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Product Name',
             dataIndex: 'productName',

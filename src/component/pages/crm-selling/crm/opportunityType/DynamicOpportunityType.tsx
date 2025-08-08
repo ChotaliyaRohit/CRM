@@ -81,7 +81,7 @@ const DynamicOpportunityTypePage: React.FC<DynamicOpportunityTypePageProps> = ({
                             onFinish={onFinish}
                             form={form}
                             body={<OpportunityTypeDetailsForm form={form} />}
-                            onFormSubmitFailed={onFormFailed}
+                            onFinishFailed={onFormFailed}
                         />
                     </div>
 

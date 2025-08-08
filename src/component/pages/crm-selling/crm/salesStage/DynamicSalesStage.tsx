@@ -69,22 +69,18 @@ const DynamicSalesStagePage: React.FC<SalesStageDetailsPageProps> = ({ params })
     return (
         <>
             <CrmCommonHeader isDynamicRoute={true} />
-            <Layout style={{ minHeight: '100vh', marginTop: '20px' }} className='gap-4 bg-transparent layout-main'>
-                {loading && id !== 'new' ? (
-                    <Spin size="large" className="flex justify-center items-center h-full" />
-                ) : (
-                    <div >
-                        <CommonFormForTab
-                            initialValues={salesStageData}
-                            onFinish={onFinish}
-                            form={form}
-                            body={<SalesStageDetailsForm form={form} />}
-                            onFormSubmitFailed={onFormFailed}
-                        />
-                    </div>
+            {loading && id !== 'new' ? (
+                <Spin size="large" className="flex justify-center items-center h-full" />
+            ) : (
+                <CommonFormForTab
+                    initialValues={salesStageData}
+                    onFinish={onFinish}
+                    form={form}
+                    body={<SalesStageDetailsForm form={form} />}
+                    onFinishFailed={onFormFailed}
+                />
 
-                )}
-            </Layout>
+            )}
         </>
     )
 }

@@ -30,7 +30,8 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
     return (
         <>
 
-            <div className='basicInfo bg-white shadow-md'>
+            {/* <div className='basicInfo bg-white shadow-md'> */}
+            <div className='basicInfo bg-white '>
                 <h2 className="flex items-center gap-2 mb-6">
                     <span className='text-white'>{UserIcon}</span>
                     Basic Information
@@ -97,7 +98,8 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                 </div>
             </div>
 
-            <div className='basicInfo contact bg-white shadow-md mt-6'>
+            {/* <div className='basicInfo contact bg-white shadow-md mt-6'> */}
+            <div className='basicInfo contact bg-white mt-6'>
                 <div className='flex items-start justify-between'>
                     <h2 className="flex items-center gap-2 mb-2">
                         <span className='text-white'>{ContactIcon}</span>
@@ -291,7 +293,8 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                 </div>
             </div>
 
-            <div className='basicInfo organization bg-white shadow-md mt-6'>
+            <div className='basicInfo organization bg-white mt-6'>
+                {/* <div className='basicInfo organization bg-white shadow-md mt-6'> */}
                 <h2 className="flex items-center gap-2 mb-6">
                     <span className='text-white'>{OrganizationIcon}</span>
                     Organization
@@ -356,7 +359,8 @@ const LeadForm: React.FC<any> = ({ form, activePanels, onPanelChange, disabled }
                 </div>
             </div>
 
-            <div className='basicInfo address bg-white shadow-md mt-6'>
+            {/* <div className='basicInfo address bg-white shadow-md mt-6'> */}
+            <div className='basicInfo address bg-white  mt-6'>
                 <div className='flex items-start justify-between'>
                     <h2 className="flex items-center gap-2 mb-2">
                         <span className='text-white'>{LocationIcon}</span>

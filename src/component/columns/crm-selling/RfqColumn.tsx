@@ -66,14 +66,7 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
     };
 
     const columns: ColumnsType<RfqDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'srNo',
-            key: 'srNo',
-            width: 80,
-            fixed: 'left',
-            sorter: (a, b) => a.srNo - b.srNo,
-        },
+
         {
             title: 'RFQ ID',
             dataIndex: 'rfqId',

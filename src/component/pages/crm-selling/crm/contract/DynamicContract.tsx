@@ -46,7 +46,7 @@ const DynamicContract = () => {
                     onFinish={onFinish}
                     form={form}
                     body={<ContractDetailsForm />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
             </div>
         </>

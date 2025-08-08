@@ -77,7 +77,7 @@ const DynamicCategory: React.FC<DynamicPageProps> = ({ params }) => {
                     onFinish={onFinish}
                     form={form}
                     body={<CategoryForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
             )}
         </>

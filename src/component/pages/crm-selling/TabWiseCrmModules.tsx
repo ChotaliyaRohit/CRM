@@ -199,6 +199,9 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "warehouse-details": itemWarehouseForm,   // NEW
     }
     const salesTypeTabs: any = {
+        [MODULES.LEAD]: [
+            { key: "lead-details", tab: "Details", hasForm: true, component: LeadForm },
+        ],
         [MODULES.STOCKITEM]: [
             { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
             { key: "item-image-details", tab: "Images", hasForm: true, component: ImageDetails },

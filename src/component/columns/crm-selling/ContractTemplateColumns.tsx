@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFunction';
 import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
 import { Flex, Button, message, Checkbox } from 'antd/es';
-import { HeartOutlined, MinusCircleOutlined } from '@ant-design/icons';
+import { HeartOutlined } from '@ant-design/icons';
 import InputBox from '../../commons/commonInput/Input';
 
 interface ContractTemplateDataType {

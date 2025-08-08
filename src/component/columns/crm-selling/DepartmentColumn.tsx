@@ -39,13 +39,7 @@ export const DepartmentColumns = (): ColumnsType<DepartmentDataType> => {
     };
 
     const columns: ColumnsType<DepartmentDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'no',
-            key: 'no',
-            render: (_: any, __: any, index: number) => index + 1,
-            width: 80,
-        },
+
         {
             title: 'Department Name',
             dataIndex: 'departmentName',
