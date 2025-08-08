@@ -67,7 +67,7 @@ export enum COMMON_TEXTS {
 }
 export enum MODULES {
     LEAD = "lead",
-    LEADDETAILS = "lead-details",
+    LEAD_DETAILS = "lead-details",
     OPPORTUNITY = "opportunity",
     LEAD_SOURCE = "lead-source",
     LEAD_CONTACT = "Lead Contact",
