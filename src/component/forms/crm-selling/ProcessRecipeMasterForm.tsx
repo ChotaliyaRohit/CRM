@@ -3,13 +3,13 @@ import { Form, Typography, Skeleton, Switch } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import FilterModal from '@/component/commons/modal/FilterModal';
-import OpportunityItemFields from './OpportunityItemFields';
 import { addOpenModal } from '@/redux/features/reduxData';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
 import { COMMON_TEXTS } from '@/utils/enums';
-import { ProspectLeadColumns } from '@/component/columns/crm-selling/ProspectColumn';
-import { DUMMY_PROSPECT_LEADS } from '@/dummyData';
+import { DUMMY_PROCESS_RECIPE_INNER_DATA } from '@/dummyData';
+import { ProcessRecipeInnerColumns } from '@/component/columns/crm-selling/ProcessRecipeInnerColums';
+import ProcessRecipeInnerModalFields from './ProcessRecipeInnerModalFields';
 
 const { Title } = Typography;
 
@@ -18,7 +18,7 @@ interface ParameterFormProps {
   disabled: boolean;
 }
 
-const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
+const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
   const dispatch = useDispatch(); // Ensure useDispatch is defined here
   const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
   const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
@@ -28,8 +28,8 @@ const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
   const onInlineEditClick = async (updatedRecord: any) => {
     dispatch(addOpenModal('filterModal')); // Using 'filterModal' as a generic name for now
   }; return (
-    <div className="p-4">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+    <div >
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-6">
         <Skeleton active={true} loading={false}>
           {/* Left Column */}
           <InputBox
@@ -74,23 +74,26 @@ const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
           </Form.Item>
         </Skeleton>
       </div>
+      <Title level={4} style={{ marginBottom: "1.5rem" }}>Manage Process</Title>
       <CommonTableComponent
         selectedRowKeys={selectedKeys}
         onRowSelect={handleRowSelect}
-        columns={ProspectLeadColumns()} data={DUMMY_PROSPECT_LEADS}
+        columns={ProcessRecipeInnerColumns()} data={DUMMY_PROCESS_RECIPE_INNER_DATA}
         allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
         onInlineEditClick={onInlineEditClick}
-        allowRowSelect={true} // Enable row selection
+        allowRowSelect={true} // Enable row selection 
       />
+
       <FilterModal
         className="edit-modal"
-        title="Editing Row #1"
+        title="Manage Process"
         body={
-          OpportunityItemFields()
+          ProcessRecipeInnerModalFields()
         }
+        buttonText={['Cancel', 'Save']}
       />
     </div>
   );
 };
 
-export default ParameterForm;
+export default ProcessRecipeMasterForm;

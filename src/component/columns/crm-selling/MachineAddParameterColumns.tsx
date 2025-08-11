@@ -36,16 +36,7 @@ export const ParameterColumns = (): ColumnsType<ParameterDataType> => {
   };
 
   const columns: ColumnsType<ParameterDataType> = [
-    {
-      title: 'Sr. No.',
-      dataIndex: 'srNo',
-      key: 'srNo',
-      fixed: 'left',
-      sorter: {
-        compare: commonSorter('srNo'),
-        multiple: 1
-      },
-    },
+
     {
       title: 'Parameter Name',
       dataIndex: 'parameterName',

@@ -39,13 +39,7 @@ export const InstrumentMasterColumns = (): ColumnsType<InstrumentMasterDataType>
     };
 
     const columns: ColumnsType<InstrumentMasterDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Instrument Name',
             dataIndex: 'instrumentName',
@@ -59,7 +53,7 @@ export const InstrumentMasterColumns = (): ColumnsType<InstrumentMasterDataType>
             key: 'description',
             sorter: { compare: commonSorter('description'), multiple: 1 },
         },
-       
+
         {
             title: 'Status',
             dataIndex: 'status',

@@ -60,13 +60,7 @@ export const RecipeMasterColumns =
     };
 
     const columns: ColumnsType<any> = [
-      {
-        title: "Sr. No.",
-        dataIndex: "id",
-        key: "id",
-        width: 150,
-        sorter: { compare: commonSorter("id"), multiple: 1 },
-      },
+
       {
         title: "Machine",
         dataIndex: "machine",

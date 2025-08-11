@@ -44,13 +44,7 @@ export const CustomerColumns = () => {
     };
     const { fieldPermissions } = useSelector((state: any) => state.reduxData);
     const columns: ColumnsType<CustomerDataType> = [
-        {
-            title: '', // Checkbox column
-            dataIndex: 'checkbox',
-            key: 'checkbox',
-            width: 50,
-            render: () => <Checkbox />,
-        },
+
         {
             title: 'Customer ID',
             dataIndex: 'id',

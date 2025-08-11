@@ -91,10 +91,9 @@ const DynamicProcessRecipeMaster: React.FC<DynamicPageProps> = ({ params }) => {
                 disabled={currentPageMode === COMMON_TEXTS.VIEW}
               />
             }
-            onFormSubmitFailed={onFormFailed}
-            isProcessRecipe={true}
+            onFinishFailed={onFormFailed}
           />
-          
+
         </>
       )}
     </>

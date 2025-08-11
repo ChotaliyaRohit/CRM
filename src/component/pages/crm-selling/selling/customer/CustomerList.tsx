@@ -82,24 +82,24 @@ const List = () => {
     return (
         <>
             <CrmCommonHeader />
-                {/* Sidebar Filters */}
-               
-                {/* Main Content */}
-                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    
-                    {/* If you have a delete modal, render it here, e.g.:
+            {/* Sidebar Filters */}
+
+            {/* Main Content */}
+            <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+
+                {/* If you have a delete modal, render it here, e.g.:
                     {deleteModalId && <DeleteModal deleteUrl={service?.API_URL?.appointmentList?.listing} />}
                     */}
-                    <CommonTableComponent
-                        columns={CustomerColumns()}
-                        data={tableData}
-                        allowInlineEdit={false} // Set to true if you want inline editing on the listing page
-                        onSaveInlineEdit={handleSaveInlineEdit}
-                        allowRowSelect={true}
-                        onRowSelect={handleRowSelect}
-                        selectedRowKeys={selectedKeys}
-                    />
-                </Form>
+                <CommonTableComponent
+                    columns={CustomerColumns()}
+                    data={tableData}
+                    allowInlineEdit={false} // Set to true if you want inline editing on the listing page
+                    onSaveInlineEdit={handleSaveInlineEdit}
+                    allowRowSelect={true}
+                    onRowSelect={handleRowSelect}
+                    selectedRowKeys={selectedKeys}
+                />
+            </Form>
             {/* <CrmCommonModal
                 form={form}
                 onFinish={onFinish}

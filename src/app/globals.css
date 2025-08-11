@@ -2722,7 +2722,7 @@ html.dark {
     margin: auto;
     position: absolute;
     z-index: 2;
-    background-color: #ffffff;
+    /* background-color: #ffffff; */
     height: 100%;
 
     .page-error {
