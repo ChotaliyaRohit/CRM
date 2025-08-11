@@ -1,13 +1,10 @@
 import React from "react";
-
 import {
   Skeleton,
   Form,
-  Checkbox,
-  Collapse,
   Button,
-  Switch,
-  Divider,
+  message,
+  Upload,
 } from "antd/es";
 import InputBox from "@/component/commons/commonInput/Input";
 import CommonTableComponent from "@/component/commons/tableComponent/CommonTableComponent";
@@ -15,9 +12,8 @@ import { ProductImageDetailsColumns } from "@/component/columns/crm-selling/Prod
 import { DUMMY_PRODUCT_IMAGE_DATA } from "@/dummyData";
 import { COMMON_TEXTS } from "@/utils/enums";
 import { useSelector } from "react-redux";
+import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
 
-
-const { Panel } = Collapse;
 const LeadImageForm: React.FC<any> = ({
   form,
   activePanels,
@@ -25,43 +21,95 @@ const LeadImageForm: React.FC<any> = ({
   disabled,
 }: any) => {
   const [selectedKeys, setSelectedKeys] = React.useState<React.Key[]>([]);
- const handleRowSelect = (type: any) => (keys: any) => {
-        setSelectedKeys(prev => ({ ...prev, [type]: keys }));
-    };
-     const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
+  const [tableData, setTableData] = React.useState(DUMMY_PRODUCT_IMAGE_DATA);
+  const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
+
+  const handleRowSelect = (type: any) => (keys: any) => {
+    setSelectedKeys((prev) => ({ ...prev, [type]: keys }));
+  };
+const handleDelete = (key: React.Key) => {
+  setTableData((prev) => prev.filter((row) => row.key !== key));
+};
+
+  const handleAdd = () => {
+    form
+      .validateFields(["itemImage", "description"])
+      .then((values: any) => {
+        const newRow = {
+          key: Date.now().toString(),
+          no: tableData.length + 1,
+          attachmentName: values.itemImage?.[0]?.name || "",
+          description: values.description || "",
+        };
+        setTableData((prev) => [...prev, newRow]);
+        form.resetFields(["itemImage", "description"]);
+        message.success("Row added successfully");
+      })
+      .catch(() => {
+        message.error("Please fill required fields");
+      });
+  };
+
   return (
     <>
-      {/* <div className='basicInfo bg-white shadow-md'> */}
-      <div className="basicInfo bg-white ">
+     <div className="basicInfo bg-white p-4 rounded shadow">
+        <Skeleton active={true} loading={false}>
+          <Form
+            form={form}
+            layout="vertical"
+            className="grid grid-cols-3 gap-4"
+          >
+            <Form.Item
+              label="Item Image"
+              name="itemImage"
+              valuePropName="fileList"
+              getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
+              rules={[{ required: true, message: "Please upload an image" }]}
+            >
+              <Upload
+                listType="picture"
+                beforeUpload={() => false} // prevent auto upload
+              >
+                <Button icon={<UploadOutlined />} disabled={disabled}>
+                  Upload
+                </Button>
+              </Upload>
+            </Form.Item>
 
-        <div className="grid grid-cols-3 gap-4">
-          <Skeleton active={true} loading={false}>
-
-          <Form.Item label="Item Image" name="itemImage">
-            <Button disabled={disabled}>+ Upload</Button>
-          </Form.Item>
             <InputBox
               label="Description"
               name="description"
-              inputPlaceholder="description"
+              inputPlaceholder="Description"
               validateAsNumber={false}
               validateAsString={false}
               max={50}
-              disabled={false}
+              disabled={disabled}
             />
 
-           
-          </Skeleton>
-        </div>
+            <Form.Item label=" ">
+              <Button
+                type="primary"
+                icon={<PlusOutlined />}
+                onClick={handleAdd}
+                disabled={disabled}
+              >
+                Add
+              </Button>
+            </Form.Item>
+          </Form>
+        </Skeleton>
       </div>
 
-   <CommonTableComponent
-    selectedRowKeys={selectedKeys}
-       onRowSelect={handleRowSelect}
-       columns={ProductImageDetailsColumns()} data={DUMMY_PRODUCT_IMAGE_DATA}
-       allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
-       allowRowSelect={true} // Enable row selection
-   />
+      <CommonTableComponent
+        selectedRowKeys={selectedKeys}
+        onRowSelect={handleRowSelect}
+        columns={ProductImageDetailsColumns()} 
+        data={tableData} 
+        allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
+        allowRowSelect={true}
+        onDelete={handleDelete}
+        
+      />
     </>
   );
 };

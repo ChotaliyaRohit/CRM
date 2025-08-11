@@ -15,7 +15,7 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA, DUMMY_JOB_DATA, DUMMY_OPPORTUNITY_PRODUCT_DATA } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
 import { Button, Form, message, Tabs } from "antd/es";
@@ -68,9 +68,13 @@ import PricingForm from "@/component/forms/crm-selling/PricingDetailsForm";
 import { CustomerTypePricingColumns } from "@/component/columns/crm-selling/CustomerTypePricingColumns";
 import LeadContactForm from "@/component/forms/crm-selling/LeadContactForm";
 import { ProductDetailsColumns } from "@/component/columns/crm-selling/ProductDetailsColumns";
-import ProductListItemFiels from "@/component/forms/crm-selling/ProductListItemFields";
-import ProductListItemFields from "@/component/forms/crm-selling/ProductListItemFields";
 import LeadImageForm from "@/component/forms/crm-selling/LeadImageForm";
+import { JobDetailsColumns } from "@/component/columns/crm-selling/JobDetailsColumns";
+import OpportunitypImageForm from "@/component/forms/crm-selling/OpportunitypImageForm";
+import { OpportunityProductDetailsColumns } from "@/component/columns/crm-selling/OpportunityProductDetailsColumns";
+import { OpportunityJobDetailsColumns } from "@/component/columns/crm-selling/OpportunityJobDetailsColumns";
+import ProductListItemFields from "@/component/forms/crm-selling/ProductListItemFields";
+import OpportunityProductListItemFields from "@/component/forms/crm-selling/OpportunityProductListItemFields";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -79,6 +83,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [leadContactForm] = Form.useForm();
     const [opportunityDetailsForm] = Form.useForm();
     const [opportunityContactForm] = Form.useForm();
+       const [OpportunityImageForm] = Form.useForm();
     const [tableForm] = Form.useForm(); // For CrmTableForm modal
     const [appointmentDetailsForm] = Form.useForm();
     const [campaignDetailsForm] = Form.useForm();
@@ -132,6 +137,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [dealerDefaultAccountsData, setDealerDefaultAccountsData] = useState<any[]>(DUMMY_DEALER_DEFAULT_ACCOUNTS);
     const [dealerSalesTeamData, setDealerSalesTeamData] = useState<any[]>(DUMMY_DEALER_SALES_TEAM);
     const [dealerPortalUsersData, setDealerPortalUsersData] = useState<any[]>(DUMMY_DEALER_PORTAL_USERS);
+    const [requirementType,setRequirementType]= useState<any[]>([]);
     const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
     const [territoryDetailsForm] = Form.useForm();
     const [territoryTargetsData, setTerritoryTargetsData] = useState<any[]>(DUMMY_TERRITORY_TARGETS);
@@ -146,6 +152,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [customerMasterDetailsForm] = Form.useForm();
     const [departmentMasterDetailsForm] = Form.useForm();
     const [rawMaterialSpecificationDetailsForm] = Form.useForm();
+ 
 
     // NEW: Input Material Attributes form instances
     const [inputMaterialAttributesDetailsForm] = Form.useForm();
@@ -155,11 +162,13 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [salesItemForm] = Form.useForm();
     const [itemWarehouseForm] = Form.useForm();
     const dispatch = useDispatch(); // Ensure useDispatch is defined here
-    
+   
+
     const formInstancesMap: { [key: string]: any } = {
         "lead-details": leadForm,
         "lead-contacts": leadContactForm,
         "lead-image": leadContactForm,
+        "opportunity-image": OpportunityImageForm,
         "opportunity-details": opportunityDetailsForm,
         "opportunity-contacts": opportunityContactForm,
         "prospect-overview": prospectOverviewForm,
@@ -207,13 +216,15 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "sales-item-details": salesItemForm,   // NEW
         "warehouse-details": itemWarehouseForm,   // NEW
     }
+    console.log("requirementTypes", requirementType);
     const salesTypeTabs: any = {
         [MODULES.LEAD]: [
             { key: "lead-details", tab: "Details", hasForm: true, component: LeadForm },
             { key: "lead-image", tab: "Image", hasForm: true, component: LeadImageForm },
             { key: "lead-contacts", tab: "Contacts", hasForm: true, component: LeadContactForm },
             { key: "lead-product-list", tab: "Product List", hasForm: false, data:DUMMY_PRODUCT_DATA, columns: ProductDetailsColumns() },
-        ],
+            { key: "lead-job-list", tab: "Job Work List", hasForm: false, data:DUMMY_JOB_DATA, columns: JobDetailsColumns() },
+            ],
         [MODULES.STOCKITEM]: [
             { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
             { key: "item-image-details", tab: "Images", hasForm: true, component: ImageDetails },
@@ -223,8 +234,11 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         ],
         [MODULES.OPPORTUNITY]: [
             { key: "opportunity-details", tab: "Details", hasForm: true, component: OpportunityForm },
-            // { key: "opportunity-contacts", tab: "Contacts", hasForm: true, component: OpportunityContactForm },
+            { key: "opportunity-contacts", tab: "Contacts", hasForm: true, component: OpportunityContactForm },
+            { key: "opportunity-image", tab: "Image", hasForm: true, component: OpportunitypImageForm },
             { key: "opportunity-items", tab: "Items", hasForm: false, data: DUMMY_OPPORTUNITY_ITEMS, columns: OpportunityItemColumns() },
+            { key: "opportunity-product-list", tab: "Product List", hasForm: false, data:DUMMY_OPPORTUNITY_PRODUCT_DATA, columns: OpportunityProductDetailsColumns() },
+            { key: "opportunity-job-list", tab: "Job Work List", hasForm: false, data:DUMMY_JOB_DATA, columns: OpportunityJobDetailsColumns() },
         ],
         [MODULES.PROSPECT]: [
             { key: "prospect-overview", tab: "Overview", hasForm: true, component: ProspectOverviewForm },
@@ -430,6 +444,21 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         ],
     };
     const tabsToRender = salesTypeTabs[fromModule] || [];
+    const filteredTabs = tabsToRender.filter(tab => {
+      if (tab.key === "lead-product-list" && !requirementType.includes("catelog")) {
+        return false;
+      }
+      if (tab.key === "lead-job-list" && !requirementType.includes("jobWork")) {
+        return false;
+      }
+      if (tab.key === "opportunity-product-list" && !requirementType.includes("catelog")) {
+        return false;
+      }
+      if (tab.key === "opportunity-job-list" && !requirementType.includes("jobWork")) {
+        return false;
+      }
+      return true; // keep all others
+    });
 
     useEffect(() => {
         setActiveTabKey(defaultKey);
@@ -527,8 +556,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
 
     return (
         <>
-            <Tabs className="drawer-tab-main mt-2" activeKey={activeTabKey} onChange={handleTabChange}>
-                {tabsToRender.map((tabConfig: any) => {
+            <Tabs className="drawer-tab-main mt-2" activeKey={activeTabKey} onChange={handleTabChange} >
+                {filteredTabs.map((tabConfig: any) => {
                     return (
                         <Tabs.TabPane
                             // disabled={ShouldOtherTabsDisabled(fromModule)}
@@ -542,7 +571,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
                                         form={formInstancesMap[tabConfig.key]}
                                         body={
                                             <tabConfig.component form={formInstancesMap[tabConfig.key]} disabled={currentPageMode === COMMON_TEXTS.VIEW}
-                                            />
+                                          setRequirementType={setRequirementType}  requirementType={requirementType} />
                                         }
                                     />
                                 )
@@ -587,6 +616,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
                     ? ProspectOpportunityFields()
                     : fromModule === MODULES.LEAD
                     ? ProductListItemFields()
+                    : fromModule === MODULES.OPPORTUNITY
+                    ? OpportunityProductListItemFields()
                     : OpportunityItemFields()
                 }
             />

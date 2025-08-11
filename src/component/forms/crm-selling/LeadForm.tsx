@@ -44,6 +44,8 @@ const LeadForm: React.FC<any> = ({
   activePanels,
   onPanelChange,
   disabled,
+  setRequirementType,
+  requirementType,
 }: any) => {
   // Function to handle primary checkbox change for contacts
   const handlePrimaryContactChange = (changedIndex: number) => {
@@ -137,7 +139,7 @@ const LeadForm: React.FC<any> = ({
 
             <InputBox
               label="Description"
-              name="series"
+              name="description"
               inputPlaceholder="CRM-LEAD-YYYY"
               validateAsNumber={false}
               validateAsString={false}
@@ -154,6 +156,9 @@ const LeadForm: React.FC<any> = ({
               selectOptions={requirementTypeOptions}
               selectPlaceholder="Select Requirement Type"
               mode="multiple"
+              selectDefaultValue={requirementType}
+              handleMultiSelectChange={(value: any) => {
+                setRequirementType(value)}}
             />
             <SelectBox
               disabled={disabled}
@@ -175,7 +180,7 @@ const LeadForm: React.FC<any> = ({
             />
             <InputBox
               label="Expected Closing Date "
-              name="series"
+              name="expectedClosingDate"
               inputPlaceholder="DD-MM-YYYY"
               validateAsNumber={false}
               validateAsString={false}

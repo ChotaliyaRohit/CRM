@@ -146,6 +146,7 @@ interface TableComponentProps<T> {
   allowRowSelect?: boolean; // NEW PROP: To enable row selection
   onRowSelect?: (selectedRowKeys: React.Key[], selectedRows: T[]) => void; // NEW PROP: Callback for row selection
   selectedRowKeys?: React.Key[]; // NEW PROP: Controlled selected row keys (optional)
+  onDelete?: (key: React.Key) => void; // NEW PROP: Callback for delete action
 }
 
 const TableComponent = <T extends { key: React.Key }>({
@@ -164,6 +165,7 @@ const TableComponent = <T extends { key: React.Key }>({
   allowRowSelect = false, // Default to false
   onRowSelect,
   selectedRowKeys: controlledSelectedRowKeys, // For controlled usage
+  onDelete = () => {}, 
 }: TableComponentProps<T>) => {
   const dispatch = useDispatch()
   const [form] = Form.useForm();
@@ -320,6 +322,7 @@ const TableComponent = <T extends { key: React.Key }>({
               </Button>
               <Button
                 title='Delete'
+                onClick={() => onDelete(record.key)}
               >
                 {deleteIcon}
               </Button>

@@ -43,6 +43,15 @@ const columns: ColumnsType<ProductDetailsType> = [
       },
     },
     {
+      title: 'Product Modal',
+      dataIndex: 'productModal',
+      key: 'productModal',
+      sorter: {
+        compare: commonSorter('productModal'),
+        multiple: 1
+      },
+    },
+    {
       title: 'Expected Delivery Date',
       dataIndex: 'expectedDeliveryDate',
       key: 'expectedDeliveryDate',
