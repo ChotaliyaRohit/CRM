@@ -1,7 +1,9 @@
+import { PRODUCT_DATA } from "@/dummyData";
 import { Button } from "antd";
 import React from "react";
 
 const ProductInformation: React.FC = () => {
+  const productData = PRODUCT_DATA;
   return (
     <div
       style={{
@@ -21,7 +23,7 @@ const ProductInformation: React.FC = () => {
             fontWeight: 500,
           }}
         >
-          DX Series
+          {productData.series}
         </p>
         <h1
           style={{
@@ -31,7 +33,7 @@ const ProductInformation: React.FC = () => {
             fontWeight: 700,
           }}
         >
-          DX 60 &amp; DX 100
+          {productData.title}
         </h1>
         <p
           style={{
@@ -41,7 +43,7 @@ const ProductInformation: React.FC = () => {
             fontWeight: 500,
           }}
         >
-          Variants: DX 60 / DX 100
+          {productData.variants}
         </p>
         <p
           style={{
@@ -51,15 +53,7 @@ const ProductInformation: React.FC = () => {
             fontWeight: 400,
           }}
         >
-          To fulfill meet the need of industry for smaller component Jyoti offers
-          DX 60/ DX 100 from DX series. They offer perfect blend of precise, power
-          and perfect automation. The Monoblock slant bed structure permits higher
-          dynamics and greater vibration damping resulting in high precision,
-          metal cutting capacity and tool life. Linear tooling arrangement provides
-          benefits of reduced cycle time by elimination of indexing time.
-          Productivity enhancement can be possible with integration of Bar Feeder
-          and Gantry loading options. These machines find its wide successful
-          application for small sized disc type components.
+          {productData.description}
         </p>
       </div>
 
@@ -70,64 +64,44 @@ const ProductInformation: React.FC = () => {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#fff",
-          flexDirection: "column",          
+          flexDirection: "column",
         }}
       >
-        <div style={{
-           width: "447px",
-          height: "342px",
-           border: "1px solid #ccc",
+        <div
+          style={{
+            width: "447px",
+            height: "342px",
+            border: "1px solid #ccc",
             borderRadius: "10px",
-        }}>
-        <img
-          src="/images/machine-image.png"
-          alt="DX 60 DX 100"
-          style={{
-            maxWidth: "100%",
-            maxHeight: "100%",
-            objectFit: "contain",
           }}
-        />
+        >
+          <img
+            src={productData.imageUrl}
+            alt={productData.title}
+            style={{
+              maxWidth: "100%",
+              maxHeight: "100%",
+              objectFit: "contain",
+            }}
+          />
         </div>
-         <div style={{ marginTop: "20px" }}>
-        <Button
-        
-          type="default"
-          style={{
-            border: "1px solid #7B57FF",
-            color: "#7B57FF",
-            width: "100%",
-            marginBottom: "10px",
-          }}
-        >
-          Download Brochure
-        </Button>
-        <br />
-        <Button
-          type="default"
-          style={{
-            border: "1px solid #7B57FF",
-            color: "#7B57FF",
-            width: "100%",
-            marginBottom: "10px",
-          }}
-        >
-          Make an Enquiry
-        </Button>
-        <br />
-        <Button
-          type="default"
-          style={{
-            border: "1px solid #7B57FF",
-            color: "#7B57FF",
-            width: "100%",
-          }}
-        >
-          Download General Catalog
-        </Button>
+        <div style={{ marginTop: "20px", width: "100%" }}>
+          {productData.actions.map((action, idx) => (
+            <Button
+              key={idx}
+              type="default"
+              style={{
+                border: "1px solid #7B57FF",
+                color: "#7B57FF",
+                width: "100%",
+                marginBottom: idx < productData.actions.length - 1 ? "10px" : "0",
+              }}
+            >
+              {action.label}
+            </Button>
+          ))}
+        </div>
       </div>
-      </div>
-     
     </div>
   );
 };

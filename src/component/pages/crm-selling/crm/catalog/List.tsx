@@ -29,8 +29,6 @@ const CatalogList = () => {
     dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.CATALOG }));
   }, [eventType, pathname, dispatch]);
 
-console.log("CatalogList eventType", eventType);
-console.log("CatalogList pathname", pathname);
 
 
   const handleRowSelect = (selectedRowKeys: React.Key[]) => {

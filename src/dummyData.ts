@@ -1002,3 +1002,49 @@ export const DUMMY_CATALOG_DATA = Array.from({ length: 12 }, (_, i) => {
     image: '', // Placeholder or actual image URL
   };
 });
+
+export const PRODUCT_DATA = {
+  series: "DX Series",
+  title: "DX 60 & DX 100",
+  variants: "Variants: DX 60 / DX 100",
+  description: `To fulfill meet the need of industry for smaller component Jyoti offers
+  DX 60/ DX 100 from DX series. They offer perfect blend of precise, power
+  and perfect automation. The Monoblock slant bed structure permits higher
+  dynamics and greater vibration damping resulting in high precision,
+  metal cutting capacity and tool life. Linear tooling arrangement provides
+  benefits of reduced cycle time by elimination of indexing time.
+  Productivity enhancement can be possible with integration of Bar Feeder
+  and Gantry loading options. These machines find its wide successful
+  application for small sized disc type components.`,
+  imageUrl: "/images/machine-image.png",
+  actions: [
+    { label: "Download Brochure" },
+    { label: "Make an Enquiry" },
+    { label: "Download General Catalog" },
+  ],
+};
+export const PRODUCT_FEATURES_DATA = {
+    price: 300000,
+    availability: 5,
+    minQty: 1,
+    maxQty: 5,
+    unit: "mm",
+    deliveryTime: "3 Months",
+    warranty: 10,
+    manufacturer: "Jyoti",
+    features: [
+      "Single piece slant bed structure.",
+      "3-axis in upper turret & 2-axis in lower turret.",
+      "Main & secondary high torque electro-spindle.",
+      "High rapid rate allow up to 30m/min.",
+      "Complex part machining in single setup.",
+      "High precision linear motion guideways.",
+      "Linear Glass scale on all axis.",
+      "High-speed electro spindle with C-axis and rigid headstock.",
+      "Ergonomic designed.",
+      "Hydraulic chucking for both spindles.",
+      "Auto and manual coolant system.",
+      "Electrical with quality devices & panel with A.C.",
+      "Centralized & programmable lubrication.",
+    ],
+  }
