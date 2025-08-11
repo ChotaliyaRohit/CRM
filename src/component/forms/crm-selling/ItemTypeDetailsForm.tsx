@@ -17,9 +17,9 @@ const ItemTypeDetailsForm: React.FC<ItemTypeDetailsFormProps> = ({ form, disable
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         disabled={disabled}
-                        label="Category Name"
+                        label="Item type"
                         name="name"
-                        inputPlaceholder="Enter category name"
+                        inputPlaceholder="Enter Item type"
                         required
                         // rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}

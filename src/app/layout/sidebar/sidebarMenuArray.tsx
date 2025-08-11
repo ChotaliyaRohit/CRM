@@ -157,8 +157,8 @@ const sidebarMenuArray = [
                 "formGroupId": 1,
                 "formId": 30,
                 "formName": "ItemType",
-                "displayName": "Item category",
-                "formLink": "/item-category",
+                "displayName": "Item Type",
+                "formLink": "/item-type",
                 "formOrder": 2
             },
 
@@ -264,6 +264,13 @@ const sidebarMenuArray = [
                 "formName": "instrumentListing",
                 "displayName": "Instrument Master",
                 "formLink": "/instrument",
+                "formOrder": 7
+            }, {
+                "formGroupId": 1,
+                "formId": 37, // Use a new unique ID
+                "formName": "departmentWithRawMaterial",
+                "displayName": "Department With Raw Material",
+                "formLink": "/department-with-raw-material",
                 "formOrder": 7
             },
             {

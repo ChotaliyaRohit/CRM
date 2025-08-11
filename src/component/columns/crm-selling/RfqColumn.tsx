@@ -6,9 +6,8 @@ import { COMMON_TEXTS } from '@/utils/enums';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { rolePermiListArray } from '@/utils/functions/commonFunction';
-import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
-import { Flex, Button, message, Tag } from 'antd/es';
-import { HeartOutlined, UploadOutlined } from '@ant-design/icons';
+import { editIcon, dltIcon } from '@/utils/icons/icons';
+import { Flex, Button, Tag, Checkbox } from 'antd/es';
 
 interface RfqDataType {
     key: string;
@@ -16,15 +15,14 @@ interface RfqDataType {
     rfqId: string;
     opportunityId: string;
     itemCode: string;
-    deliveryScheduled: string;
-    quotationValidityDays: number;
-    status: string;
-    quoteSubmissionDate: string;
+    deliverySchedule: string; // Corrected from deliveryScheduled
     requestedQuantity: number;
-    trialLotCost: number;
+    quotationValidityDays: number;
+    quoteSubmissionDate: string;
     paymentTerms: string;
     totalCost: number;
-    documents: string[]; // Array of file names
+    status: string;
+    documents: string[];
 }
 
 export const RfqColumns = (): ColumnsType<RfqDataType> => {
@@ -38,9 +36,6 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
                 reduxSliceData({ key: 'deleteModalId', data: id })
             );
             dispatch(addOpenModal('deleteModal'));
-        } else if (eventType == COMMON_TEXTS.LIKE) {
-            message.info(`${id} liked successfully!`);
-
         } else {
             router.push(`/${currentModule}/${eventType}/${id}`);
             dispatch(reduxSliceData({ key: 'eventType', data: eventType }));
@@ -48,16 +43,9 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
         }
     };
 
-    const handleDocumentsClick = (documents: string[], rfqId: string) => {
-        // This would typically open a modal or new page to display/manage documents
-        message.info(`Showing documents for RFQ ID: ${rfqId}. Files: ${documents.join(', ')}`);
-        dispatch(reduxSliceData({ key: 'documentViewerData', data: { rfqId, documents } }));
-        dispatch(addOpenModal('documentViewerModal')); // Assuming you have a modal for document viewing
-    };
-
     const getStatusColor = (status: string) => {
         switch (status) {
-            case 'Accepted': return 'success';
+            case 'Accept': return 'success';
             case 'Hold': return 'warning';
             case 'Rejected': return 'error';
             case 'In Review': return 'processing';
@@ -72,15 +60,12 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
             dataIndex: 'rfqId',
             key: 'rfqId',
             width: 120,
-            fixed: 'left',
-            sorter: (a, b) => a.rfqId.localeCompare(b.rfqId),
         },
         {
             title: 'Opportunity ID',
             dataIndex: 'opportunityId',
             key: 'opportunityId',
             width: 150,
-            sorter: (a, b) => a.opportunityId.localeCompare(b.opportunityId),
             ellipsis: true,
         },
         {
@@ -88,54 +73,34 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
             dataIndex: 'itemCode',
             key: 'itemCode',
             width: 150,
-            sorter: (a, b) => a.itemCode.localeCompare(b.itemCode),
             ellipsis: true,
         },
         {
-            title: 'Delivery Scheduled',
+            title: 'Delivery Schedule',
             dataIndex: 'deliveryScheduled',
             key: 'deliveryScheduled',
             width: 150,
-            sorter: (a, b) => new Date(a.deliveryScheduled).getTime() - new Date(b.deliveryScheduled).getTime(),
-        },
-        {
-            title: 'Quotation Validity (Days)',
-            dataIndex: 'quotationValidityDays',
-            key: 'quotationValidityDays',
-            width: 180,
-            sorter: (a, b) => a.quotationValidityDays - b.quotationValidityDays,
-        },
-        {
-            title: 'Status',
-            dataIndex: 'status',
-            key: 'status',
-            width: 120,
-            render: (status: string) => <Tag color={getStatusColor(status)}>{status}</Tag>,
-            sorter: (a, b) => a.status.localeCompare(b.status),
-        },
-        {
-            title: 'Quote submission date',
-            dataIndex: 'quoteSubmissionDate',
-            key: 'quoteSubmissionDate',
-            width: 180,
-            sorter: (a, b) => new Date(a.quoteSubmissionDate).getTime() - new Date(b.quoteSubmissionDate).getTime(),
         },
         {
             title: 'Requested Quantity',
             dataIndex: 'requestedQuantity',
             key: 'requestedQuantity',
             width: 150,
-            sorter: (a, b) => a.requestedQuantity - b.requestedQuantity,
         },
         {
-            title: 'Trial lot cost (INR)',
-            dataIndex: 'trialLotCost',
-            key: 'trialLotCost',
+            title: 'Quotation Validity (Days)',
+            dataIndex: 'quotationValidityDays',
+            key: 'quotationValidityDays',
             width: 180,
-            sorter: (a, b) => a.trialLotCost - b.trialLotCost,
         },
         {
-            title: 'Payment terms',
+            title: 'Quote Submission Date',
+            dataIndex: 'quoteSubmissionDate',
+            key: 'quoteSubmissionDate',
+            width: 180,
+        },
+        {
+            title: 'Payment Terms',
             dataIndex: 'paymentTerms',
             key: 'paymentTerms',
             width: 200,
@@ -146,42 +111,25 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
             dataIndex: 'totalCost',
             key: 'totalCost',
             width: 150,
-            sorter: (a, b) => a.totalCost - b.totalCost,
         },
         {
-            title: 'Documents',
-            dataIndex: 'documents',
-            key: 'documents',
+            title: 'Status',
+            dataIndex: 'status',
+            key: 'status',
             width: 120,
-            render: (documents: string[], record: RfqDataType) => (
-                documents && documents.length > 0 ? (
-                    <Button
-                        type="link"
-                        icon={<UploadOutlined />}
-                        onClick={() => handleDocumentsClick(documents, record.rfqId)}
-                    >
-                        View ({documents.length})
-                    </Button>
-                ) : (
-                    <span>No Files</span>
-                )
-            ),
+            render: (status: string) => <Tag color={getStatusColor(status)}>{status}</Tag>,
         },
         {
-            title: 'Action',
-            dataIndex: 'action',
-            key: 'action',
-            width: 180,
+            title: 'Actions',
+            dataIndex: 'actions',
+            key: 'actions',
+            width: 150,
             fixed: 'right',
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
-                            {vieweyeIcon}
-                        </Button>
-
                         {canUpdate && <Button
                             title='Edit'
                             onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
@@ -191,13 +139,6 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
                         </Button>}
                         {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
-                        <Button
-                            title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
-                            className="btn-outline"
-                        >
-                            <HeartOutlined />
-                        </Button>
                     </Flex>
                 );
             },

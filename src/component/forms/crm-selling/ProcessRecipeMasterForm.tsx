@@ -1,7 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Form, Typography, Skeleton, Switch } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
+import FilterModal from '@/component/commons/modal/FilterModal';
+import OpportunityItemFields from './OpportunityItemFields';
+import { addOpenModal } from '@/redux/features/reduxData';
+import { useDispatch, useSelector } from 'react-redux';
+import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
+import { COMMON_TEXTS } from '@/utils/enums';
+import { ProspectLeadColumns } from '@/component/columns/crm-selling/ProspectColumn';
+import { DUMMY_PROSPECT_LEADS } from '@/dummyData';
 
 const { Title } = Typography;
 
@@ -11,7 +19,15 @@ interface ParameterFormProps {
 }
 
 const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
-  return (
+  const dispatch = useDispatch(); // Ensure useDispatch is defined here
+  const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+  const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
+  const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
+    setSelectedKeys(selectedRowKeys);
+  };
+  const onInlineEditClick = async (updatedRecord: any) => {
+    dispatch(addOpenModal('filterModal')); // Using 'filterModal' as a generic name for now
+  }; return (
     <div className="p-4">
       <div className="grid grid-cols-2 gap-x-6 gap-y-4">
         <Skeleton active={true} loading={false}>
@@ -58,6 +74,21 @@ const ParameterForm: React.FC<ParameterFormProps> = ({ form, disabled }) => {
           </Form.Item>
         </Skeleton>
       </div>
+      <CommonTableComponent
+        selectedRowKeys={selectedKeys}
+        onRowSelect={handleRowSelect}
+        columns={ProspectLeadColumns()} data={DUMMY_PROSPECT_LEADS}
+        allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
+        onInlineEditClick={onInlineEditClick}
+        allowRowSelect={true} // Enable row selection
+      />
+      <FilterModal
+        className="edit-modal"
+        title="Editing Row #1"
+        body={
+          OpportunityItemFields()
+        }
+      />
     </div>
   );
 };

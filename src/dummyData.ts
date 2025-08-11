@@ -665,17 +665,23 @@ export const DUMMY_INPUT_MATERIAL_ATTRIBUTES_ITEMS = [
     { key: '3', srNo: 3, inputMaterial: 'Aluminum Bar', primaryAttribute: 'Bar Length', additionalAttribute1: 'Diameter', additionalAttribute2: 'Alloy Type', additionalAttribute3: 'Finish' },
 ];
 
-export const DUMMY_RFQ_ITEMS = Array.from({ length: 12 }, (_, i) => ({
-    key: `${i + 1}`,
-    srNo: i + 1,
-    rfqId: `RFQ${(i + 1).toString().padStart(3, '0')}`,
-    opportunityId: `OP_2025_${(i + 1).toString().padStart(2, '0')}`,
-    itemCode: `SR-IS0${(i + 1).toString().padStart(2, '0')}-001`,
-    deliveryScheduled: `2025-07-${(i + 1).toString().padStart(2, '0')}`, // YYYY-MM-DD format for DatePicker
-    quotationValidityDays: 90,
-    status: ['Accepted', 'Pending', 'Rejected'][i % 3],
-    requestedQuantity: 100,
-}))
+export const DUMMY_RFQ_ITEMS =
+    Array.from({ length: 3 }, (_, i) => ({
+        key: `${i + 1}`,
+        srNo: i + 1,
+        rfqId: `RFQ00${i + 1}`,
+        opportunityId: `OP-00${i + 1}`,
+        itemCode: `IC-00${i + 1}`,
+        deliveryScheduled: `25-07-2025`,
+        requestedQuantity: 100,
+        quotationValidityDays: 90,
+        quoteSubmissionDate: `09-07-2025`,
+        paymentTerms: `Net 30 days`,
+        totalCost: 50000,
+        status: `Hold`,
+        documents: ['doc1.pdf', 'doc2.pdf'],
+    }))
+
 
 // --- Department Dummy Data ---
 export const DUMMY_DEPARTMENTS = Array.from({ length: 5 }, (_, i) => ({
@@ -934,3 +940,14 @@ export const DUMMY_PARAMETERS_DATA = Array.from({ length: 17 }, (_, i) => ({
     description: i % 2 === 0 ? 'Be careful while using the instrument' : 'Check with supervisor',
     actions: '',
 }));
+
+export const DUMMY_DEPARTMENT_WITH_RAW_MATERIAL_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    department: `Department ${(i + 1)}`,
+    description: `Description for Department ${(i + 1)}`,
+    process: `Process ${(i + 1)}`,
+    rawMaterial: `Raw Material ${(i + 1)}`,
+    grade: `Grade ${(i + 1)}`,
+    frequency: `Frequency ${(i + 1)}`,
+    uom: `UOM ${(i + 1)}`
+}))

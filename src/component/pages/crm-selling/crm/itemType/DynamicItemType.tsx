@@ -28,7 +28,7 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
     const [opportunityTypeData, setOpportunityTypeData] = useState<any | null>(null);
 
     useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_CATEGORY }));
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_TYPE }));
         const fetchOpportunityType = async () => {
             setLoading(true);
             const data = DUMMY_LEAD_TYPE_ITEMS.find(type => type.key === id);

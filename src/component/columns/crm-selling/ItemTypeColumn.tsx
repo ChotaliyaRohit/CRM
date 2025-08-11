@@ -40,17 +40,9 @@ export const ItemTypeColumns = (): ColumnsType<ItemTypeDataType> => {
     };
 
     const columns: ColumnsType<ItemTypeDataType> = [
+
         {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            fixed: 'left', sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
-        },
-        {
-            title: 'Category',
+            title: 'Item Type',
             dataIndex: 'name',
             key: 'name', sorter: {
                 compare: commonSorter('itemTypeNamer'),

@@ -1,6 +1,6 @@
 // src/component/forms/rfq/RfqDetailsForm.tsx
 import React, { useState } from 'react';
-import { Form, Typography, Upload, Button, InputNumber, message } from 'antd/es'; // Import message for success/error
+import { Form, Typography, Upload, Button, Input, Radio, Select, message } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import Datepicker from '@/component/commons/commondatepicker/datepicker';
@@ -8,58 +8,39 @@ import { UploadOutlined } from '@ant-design/icons';
 import { commonOptions } from '@/utils/constant';
 
 const { Title } = Typography;
+const { TextArea } = Input;
+const { Option } = Select;
 
 interface RfqDetailsFormProps {
-    form: any; // Ant Design form instance
+    form: any;
     disabled: boolean;
 }
 
-const RfqDetailsForm: React.FC<RfqDetailsFormProps> = ({ form }) => {
-    // Initialize fileList as an empty array, or with pre-existing files if applicable
-    const [fileList, setFileList] = useState<any[]>([]); // Use any[] for the file list
-    // If importFileData is meant to store all file data, it should also be an array
-    const [importFileData, setImportFileData] = useState<any[]>([]); // Change to array if it holds multiple files
-    const [loading, setLoading] = useState(false); // This seems to relate to an external upload process, keep as is for now
+const RfqDetailsForm: React.FC<RfqDetailsFormProps> = () => {
+    const [fileList, setFileList] = useState<any[]>([]);
+    const [loading, setLoading] = useState(false);
 
     const UploadProps = {
-        // Correctly handle the fileList from the onChange event for multiple files
         onChange: ({ file, fileList: newFileListFromEvent }: any) => {
-            // newFileListFromEvent is the updated list of files managed by Ant Design Upload
             setFileList(newFileListFromEvent);
-
-            // If importFileData needs to contain the originFileObj for all files:
-            const originFiles = newFileListFromEvent.map((f: any) => f.originFileObj);
-            setImportFileData(originFiles);
-
-            // Update form field with the new fileList
-            form.setFieldsValue({ fileUpload: newFileListFromEvent });
-
-            // Optional: Handle status messages for individual files
             if (file.status === 'done') {
                 message.success(`${file.name} uploaded successfully.`);
             } else if (file.status === 'error') {
                 message.error(`${file.name} upload failed.`);
             }
         },
-        fileList: fileList, // Ensure this points to the state
-        maxCount: 5, // Remove this line to allow multiple files
-        multiple: true, // Add this prop to explicitly enable multiple file selection
+        fileList: fileList,
+        multiple: true,
         onRemove: (file: any) => {
-            // Logic to remove a file from the list
             const newFileList = fileList.filter(item => item.uid !== file.uid);
             setFileList(newFileList);
-            setImportFileData(newFileList.map((f: any) => f.originFileObj)); // Update importFileData
-            form.setFieldsValue({ fileUpload: newFileList });
             message.info(`${file.name} removed.`);
-            return true; // Allow Ant Design to remove it visually
+            return true;
         },
-        // 'action' or 'customRequest' will handle the actual upload to the server
-        // For now, using 'beforeUpload={() => false}' means files won't be sent automatically
-        // You'll need a button click or form submission to trigger the actual upload logic
     };
 
     return (
-        <div >
+        <div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 <SelectBox
                     keyField='key'
@@ -74,7 +55,7 @@ const RfqDetailsForm: React.FC<RfqDetailsFormProps> = ({ form }) => {
                 <InputBox
                     label="Customer Name"
                     name="customerName"
-                    inputPlaceholder="Enter Customer Name"
+                    inputPlaceholder="Automatically fetched after selecting opportunity ID"
                     disabled
                 />
 
@@ -145,36 +126,87 @@ const RfqDetailsForm: React.FC<RfqDetailsFormProps> = ({ form }) => {
                     autoSize={{ minRows: 3, maxRows: 5 }}
                 />
 
+                <SelectBox
+                    keyField='value'
+                    valueField='label'
+                    label="UOM"
+                    name="uom"
+                    selectOptions={commonOptions.filter(opt => ['Kg', 'Ton', 'Litre'].includes(opt.label))}
+                    selectPlaceholder="Select UOM"
+                />
+
+                <InputBox
+                    label="Cost"
+                    name="cost"
+                    inputPlaceholder=""
+                />
+
                 <InputBox
                     label="Trial Lot Cost(INR)"
                     name="trialLotCost"
                     inputPlaceholder="Enter Trial lost Cost"
-                    rules={[
-                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
-                    ]}
                 />
 
                 <InputBox
-                    label="Total Cost(INR)"
-                    name="totalCost"
-                    inputPlaceholder="Enter Total Cost"
-                    rules={[
-                        { required: true, message: 'Total Cost is required!' },
-                        { pattern: /^[0-9]*$/, message: 'Only numeric characters are allowed' },
-                    ]}
+                    label="Raw Material"
+                    name="rawMaterial"
+                    inputPlaceholder=""
+                />
+
+                <SelectBox
+                    keyField='value'
+                    valueField='label'
+                    label="Material Grade"
+                    name="materialGrade"
+                    selectOptions={commonOptions.filter(opt => ['Grade A', 'Grade B'].includes(opt.label))}
+                    selectPlaceholder="Select Material Grade"
+                />
+
+                <Form.Item name="rawMaterialSuppliedBy" label="Raw Material Supplied By">
+                    <Radio.Group>
+                        <Radio value="customer">Customer</Radio>
+                        <Radio value="ourSupplier">Our Supplier</Radio>
+                    </Radio.Group>
+                </Form.Item>
+
+                <SelectBox
+                    keyField='value'
+                    valueField='label'
+                    label="Currency"
+                    name="currency"
+                    selectOptions={commonOptions.filter(opt => ['INR', 'USD', 'EUR'].includes(opt.label))}
+                    selectPlaceholder="Select Currency"
+                />
+
+                <SelectBox
+                    keyField='value'
+                    valueField='label'
+                    label="Return Remaining Material"
+                    name="returnRemainingMaterial"
+                    selectOptions={[{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }]}
+                    selectPlaceholder="Select Yes/No"
+                />
+
+                <SelectBox
+                    keyField='value'
+                    valueField='label'
+                    label="Return Scrap Material"
+                    name="returnScrapMaterial"
+                    selectOptions={[{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }]}
+                    selectPlaceholder="Select Yes/No"
                 />
 
                 <Form.Item
-                    name="fileUpload"
-                    label="Upload Documents"
+                    name="documents"
+                    label="Documents"
                     valuePropName="fileList"
                     getValueFromEvent={(e) => e.fileList}
-                    rules={[{ required: false, message: 'Please upload at least one file!' }]} // Changed to false for flexibility
                 >
                     <Upload {...UploadProps} beforeUpload={() => false} disabled={loading}>
                         <Button icon={<UploadOutlined />} className='uploads-items'>Click to Upload</Button>
                     </Upload>
                 </Form.Item>
+
             </div>
         </div>
     );

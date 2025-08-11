@@ -102,7 +102,7 @@ export enum MODULES {
     RAW_MATERIAL_SPECIFICATION = "raw-material-specification", // Add this new module
     INPUT_MATERIAL_ATTRIBUTES = "input-material-attributes",
     INDUSTRY_TYPE = "industry",
-    ITEM_CATEGORY = "item-category",
+    ITEM_TYPE = "item-type",
     ITEM_PROPERTY = "item-property",
     RAW_MATERIAL = "raw-material",
     RFQ = "rfq",
@@ -123,6 +123,7 @@ export enum MODULES {
     SPECIFICATION_CATEGORY = 'specification-category',
     ITEM_SPECIFICATION = 'item-specification',
     REQUIREMENT_TYPE = 'requirement-type',
+    DEPARTMENT_WITH_RAW_MATERIAL = 'department-with-raw-material',
 
 }
 export enum ALL_TABS {
