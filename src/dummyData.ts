@@ -970,3 +970,35 @@ export const DUMMY_DEPARTMENT_WITH_RAW_MATERIAL_DATA = Array.from({ length: 5 },
     frequency: `Frequency ${(i + 1)}`,
     uom: `UOM ${(i + 1)}`
 }))
+
+export const DUMMY_SUPPLIER_DATA = Array.from({ length: 2 }, (_, i) => ({
+    key: `${i + 1}`,
+    supplierName: i + 1,
+    rawMaterial: `Raw Material ${(i + 1)}`,
+    materialGrade: `Material Grade ${(i + 1)}`,
+}));
+
+export const DUMMY_SUPPLIER_RAW_MATERIAL_DATA = Array.from({ length: 2 }, (_, i) => ({
+    key: `${i + 1}`,
+    rawMaterial: `Raw Material ${(i + 1)}`,
+    grade: `A`,
+    uom: `KG`,
+    rate: `${(i + 100)}`,
+}));
+
+
+const catalogItems = [
+  { productName: 'DX 60 x DX 100', variants: 'DX 60 / DX 100' },
+  { productName: 'DX 80 x DX 120', variants: 'DX 80 / DX 120' },
+  { productName: 'DX 70 x DX 110', variants: 'DX 70 / DX 110' },
+];
+
+export const DUMMY_CATALOG_DATA = Array.from({ length: 12 }, (_, i) => {
+  const item = catalogItems[i % catalogItems.length];
+  return {
+    key: `${i + 1}`,
+    productName: item.productName,
+    variants: item.variants,
+    image: '', // Placeholder or actual image URL
+  };
+});

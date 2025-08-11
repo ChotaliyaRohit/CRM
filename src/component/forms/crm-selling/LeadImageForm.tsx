@@ -108,7 +108,7 @@ const handleDelete = (key: React.Key) => {
         allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
         allowRowSelect={true}
         onDelete={handleDelete}
-        
+        deleteOnly={true}
       />
     </>
   );

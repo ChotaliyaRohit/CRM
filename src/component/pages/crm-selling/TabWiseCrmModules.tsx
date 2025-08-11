@@ -15,7 +15,7 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA, DUMMY_JOB_DATA, DUMMY_OPPORTUNITY_PRODUCT_DATA } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA, DUMMY_JOB_DATA, DUMMY_OPPORTUNITY_PRODUCT_DATA,DUMMY_SUPPLIER_RAW_MATERIAL_DATA } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
 import { Button, Form, message, Tabs } from "antd/es";
@@ -75,12 +75,20 @@ import { OpportunityProductDetailsColumns } from "@/component/columns/crm-sellin
 import { OpportunityJobDetailsColumns } from "@/component/columns/crm-selling/OpportunityJobDetailsColumns";
 import ProductListItemFields from "@/component/forms/crm-selling/ProductListItemFields";
 import OpportunityProductListItemFields from "@/component/forms/crm-selling/OpportunityProductListItemFields";
+import SupplierForm from "@/component/forms/crm-selling/SupplierForm";
+import SupplierContactForm from "@/component/forms/crm-selling/SupplierContactForm";
+import { RawMaterialColumns } from "@/component/columns/crm-selling/SupplierRawMaterialColumns";
+import ProductInformation from "@/component/forms/crm-selling/ProductInformation";
+import ProductFeatures from "@/component/forms/crm-selling/ProductFeatures";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [activeTabKey, setActiveTabKey] = useState<string>(defaultKey);
     const [leadForm] = Form.useForm();
+    const [supplierForm] = Form.useForm();
+    const [catalogForm] = Form.useForm();
     const [leadContactForm] = Form.useForm();
+    const [supplierContactForm] = Form.useForm();
     const [opportunityDetailsForm] = Form.useForm();
     const [opportunityContactForm] = Form.useForm();
        const [OpportunityImageForm] = Form.useForm();
@@ -166,6 +174,10 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
 
     const formInstancesMap: { [key: string]: any } = {
         "lead-details": leadForm,
+        "supplier-details": supplierForm,
+        "supplier-contacts": supplierContactForm,
+        "catalog-product-details": catalogForm,
+        "catalog-product-key-features": catalogForm,
         "lead-contacts": leadContactForm,
         "lead-image": leadContactForm,
         "opportunity-image": OpportunityImageForm,
@@ -225,6 +237,16 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
             { key: "lead-product-list", tab: "Product List", hasForm: false, data:DUMMY_PRODUCT_DATA, columns: ProductDetailsColumns() },
             { key: "lead-job-list", tab: "Job Work List", hasForm: false, data:DUMMY_JOB_DATA, columns: JobDetailsColumns() },
             ],
+
+        [MODULES.SUPPLIER]: [
+            { key: "supplier-details", tab: "Details", hasForm: true, component: SupplierForm },
+            { key: "supplier-contacts", tab: "Address and Contact", hasForm: true, component: SupplierContactForm },
+            { key: "supplier-raw-material-list", tab: "Raw Material", hasForm: false, data:DUMMY_SUPPLIER_RAW_MATERIAL_DATA, columns:RawMaterialColumns() },
+        ],
+        [MODULES.CATALOG]: [
+            { key: "catalog-product-details", tab: "Product Information", hasForm: true, component: ProductInformation },
+            { key: "catalog-product-key-features", tab: "Key Features", hasForm: true, component: ProductFeatures },
+        ],
         [MODULES.STOCKITEM]: [
             { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
             { key: "item-image-details", tab: "Images", hasForm: true, component: ImageDetails },

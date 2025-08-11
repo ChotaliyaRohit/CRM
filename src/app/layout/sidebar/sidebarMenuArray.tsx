@@ -421,7 +421,61 @@ const sidebarMenuArray = [
             //     "formLink": "/contract-template",
             //     "formOrder": 2
             // },
-
+            {
+                "formGroupId": 1,
+                "formId": 30,
+                "formName": "ContractTemplate",
+                "displayName": "Contract Template",
+                "formLink": "/contract-template",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 31,
+                "formName": "stockItem",
+                "displayName": "Stock Item",
+                "formLink": "/stock-item",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 40,
+                "formName": "specificationCategory",
+                "displayName": "Specification Category",
+                "formLink": "/specification-category",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 41,
+                "formName": "itemSpecification",
+                "displayName": "Item Specification",
+                "formLink": "/item-specification",
+            },
+            {
+                "formGroupId": 1,
+                "formId": 42,
+                "formName": "requirementType",
+                "displayName": "Requirement Type",
+                "formLink": "/requirement-type",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 43,
+                "formName": "supplier",
+                "displayName": "Supplier",
+                "formLink": "/supplier",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 44,
+                "formName": "catalog",
+                "displayName": "catalog",
+                "formLink": "/catalog",
+                "formOrder": 2
+            },
 
             // {
             //     "formGroupId": 1,
