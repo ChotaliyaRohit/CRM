@@ -119,7 +119,7 @@ export enum MODULES {
     CATEGORY = "category",
     DISCOUNT = 'discount',
     PRICING = 'pricing',
-    STOCKITEM = 'stock-item',
+    STOCKITEM = 'item',
     SPECIFICATION_CATEGORY = 'specification-category',
     ITEM_SPECIFICATION = 'item-specification',
     REQUIREMENT_TYPE = 'requirement-type',

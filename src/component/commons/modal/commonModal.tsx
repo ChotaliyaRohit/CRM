@@ -52,7 +52,7 @@ const CommonModal: FC<CommonModalProps> = ({ onFinish, body, className, title, m
                 <div className="flex gap-4 mt-5 justify-between">
 
                     <div className="flex items-center border-t pt-4 ">
-                        <Link href={'/stock-item/edit-full-form'}>
+                        <Link href={'/item/edit-full-form'}>
                             <Button className="btn-outline">Edit Full Form</Button>
                         </Link>
 

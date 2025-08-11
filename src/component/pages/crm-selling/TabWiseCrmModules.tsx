@@ -63,6 +63,8 @@ import { PropertyColumns } from "@/component/columns/crm-selling/PropertyItemCol
 import SaleItemForm from "@/component/forms/crm-selling/stock-item/SaleItemDetailsForm";
 import SaleItemDetailsForm from "@/component/forms/crm-selling/stock-item/SaleItemDetailsForm";
 import WarehouseDetailsForm from "@/component/forms/crm-selling/stock-item/WarehouseDetails";
+import CostingDetailsForm from "@/component/forms/crm-selling/stock-item/CostingDetailsForm";
+
 import { CustomerSpecificationColumns } from "@/component/columns/crm-selling/CustomerSpeciifcationColumns";
 import PricingForm from "@/component/forms/crm-selling/PricingDetailsForm";
 import { CustomerTypePricingColumns } from "@/component/columns/crm-selling/CustomerTypePricingColumns";
@@ -169,6 +171,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [itemImageForm] = Form.useForm();
     const [salesItemForm] = Form.useForm();
     const [itemWarehouseForm] = Form.useForm();
+    const [itemCostingForm] = Form.useForm();
+
     const dispatch = useDispatch(); // Ensure useDispatch is defined here
    
 
@@ -227,6 +231,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "item-image-details": itemImageForm,   // NEW
         "sales-item-details": salesItemForm,   // NEW
         "warehouse-details": itemWarehouseForm,   // NEW
+        "costing-details": itemCostingForm,   // NEW
+
     }
     console.log("requirementTypes", requirementType);
     const salesTypeTabs: any = {
@@ -250,9 +256,10 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         [MODULES.STOCKITEM]: [
             { key: "item-details", tab: "Details", hasForm: true, component: ItemMasterForm },
             { key: "item-image-details", tab: "Images", hasForm: true, component: ImageDetails },
-            { key: "properties-items", tab: "Properties", hasForm: false, data: DUMMY_PROPERTY_DATA, columns: PropertyColumns() },
+            // { key: "properties-items", tab: "Specification", hasForm: false, data: DUMMY_PROPERTY_DATA, columns: PropertyColumns() },
             { key: "sales-item-details", tab: "Sales Price", hasForm: true, component: SaleItemDetailsForm },
             { key: "warehouse-details", tab: "Warehouse", hasForm: true, component: WarehouseDetailsForm },
+            { key: "costing-details", tab: "Costing", hasForm: true, component: CostingDetailsForm },
         ],
         [MODULES.OPPORTUNITY]: [
             { key: "opportunity-details", tab: "Details", hasForm: true, component: OpportunityForm },

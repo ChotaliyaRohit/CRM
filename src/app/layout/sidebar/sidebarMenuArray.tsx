@@ -273,14 +273,14 @@ const sidebarMenuArray = [
                 "formLink": "/discount",
                 "formOrder": 8
             },
-            // {
-            //     "formGroupId": 1,
-            //     "formId": 36, // Use a new unique ID
-            //     "formName": "attributeListing",
-            //     "displayName": "Pricing ",
-            //     "formLink": "/pricing",
-            //     "formOrder": 8
-            // },
+            {
+                "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "attributeListing",
+                "displayName": "Pricing ",
+                "formLink": "/pricing",
+                "formOrder": 8
+            },
 
             // {
             //     "formGroupId": 0,
@@ -290,7 +290,7 @@ const sidebarMenuArray = [
             //     "formLink": "/sales-order",
             //     "formOrder": 2
             // },
-            
+
             //   {
             //     "formGroupId": 0,
             //     "formId": 30,
