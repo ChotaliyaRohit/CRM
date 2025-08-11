@@ -146,6 +146,8 @@ interface TableComponentProps<T> {
   allowRowSelect?: boolean; // NEW PROP: To enable row selection
   onRowSelect?: (selectedRowKeys: React.Key[], selectedRows: T[]) => void; // NEW PROP: Callback for row selection
   selectedRowKeys?: React.Key[]; // NEW PROP: Controlled selected row keys (optional)
+  onDelete?: (key: React.Key) => void; // NEW PROP: Callback for delete action
+  deleteOnly?: boolean; // NEW PROP: If true, only delete action is allowed
 }
 
 const TableComponent = <T extends { key: React.Key }>({
@@ -164,6 +166,8 @@ const TableComponent = <T extends { key: React.Key }>({
   allowRowSelect = false, // Default to false
   onRowSelect,
   selectedRowKeys: controlledSelectedRowKeys, // For controlled usage
+  onDelete = () => {}, 
+  deleteOnly = false, // Default to false
 }: TableComponentProps<T>) => {
   const dispatch = useDispatch()
   const [form] = Form.useForm();
@@ -306,7 +310,7 @@ const TableComponent = <T extends { key: React.Key }>({
             //   onClick={() => edit(record)}
             // />
             <div className="action-icon flex items-center">
-              <Button
+             {!deleteOnly &&(<> <Button
                 onClick={() => edit(record)}
                 title='Edit'
                 disabled={editingKey !== ''}
@@ -317,9 +321,10 @@ const TableComponent = <T extends { key: React.Key }>({
                 title='View'
               >
                 {vieweyeIcon}
-              </Button>
+              </Button> </>)}
               <Button
                 title='Delete'
+                onClick={() => onDelete(record.key)}
               >
                 {deleteIcon}
               </Button>

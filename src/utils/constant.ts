@@ -514,6 +514,12 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'ID', value: 'id' },
     { label: 'Requirement Type', value: 'requirementType' },
   ],
+  [MODULES.SUPPLIER]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Supplier Name', value: 'supplierName' },
+    { label: 'Raw Material', value: 'rawMaterial' },
+    { label: 'Material Grade', value: 'materialGrade' },
+  ],
 };
 
 const uomData = [

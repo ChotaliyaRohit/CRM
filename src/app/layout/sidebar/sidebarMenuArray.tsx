@@ -210,10 +210,50 @@ const sidebarMenuArray = [
             },
             {
                 "formGroupId": 1,
+                "formId": 36, // Use a new unique ID
+                "formName": "parameterListing",
+                "displayName": "Parameter Master",
+                "formLink": "/parameter",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
+                "formId": 37, // Use a new unique ID
+                "formName": "instrumentListing",
+                "displayName": "Instrument Master",
+                "formLink": "/instrument",
+                "formOrder": 7
+            }, {
+                "formGroupId": 1,
+                "formId": 37, // Use a new unique ID
+                "formName": "departmentWithRawMaterial",
+                "displayName": "Department With Raw Material",
+                "formLink": "/department-with-raw-material",
+                "formOrder": 7
+            },
+            {
+                "formGroupId": 1,
                 "formId": 31,
                 "formName": "stockItem",
                 "displayName": "Item Master",
-                "formLink": "/item",
+                "formLink": "/stock-item",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 1,
+                "formId": 38, // Use a new unique ID
+                "formName": "processRecipe",
+                "displayName": "Process Recipe",
+                "formLink": "/process-recipe",
+                "formOrder": 7
+
+            },
+            {
+                "formGroupId": 1,
+                "formId": 44,
+                "formName": "catalog",
+                "displayName": "Catalog",
+                "formLink": "/catalog",
                 "formOrder": 2
             },
             {
@@ -242,56 +282,14 @@ const sidebarMenuArray = [
                 "formOrder": 8
             },
 
-            {
-                "formGroupId": 0,
-                "formId": 30,
-                "formName": "salesOrder",
-                "displayName": "Sales Order",
-                "formLink": "/sales-order",
-                "formOrder": 2
-            },
-            {
-                "formGroupId": 1,
-                "formId": 36, // Use a new unique ID
-                "formName": "parameterListing",
-                "displayName": "Parameter Master",
-                "formLink": "/parameter",
-                "formOrder": 7
-            },
-            {
-                "formGroupId": 1,
-                "formId": 37, // Use a new unique ID
-                "formName": "instrumentListing",
-                "displayName": "Instrument Master",
-                "formLink": "/instrument",
-                "formOrder": 7
-            }, {
-                "formGroupId": 1,
-                "formId": 37, // Use a new unique ID
-                "formName": "departmentWithRawMaterial",
-                "displayName": "Department With Raw Material",
-                "formLink": "/department-with-raw-material",
-                "formOrder": 7
-            },
-            {
-                "formGroupId": 1,
-                "formId": 38, // Use a new unique ID
-                "formName": "processRecipe",
-                "displayName": "Process Recipe",
-                "formLink": "/process-recipe",
-                "formOrder": 7
-
-            },
-            {
-                "formGroupId": 1,
-                "formId": 42,
-                "formName": "requirementType",
-                "displayName": "Requirement Type",
-                "formLink": "/requirement-type",
-                "formOrder": 2
-            },
-
-
+            // {
+            //     "formGroupId": 0,
+            //     "formId": 30,
+            //     "formName": "salesOrder",
+            //     "displayName": "Sales Order",
+            //     "formLink": "/sales-order",
+            //     "formOrder": 2
+            // },
 
             //   {
             //     "formGroupId": 0,
@@ -420,6 +418,37 @@ const sidebarMenuArray = [
             //     "displayName": "Contract Template",
             //     "formLink": "/contract-template",
             //     "formOrder": 2
+            // },
+            // {
+            //     "formGroupId": 1,
+            //     "formId": 30,
+            //     "formName": "ContractTemplate",
+            //     "displayName": "Contract Template",
+            //     "formLink": "/contract-template",
+            //     "formOrder": 2
+            // },
+            // {
+            //     "formGroupId": 1,
+            //     "formId": 31,
+            //     "formName": "stockItem",
+            //     "displayName": "Stock Item",
+            //     "formLink": "/stock-item",
+            //     "formOrder": 2
+            // },
+            // {
+            //     "formGroupId": 1,
+            //     "formId": 40,
+            //     "formName": "specificationCategory",
+            //     "displayName": "Specification Category",
+            //     "formLink": "/specification-category",
+            //     "formOrder": 2
+            // },
+            // {
+            //     "formGroupId": 1,
+            //     "formId": 41,
+            //     "formName": "itemSpecification",
+            //     "displayName": "Item Specification",
+            //     "formLink": "/item-specification",
             // },
 
 

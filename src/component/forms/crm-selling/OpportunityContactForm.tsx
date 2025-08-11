@@ -53,11 +53,12 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                             </div>
                             <div className="grid grid-cols-3 gap-4 mt-4">
                                 <Skeleton active={true} loading={false}>
+                                 
                                     <InputBox
                                         required
-                                        label="Job Title"
+                                        label="Contact Name"
                                         name="primaryContact_jobTitle"
-                                        inputPlaceholder="Job Title"
+                                        inputPlaceholder="Contact Name"
                                         validateAsString={true}
                                         max={100}
                                     />
@@ -76,6 +77,14 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                                         AllowFloatValue={false} // Assuming WhatsApp is an integer number
                                         max={15} // Standard mobile number length
                                     />
+                                       <InputBox
+                                        required
+                                        label="Job Title"
+                                        name="primaryContact_jobTitle"
+                                        inputPlaceholder="Job Title"
+                                        validateAsString={true}
+                                        max={100}
+                                    />
                                     <InputBox
                                         label="Contact Mobile"
                                         name="primaryContact_mobile"
@@ -93,10 +102,17 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                                         AllowFloatValue={false}
                                         max={15}
                                     />
-                                    <InputBox
+                                    {/* <InputBox
                                         label="Opportunity Owner"
                                         name="primaryContact_opportunityOwner"
                                         inputPlaceholder="Opportunity Owner"
+                                        validateAsString={true}
+                                        max={100}
+                                    /> */}
+                                    <InputBox
+                                        label="Reached Out Date"
+                                        name="primaryContact_reachedOutDate"
+                                        inputPlaceholder="23/07/2025"
                                         validateAsString={true}
                                         max={100}
                                     />
@@ -140,7 +156,7 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                 </>
             )}
         </Form.List>
-        <h2 className='form-title' >Address Details</h2>
+        {/* <h2 className='form-title' >Address Details</h2>
         <Form.List
             name="addresses"
             initialValue={[{ // Ensure at least one address form is present initially
@@ -150,7 +166,7 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
             {(fields, { add, remove }) => (
                 <>
                     {fields.map((field, index) => (
-                        <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> {/* Added card styling */}
+                        <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> 
                             <div className="dlt-icon" style={{ position: 'absolute', top: 10, right: 10 }}>
                                 {
                                     fields?.length > 1 && <Button
@@ -206,7 +222,7 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                                 </Skeleton>
                             </div>
 
-                            {/* Primary Checkbox for Address */}
+                            
                             <Form.Item
                                 name={[field.name, 'isPrimary']} // Correctly points to the field's isPrimary
                                 fieldKey={[field.fieldKey, 'isPrimary']} // Correct fieldKey
@@ -233,7 +249,7 @@ const OpportunityContactForm = ({ form, activePanels, onPanelChange }: any) => {
                     </Form.Item>
                 </>
             )}
-        </Form.List>
+        </Form.List> */}
     </>
     )
 }

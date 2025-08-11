@@ -1,13 +1,13 @@
 
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
-import { opportunityTypeOptions, salesStageOptions, sourceOptions, statusOptions, industryOptions, marketSegmentOptions, commonOptions, currencyOptions, languageOptions, genderOptions, MOBILE_NUMBER_MAX_LENGTH, MOBILE_NUMBER_MIN_LENGTH, salutationOptions, ruleForNumber, ADD_CONTACT_MAX_LENGTH, ADD_ADDRESS_MAX_LENGTH } from '@/utils/constant';
+import { opportunityTypeOptions, salesStageOptions, sourceOptions, statusOptions, industryOptions, marketSegmentOptions, commonOptions, currencyOptions, languageOptions, genderOptions, MOBILE_NUMBER_MAX_LENGTH, MOBILE_NUMBER_MIN_LENGTH, salutationOptions, ruleForNumber, ADD_CONTACT_MAX_LENGTH, ADD_ADDRESS_MAX_LENGTH, requirementTypeOptions, assignToOptions } from '@/utils/constant';
 import { dltIcon } from '@/utils/icons/icons';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Skeleton } from 'antd/es';
 import React from 'react';
 
-const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
+const OpportunityForm: React.FC<any> = ({ form, disabled,requirementType,setRequirementType }: any) => {
     const handlePrimaryContactChange = (changedIndex: number) => {
         const currentContacts = form.getFieldValue('contacts');
         const updatedContacts = currentContacts.map((contact: any, index: number) => ({
@@ -61,6 +61,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                         validateAsString={true}
                         max={100}
                     />
+
                     <SelectBox disabled={disabled}
                         label="Source"
                         name="source"
@@ -105,12 +106,54 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                         selectPlaceholder="Status"
                         required
                     />
+
+            <InputBox
+              label="Description"
+              name="description"
+              inputPlaceholder="CRM-LEAD-YYYY"
+              validateAsNumber={false}
+              validateAsString={false}
+              max={50}
+              disabled={false}
+            />
+
+             <SelectBox
+            disabled={disabled}
+            label="Requirement Type"
+            name="requirementType"
+            keyField="value"
+            valueField="label"
+            selectOptions={requirementTypeOptions}
+            selectPlaceholder="Select Requirement Type"
+            mode="multiple"
+            selectDefaultValue={requirementType}
+            handleMultiSelectChange={(value: any) => {
+            setRequirementType(value)}}
+            />
+            <SelectBox
+              disabled={disabled}
+              label="Assign To"
+              name="assignTo"
+              keyField="value"
+              valueField="label"
+              selectOptions={assignToOptions}
+              selectPlaceholder="Select Assign To"
+            />
+
+            <InputBox
+              label="Tentative Cost"
+              name="tentativeCost"
+              validateAsNumber={false}
+              validateAsString={false}
+              max={50}
+              disabled={false}
+            />
                     {/* Placeholder for the 10th grid cell if needed, or remove if not strict 3x3 */}
                     <div></div>
                     <div></div>
                 </Skeleton>
             </div>
-            <h2 className='form-title'>Contact Information</h2>
+            {/* <h2 className='form-title'>Contact Information</h2>
 
             <Form.List
                 name="contacts"
@@ -122,7 +165,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                 {(fields, { add, remove }) => (
                     <>
                         {fields.map((field, index) => (
-                            <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> {/* Added card styling */}
+                            <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative">
                                 <div className="dlt-icon" style={{ position: 'absolute', top: 10, right: 10 }}>
                                     {
                                         fields?.length > 1 && <Button
@@ -265,7 +308,6 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                                         />
                                     </Skeleton>
                                 </div>
-                                {/* Primary Checkbox for Contact */}
                                 <Form.Item
                                     name={[field.name, 'isPrimary']} // Correctly points to the field's isPrimary
                                     fieldKey={[field.fieldKey, 'isPrimary']} // Correct fieldKey
@@ -295,15 +337,15 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                         </Form.Item>}
                     </>
                 )}
-            </Form.List>
+            </Form.List> */}
             {/* Organization Section (from image_ead3f3.png and image_f6b5e1.png) */}
-            <h2 className='form-title' >Organization</h2>
+            <h2 className='form-title' >Customer Details</h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox disabled={disabled}
-                        label="Organization Name"
-                        name="organizationName"
-                        inputPlaceholder="Organization Name"
+                        label="Customer Name"
+                        name="customerName"
+                        inputPlaceholder="Customer Name"
                         validateAsString={true}
                         max={50}
                     />
@@ -366,7 +408,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
 
                 </Skeleton>
             </div>
-            <h2 className='form-title' >Address Details</h2>
+            {/* <h2 className='form-title' >Address Details</h2>
             <Form.List
                 name="addresses"
                 initialValue={[{ // Ensure at least one address form is present initially
@@ -376,7 +418,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                 {(fields, { add, remove }) => (
                     <>
                         {fields.map((field, index) => (
-                            <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> {/* Added card styling */}
+                            <div key={field.key} className="p-4 border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> 
                                 <div className="dlt-icon" style={{ position: 'absolute', top: 10, right: 10 }}>
                                     {fields?.length > 1 && (
                                         <Button
@@ -436,7 +478,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                                         />
                                     </Skeleton>
                                 </div>
-                                {/* Primary Checkbox for Address */}
+                               
                                 <Form.Item
                                     name={[field.name, 'isPrimary']}
                                     fieldKey={[field.fieldKey, 'isPrimary']}
@@ -466,7 +508,7 @@ const OpportunityForm: React.FC<any> = ({ form, disabled }: any) => {
                         </Form.Item>}
                     </>
                 )}
-            </Form.List>
+            </Form.List> */}
             {/* Opportunity Value Section (from image_ead3f3.png) */}
             <h2 className='form-title' >Opportunity Value</h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4">

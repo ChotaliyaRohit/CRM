@@ -124,6 +124,9 @@ export enum MODULES {
     ITEM_SPECIFICATION = 'item-specification',
     REQUIREMENT_TYPE = 'requirement-type',
     DEPARTMENT_WITH_RAW_MATERIAL = 'department-with-raw-material',
+    SUPPLIER = 'supplier',
+    SUPPLIER_DETAILS = "supplier-details",
+    CATALOG = "catalog",
 
 }
 export enum ALL_TABS {
