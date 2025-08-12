@@ -81,7 +81,7 @@ const CommonForm: React.FC<ModalProps> = ({
     }
     setTimeout(() => {
 
-      dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }))
+      // dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }))
 
     }, 100); // Adjust the delay time (1000ms = 1 second)
 

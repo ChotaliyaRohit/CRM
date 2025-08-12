@@ -3,23 +3,31 @@ import React from 'react';
 import { Button, Flex, Modal } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { closeIcon, cnfrmIcon, dltIcon, saveIcon } from '@/utils/icons/icons';
+import { closeIcon, cnfrmIcon, saveIcon } from '@/utils/icons/icons';
 
-import useFetchData from '@/utils/api/customFetchData';
 import { addCloseModal } from '@/redux/features/reduxData';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
 
 const DeleteModal = ({ id, deleteUrl }: any) => {
     const modals = useSelector((state: any) => state.modals);
-    const { deleteItem } = useFetchData();
     const { deleteModalId } = useSelector((state: any) => state.reduxData);
+    const { deleteItem } = useCrudOperations(deleteUrl);
 
     const dispatch = useDispatch();
 
     const handleCancel = () => {
         dispatch(addCloseModal('deleteModal'));
     };
+    console.log(deleteModalId, deleteUrl, 'deleteModalId');
     const handleSave = async () => {
-        await deleteItem(deleteModalId, deleteUrl);
+        try {
+            return
+            let response = await deleteItem(deleteModalId);
+            console.log(response, 'response');
+        } catch (error) {
+            console.error('Error saving data:', error);
+
+        }
     };
 
     return (
@@ -50,7 +58,7 @@ const DeleteModal = ({ id, deleteUrl }: any) => {
                         icon={saveIcon}
                         type="primary"
                         className="btn-main"
-                        onClick={() => handleSave(id)}
+                        onClick={() => handleSave()}
                     >
                         Yes
                     </Button>

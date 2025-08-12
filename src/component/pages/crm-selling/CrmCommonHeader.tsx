@@ -19,7 +19,7 @@ import FollowUpForm from '@/component/forms/crm-selling/FollowUpFormFilds'
 import { addOpenModal } from '@/redux/features/reduxData'
 import CommonModal from '@/component/commons/modal/commonModal'
 
-const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRoute = false,fromModule }: any) => {
+const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRoute = false, fromModule, deleteUrl = null }: any) => {
     const { currentModule, deleteModalId } = useSelector((state: any) => state.reduxData)
     const router = useRouter()
     const dispatch = useDispatch();
@@ -31,132 +31,132 @@ const CrmCommonHeader = ({ isMajorModal, handleAddForm, breadCrum, isDynamicRout
 
     return (
         <>
-        <Flex wrap className='gap-4 items-center justify-between common-header mb-6 p-4 rounded-[1rem] shadow-md bg-white'>
-            <BreadcrumbMain breadCum={breadCrum} />
-               {fromModule === MODULES.LEAD && <Button onClick={()=> dispatch(addOpenModal('commanModal'))}>Follow Up</Button>}
+            <Flex wrap className='gap-4 items-center justify-between common-header mb-6 p-4 rounded-[1rem] shadow-md bg-white'>
+                <BreadcrumbMain breadCum={breadCrum} />
+                {fromModule === MODULES.LEAD && <Button onClick={() => dispatch(addOpenModal('commanModal'))}>Follow Up</Button>}
 
-            {!isDynamicRoute && (
-                <div className="top-filter flex gap-3">
-                    <div className="flex gap-3">
-                        <div className="deadline-search-select">
-                            <Input
-                                placeholder="Search..."
-                                value=""
-                                className="tabup-search"
-                            />
+                {!isDynamicRoute && (
+                    <div className="top-filter flex gap-3">
+                        <div className="flex gap-3">
+                            <div className="deadline-search-select">
+                                <Input
+                                    placeholder="Search..."
+                                    value=""
+                                    className="tabup-search"
+                                />
+                            </div>
+                            <ListViewDropdown />
+                            <Button className="btn-outline" icon={<ReloadOutlined />} />
+                            <MoreOptionsDropdown />
+                            <Button
+                                icon={<MenuOutlined />}
+                                className="btn-outline"
+                                onClick={showDrawer}
+                            >
+                                Filters
+                            </Button>
                         </div>
-                        <ListViewDropdown />
-                        <Button className="btn-outline" icon={<ReloadOutlined />} />
-                        <MoreOptionsDropdown />
-                        <Button
-                            icon={<MenuOutlined />}
-                            className="btn-outline"
-                            onClick={showDrawer}
-                        >
-                            Filters
-                        </Button>
+
+                        {isMajorModal ? (
+                            <Button
+                                type="primary"
+                                icon={<PlusOutlined />}
+                                className="btn-main"
+                                onClick={handleAddForm}
+                            >
+                                Add {formatModuleName(currentModule)}
+                            </Button>
+                        ) : (
+                            <Button
+                                onClick={() => {
+                                    router.push(`/${currentModule?.toLowerCase()}/add/`)
+                                }}
+                                type="primary"
+                                icon={<PlusOutlined />}
+                                className="btn-blue-gredient"
+                            >
+                                Add  {formatModuleName(currentModule)}
+                            </Button>
+                        )}
                     </div>
+                )}
 
-                    {isMajorModal ? (
-                        <Button
-                            type="primary"
-                            icon={<PlusOutlined />}
-                            className="btn-main"
-                            onClick={handleAddForm}
-                        >
-                            Add {formatModuleName(currentModule)}
-                        </Button>
-                    ) : (
-                        <Button
-                            onClick={() => {
-                                router.push(`/${currentModule?.toLowerCase()}/add/`)
-                            }}
-                            type="primary"
-                            icon={<PlusOutlined />}
-                            className="btn-blue-gredient"
-                        >
-                            Add  {formatModuleName(currentModule)}
-                        </Button>
-                    )}
-                </div>
-            )}
+                {deleteModalId && deleteUrl && (
+                    <DeleteModal deleteUrl={deleteUrl} />
+                )}
 
-            {deleteModalId && (
-                <DeleteModal deleteUrl={service?.API_URL?.unitList?.listing} />
-            )}
+                <Drawer
+                    title="Advanced Filters"
+                    placement="right"
+                    className='custom-drawer filter-drawer'
+                    onClose={closeDrawer}
+                    open={isDrawerOpen}
+                    width={400}
+                >
 
-            <Drawer
-                title="Advanced Filters"
-                placement="right"
-                className='custom-drawer filter-drawer'
-                onClose={closeDrawer}
-                open={isDrawerOpen}
-                width={400}
-            >
+                    <div className='grid grid-cols-1 gap-2'>
+                        <Skeleton active={true} loading={false}>
+                            <div className='icon-selector mb-3'>
+                                <SelectBox
+                                    labelIcon={UserIcon}
+                                    label="Assigned To"
+                                    name="leadOwner"
+                                    keyField="value"
+                                    valueField="label"
+                                    required={false}
+                                    selectOptions={[
+                                        { value: 'Height', label: 'height' },
+                                        { value: 'Weight', label: 'weight' },
+                                    ]}
+                                    selectPlaceholder="Select Assigned"
+                                />
+                            </div>
 
-                <div className='grid grid-cols-1 gap-2'>
-                    <Skeleton active={true} loading={false}>
-                        <div className='icon-selector mb-3'>
-                            <SelectBox
-                                labelIcon={UserIcon}
-                                label="Assigned To"
-                                name="leadOwner"
-                                keyField="value"
-                                valueField="label"
-                                required={false}
-                                selectOptions={[
-                                    { value: 'Height', label: 'height' },
-                                    { value: 'Weight', label: 'weight' },
-                                ]}
-                                selectPlaceholder="Select Assigned"
-                            />
-                        </div>
+                            <div className='icon-selector mb-1'>
+                                <SelectBox
+                                    labelIcon={CreatorIcon}
+                                    label="Created By"
+                                    name="leadOwner"
+                                    keyField="value"
+                                    valueField="label"
+                                    required={false}
+                                    selectOptions={[
+                                        { value: 'Height', label: 'height' },
+                                        { value: 'Weight', label: 'weight' },
+                                    ]}
+                                    selectPlaceholder="Select Creator"
+                                />
+                            </div>
 
-                        <div className='icon-selector mb-1'>
-                            <SelectBox
-                                labelIcon={CreatorIcon}
-                                label="Created By"
-                                name="leadOwner"
-                                keyField="value"
-                                valueField="label"
-                                required={false}
-                                selectOptions={[
-                                    { value: 'Height', label: 'height' },
-                                    { value: 'Weight', label: 'weight' },
-                                ]}
-                                selectPlaceholder="Select Creator"
-                            />
-                        </div>
+                            <Divider></Divider>
 
-                        <Divider></Divider>
-
-                        <div className='icon-selector'>
-                            <SelectBox
-                                labelIcon={TagIcon}
-                                label="Tags"
-                                name="leadOwner"
-                                keyField="value"
-                                valueField="label"
-                                mode={true}
-                                required={false}
-                                selectOptions={[
-                                    { value: 'Height', label: 'height' },
-                                    { value: 'Weight', label: 'weight' },
-                                ]}
-                                selectPlaceholder="Select Tags"
-                            />
-                        </div>
-                    </Skeleton>
-                </div>
-            </Drawer>
-        </Flex>
-        <CommonModal
+                            <div className='icon-selector'>
+                                <SelectBox
+                                    labelIcon={TagIcon}
+                                    label="Tags"
+                                    name="leadOwner"
+                                    keyField="value"
+                                    valueField="label"
+                                    mode={true}
+                                    required={false}
+                                    selectOptions={[
+                                        { value: 'Height', label: 'height' },
+                                        { value: 'Weight', label: 'weight' },
+                                    ]}
+                                    selectPlaceholder="Select Tags"
+                                />
+                            </div>
+                        </Skeleton>
+                    </div>
+                </Drawer>
+            </Flex>
+            <CommonModal
                 className="edit-modal"
                 title="Follow Up"
                 body={
-                     FollowUpForm()
+                    FollowUpForm()
                 }
-                onFinish={()=>{}}
+                onFinish={() => { }}
             />
         </>
     )

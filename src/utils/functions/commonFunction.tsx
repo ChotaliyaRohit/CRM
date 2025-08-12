@@ -707,3 +707,27 @@ export const validatePhoneNumber = (value: string) => {
   }
   return Promise.resolve();
 };
+export const extractAndShowErrors = (error: any, defaultMsg: string) => {
+  const errorData = error?.response?.data;
+
+  // Handle `apiErrorData` like { "fieldName": ["error 1", "error 2"] }
+  if (errorData?.apiErrorData && typeof errorData.apiErrorData === 'object') {
+    const allMessages = Object.values(errorData.apiErrorData)
+      .flat()
+      .filter((msg) => typeof msg === 'string');
+
+    if (allMessages.length > 0) {
+      allMessages.forEach((msg: string) => message.error(msg));
+      return;
+    }
+  }
+
+  // If there's a generic message
+  if (errorData?.apiMessage) {
+    message.error(errorData.apiMessage);
+    return;
+  }
+
+  // Fallback
+  message.error(defaultMsg);
+};

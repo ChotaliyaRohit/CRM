@@ -166,7 +166,7 @@ const TableComponent = <T extends { key: React.Key }>({
   allowRowSelect = false, // Default to false
   onRowSelect,
   selectedRowKeys: controlledSelectedRowKeys, // For controlled usage
-  onDelete = () => {}, 
+  onDelete = () => { },
   deleteOnly = false, // Default to false
 }: TableComponentProps<T>) => {
   const dispatch = useDispatch()
@@ -265,9 +265,9 @@ const TableComponent = <T extends { key: React.Key }>({
         key: 'index',
         width: 80,
         render: (text: any, record: any, index: any) =>
-          pathname?.includes('machine-shop-planning') || pathname?.includes('scheduling-play-ground')
-            ? currentPage * pageSize - pageSize + index + 1
-            : (commonPagination?.pageIndex - 1) * commonPagination?.pageSize + index + 1,
+          // pathname?.includes('machine-shop-planning') || pathname?.includes('scheduling-play-ground')?
+          currentPage * pageSize - pageSize + index + 1
+        // : (commonPagination?.pageIndex - 1) * commonPagination?.pageSize + index + 1,
       },
       ...columns?.map((col: any) => {
         if ((col as any).editable) {
@@ -310,18 +310,18 @@ const TableComponent = <T extends { key: React.Key }>({
             //   onClick={() => edit(record)}
             // />
             <div className="action-icon flex items-center">
-             {!deleteOnly &&(<> <Button
+              {!deleteOnly && (<> <Button
                 onClick={() => edit(record)}
                 title='Edit'
                 disabled={editingKey !== ''}
               >
                 {editIcon}
               </Button>
-              <Button
-                title='View'
-              >
-                {vieweyeIcon}
-              </Button> </>)}
+                <Button
+                  title='View'
+                >
+                  {vieweyeIcon}
+                </Button> </>)}
               <Button
                 title='Delete'
                 onClick={() => onDelete(record.key)}

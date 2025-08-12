@@ -1,46 +1,55 @@
-// src/hooks/useCrudOperations.ts
 import axios from 'axios';
 import { message } from 'antd/es';
 import API_URL from '../apiUri';
+import { extractAndShowErrors } from '../functions/commonFunction';
 
-const API_BASE_URL = API_URL.base
+const API_BASE_URL = API_URL.base;
 
-export const useCrudOperations = (module: string) => {
+
+
+export const useCrudOperations = (endpoint: string) => {
+    const fullUrl = `${API_BASE_URL}${endpoint}`;
+
+    const getById = async (id: string) => {
+        try {
+            const response = await axios.get(`${fullUrl}/${id}`);
+            return response?.data?.apiData;
+        } catch (error: any) {
+            extractAndShowErrors(error, 'Failed to fetch item.');
+            throw error;
+        }
+    };
 
     const createItem = async (data: any) => {
         try {
-            const response = await axios.post(`${API_BASE_URL}${module}`, data);
-            message.success(`${module} created successfully!`);
+            const response = await axios.post(fullUrl, data);
+            message.success(response?.data?.apiMessage || 'Item created successfully.');
             return response.data;
         } catch (error: any) {
-            message.error(`Failed to create ${module}.`);
-            console.error('Create error:', error);
+            extractAndShowErrors(error, 'Failed to create item.');
             throw error;
         }
     };
 
     const updateItem = async (id: string, data: any) => {
         try {
-            const response = await axios.put(`${API_BASE_URL}${module}/${id}`, data);
-            message.success(`${module} updated successfully!`);
+            const response = await axios.put(`${fullUrl}/${id}`, data);
+            message.success(response?.data?.apiMessage || 'Item updated successfully.');
             return response.data;
         } catch (error: any) {
-            message.error(`Failed to update ${module}.`);
-            console.error('Update error:', error);
+            extractAndShowErrors(error, 'Failed to update item.');
             throw error;
         }
     };
 
     const deleteItem = async (id: string) => {
         try {
-            await axios.delete(`${API_BASE_URL}${module}/${id}`);
-            message.success(`${module} deleted successfully!`);
+            await axios.delete(`${fullUrl}/${id}`);
         } catch (error: any) {
-            message.error(`Failed to delete ${module}.`);
-            console.error('Delete error:', error);
+            extractAndShowErrors(error, 'Failed to delete item.');
             throw error;
         }
     };
 
-    return { createItem, updateItem, deleteItem };
+    return { getById, createItem, updateItem, deleteItem };
 };

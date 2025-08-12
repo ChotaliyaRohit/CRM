@@ -7,40 +7,26 @@ const { Title } = Typography;
 
 interface LeadStatusFormProps {
     form: any; // Ant Design form instance
+    disabled?: boolean
 }
 
-const LeadStatusForm: React.FC<LeadStatusFormProps> = ({ form }) => {
+const LeadStatusForm: React.FC<LeadStatusFormProps> = ({ form, disabled }) => {
     return (
         <div >
-            <h2 className="flex items-center gap-2 mb-6">
-                {/* <span className='text-white'>{UserIcon}</span> */}
-                Basic Information
-            </h2>
-            <div className='grid grid-cols-3 gap-4'>
+
+            <div className='grid grid-cols-2 gap-4'>
                 <Skeleton active={true} loading={false}>
                     <InputBox
+                        required
+                        disabled={disabled}
                         label="Name"
                         name="name"
                         required
                         inputPlaceholder="Enter Name"
                         max={100}
                     />
-                </Skeleton>
-            </div>
-
-            <div className="grid grid-cols-1 gap-x-6 gap-y-4 mt-6">
-                <Skeleton active={true} loading={false}>
                     <InputBox
-                        inputPlaceholder="Enter description"
-                        rows={4}
-                        autoSize={{ minRows: 4, maxRows: 6 }}
-                        isTextArea
-                        label="Description"
-                        name="description"
-                        max={500}
-                    />
-
-                    <InputBox
+                        disabled={disabled}
                         label="Display Order"
                         name="displayOrder"
                         required
@@ -55,6 +41,23 @@ const LeadStatusForm: React.FC<LeadStatusFormProps> = ({ form }) => {
                             },
                         ]}
                     />
+                </Skeleton>
+            </div>
+
+            <div className="grid grid-cols-1 gap-x-6 gap-y-4 mt-6">
+                <Skeleton active={true} loading={false}>
+                    <InputBox
+                        disabled={disabled}
+                        inputPlaceholder="Enter description"
+                        rows={4}
+                        autoSize={{ minRows: 4, maxRows: 6 }}
+                        isTextArea
+                        label="Description"
+                        name="description"
+                        max={500}
+                    />
+
+
                 </Skeleton>
             </div>
         </div>

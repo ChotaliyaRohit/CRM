@@ -14,10 +14,12 @@ import SwitchComponent from '@/component/commons/switchComponent/SwitchComponent
 
 interface LeadStatusDataType {
     key: string;
-    id: string;
+    leadStatusId: number;
     name: string;
     description: string;
-    lastUpdated: string;
+    displayOrder: number;
+    isActive: boolean;
+    modifiedDate: string | null;
 }
 
 export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
@@ -42,19 +44,21 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
     };
 
     const columns: ColumnsType<LeadStatusDataType> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            fixed: 'left', sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
-        },
+        // {
+        //     title: 'ID',
+        //     dataIndex: 'leadStatusId',
+        //     key: 'leadStatusId',
+        //     fixed: 'left',
+        //     sorter: {
+        //         compare: commonSorter('leadStatusId'),
+        //         multiple: 1
+        //     },
+        // },
         {
             title: 'Name',
             dataIndex: 'name',
-            key: 'name', sorter: {
+            key: 'name',
+            sorter: {
                 compare: commonSorter('name'),
                 multiple: 1
             },
@@ -62,28 +66,51 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
         {
             title: 'Description',
             dataIndex: 'description',
-            key: 'description', sorter: {
+            key: 'description',
+            sorter: {
                 compare: commonSorter('description'),
                 multiple: 1
             },
             ellipsis: true,
         }, { title: 'Display Order', dataIndex: 'displayOrder', key: 'displayOrder' },
         {
+            title: 'Display Order',
+            dataIndex: 'displayOrder',
+            key: 'displayOrder',
+            sorter: {
+                compare: commonSorter('displayOrder'),
+                multiple: 1
+            },
+        }, {
+            title: 'Created By',
+            dataIndex: 'createdBy',
+            key: 'createdBy',
+            sorter: {
+                compare: commonSorter('createdBy'),
+                multiple: 1
+            },
+        },
+        {
             title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
+            dataIndex: 'modifiedDate',
+            key: 'modifiedDate',
+            sorter: {
+                compare: commonSorter('modifiedDate'),
+                multiple: 1
+            },
         },
         {
             title: 'Status',
-            dataIndex: 'status',
+            dataIndex: 'isActive',
+            key: 'isActive',
             render: (_: any, record: any) => (
                 <SwitchComponent
-                    masterName="Parts"
-                    formName='machinepartsdetails'
-                    idName="id"
-                    idValue={record.id}
-                    status={record.status}
-                    url={service?.API_URL?.machineparts?.listing}
+                    masterName="Lead Status"
+                    formName="leadstatus"
+                    idName="leadStatusId"
+                    idValue={record.leadStatusId}
+                    status={record.isActive}
+                    url={service?.API_URL?.leadStatus?.listing} // adjust if endpoint differs
                     disabled={!rolePermiListArray(fieldPermissions, 'CS')}
                 />
             ),
@@ -92,30 +119,25 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 300,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
-
-                        {canUpdate && <Button
-                            title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
-                            className="btn-outline"
-                        >
-                            {editIcon}
-                        </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
-                        }
-                        <Button
-                            title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
-                            className="btn-outline"
-                        >
+                        {canUpdate && (
+                            <Button title="Edit" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.EDIT)}>
+                                {editIcon}
+                            </Button>
+                        )}
+                        {canDelete && (
+                            <Button title="Delete" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.DELETE)}>
+                                {dltIcon}
+                            </Button>
+                        )}
+                        <Button title="Like" className="btn-outline" onClick={() => handleClick(record.leadStatusId, COMMON_TEXTS.LIKE)}>
                             <HeartOutlined />
                         </Button>
                     </Flex>

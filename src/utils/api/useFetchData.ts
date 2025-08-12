@@ -18,10 +18,8 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
     const [error, setError] = useState<string | null>(null);
     const [totalItems, setTotalItems] = useState<number>(0);
     const dispatch = useDispatch();
-    const { loadingApiStatus } = useSelector((state: any) => state.reduxData);
+    const { loadingApiStatus = true } = useSelector((state: any) => state.reduxData);
     const moduleData = useSelector((state: any) => state.reduxData?.[`${module}_data`]) || [];
-    console.log(moduleData, 'moduleData +++++');
-    console.log(data, 'data +++++');
 
     // Get common pagination state from Redux
     const commonPagination = useSelector((state: RootState) => state.pagination);
@@ -52,8 +50,8 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
             if (response?.data) {
                 setData(response?.data?.apiData);
 
-                dispatch(reduxSliceData({ key: `${module}_data`, data: response?.data?.apiData }))
                 setTotalItems(response?.data?.apiData?.totalRecords || response?.data?.apiData?.length || 0);
+                dispatch(reduxSliceData({ key: `${module}_data`, data: response?.data?.apiData }))
             }
         } catch (err: unknown) {
             const axiosError = err as AxiosError;
@@ -63,7 +61,9 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
             setData([]);
 
         } finally {
-            dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }))
+            setTimeout(() => {
+                dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }))
+            }, 1000);
             setLoading(false);
         }
     }, [module, commonPagination, options?.params]); // Re-fetch only when these dependencies change

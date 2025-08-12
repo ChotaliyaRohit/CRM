@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import { Form, Button, Flex, Layout, FormInstance } from 'antd/es';
 import { closeIcon, loadIcon, saveIcon } from '@/utils/icons/icons';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Loader from '../loader/Loader';
 import {
   reduxSliceData,
@@ -9,6 +9,8 @@ import {
   closeModal,
   setActiveKey,
 } from '@/redux/features/reduxData';
+import { COMMON_TEXTS } from '@/utils/enums';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface CommonFormForTabProps {
   form: FormInstance;
@@ -37,7 +39,10 @@ const CommonFormForTab: React.FC<CommonFormForTabProps> = ({
   commonState,
   hasClass,
 }) => {
+  const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
   const dispatch = useDispatch();
+  const router = useRouter();
+  const pathname = usePathname();
   const [formLoading, setFormLoading] = useState(false);
 
   const handleFinish = async (data: any) => {
@@ -66,17 +71,17 @@ const CommonFormForTab: React.FC<CommonFormForTabProps> = ({
       commonState([]);
     }
 
-    setTimeout(() => {
-      dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }));
-    }, 100);
+    // setTimeout(() => {
+    //   dispatch(reduxSliceData({ key: 'loadingApiStatus', data: false }));
+    // }, 100);
 
     if (closeName) {
       dispatch(addCloseModal(closeName));
     } else {
       dispatch(closeModal());
     }
-
     dispatch(setActiveKey(['1']));
+    router.push(`/${pathname.split('/')[1]}`);
   };
 
   return (
@@ -98,7 +103,7 @@ const CommonFormForTab: React.FC<CommonFormForTabProps> = ({
           <div
             className={`${!hasClass ? 'p-4 bg-white shadow-md rounded-[1rem] mb-6' : ''}`}>
             {body}
-            {shouldButtonShow && (
+            {shouldButtonShow && currentPageMode !== COMMON_TEXTS.VIEW && (
               <Flex
                 className="mt-6 mb-6"
                 style={{ justifyContent: 'flex-end', gap: '12px', }}

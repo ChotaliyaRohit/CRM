@@ -1,6 +1,6 @@
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 const baseUrlForSubscription = process.env.NEXT_PUBLIC_BASE_URL_SUBSCRIPTION;
-const API_URL: any = {
+const API_URL = {
   base: baseUrl,
   baseForSubscription: baseUrlForSubscription,
   refreshToken: {
@@ -613,12 +613,22 @@ const API_URL: any = {
     import: 'lead-sources/import'
   },
   leadStatus: {
-    listing: 'lead-statuses',
-    add: 'lead-statuses',
-    update: 'lead-statuses',
-    getbyid: 'lead-statuses',
-    export: 'lead-statuses/export',
-    import: 'lead-statuses/import'
+    listing: 'lead-status',
+    add: 'lead-status',
+    update: 'lead-status',
+    getbyid: 'lead-status',
+    export: 'lead-status/export',
+    import: 'lead-status/import',
+    delete: 'lead-status'
+  },
+  leadType: {
+    listing: 'lead-type',
+    add: 'lead-type',
+    update: 'lead-type',
+    getbyid: 'lead-type',
+    export: 'lead-type/export',
+    import: 'lead-type/import',
+    delete: 'lead-type'
   }
 };
 
