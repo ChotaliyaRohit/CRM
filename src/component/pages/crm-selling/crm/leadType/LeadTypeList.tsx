@@ -2,42 +2,47 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Form, Layout, message } from 'antd/es';
+import { Form, message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import { DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
+import { DUMMY_LEAD_STATUS_ITEMS, DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
-import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
-import { capitalizeFirstLetter } from '@/utils/functions/commonFunction';
+
 import { LeadTypeColumns } from '@/component/columns/crm-selling/LeadTypeColumn';
+import service from '@/component/commons/service/service';
+import { useFetchData } from '@/utils/api/useFetchData';
 
 const LeadTypeList: React.FC = () => {
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
+    console.log(moduleData, 'moduleData');
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_LEAD_TYPE_ITEMS);
+    // const [tableData, setTableData] = useState(DUMMY_LEAD_TYPE_ITEMS);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
+    // Do uncomment when API is ready
 
+    // const {
+    //     // data:DUMMY_LEAD_LISTING_DATA,
+    //     data: tableData,
+    //     loading,
+    //     error,
+    //     totalItems,
+    //     fetchData: fetchLeadTypes
+    //     // } = useFetchData<any>('machine-parts'
+    // } = useFetchData<any>(service.API_URL.leadType.listing
+    //     , {
+    //         isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+    //     }
+    // );
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_TYPE }));
     }, [eventType, pathname, dispatch]);
 
-    const handleSaveInlineEdit = async (updatedRecord: any) => {
-        return new Promise<void>(resolve => {
-            setTimeout(() => {
-                setTableData(prevData =>
-                    prevData.map(row => (row.key === updatedRecord.key ? updatedRecord : row))
-                );
-                message.success(`Data for ${updatedRecord.name} saved successfully!`);
-                resolve();
-            }, 500);
-        });
-    };
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
         setSelectedKeys(selectedRowKeys);
@@ -66,7 +71,7 @@ const LeadTypeList: React.FC = () => {
                     return true;
             }
         });
-        setTableData(filteredData);
+        // setTableData(filteredData);
         dispatch(addOpenModal('')); // Close the modal
     };
 
@@ -77,18 +82,18 @@ const LeadTypeList: React.FC = () => {
 
     return (
         <>
-            <CrmCommonHeader addBtnTitle="Add Lead Type" />
-                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CommonTableComponent
-                        columns={LeadTypeColumns()}
-                        data={tableData}
-                        allowInlineEdit={false}
-                        onSaveInlineEdit={handleSaveInlineEdit}
-                        allowRowSelect={true}
-                        onRowSelect={handleRowSelect}
-                        selectedRowKeys={selectedKeys}
-                    />
-                </Form>
+            <CrmCommonHeader deleteUrl={service.API_URL.leadType.delete} />
+            <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+                <CommonTableComponent
+                    columns={LeadTypeColumns()}
+                    data={DUMMY_LEAD_TYPE_ITEMS}
+                    // data={tableData}     // Do uncomment when API is ready
+                    allowInlineEdit={false}
+                    allowRowSelect={true}
+                    onRowSelect={handleRowSelect}
+                    selectedRowKeys={selectedKeys}
+                />
+            </Form>
         </>
     );
 };
