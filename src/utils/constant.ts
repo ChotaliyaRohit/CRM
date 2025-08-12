@@ -520,6 +520,18 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Raw Material', value: 'rawMaterial' },
     { label: 'Material Grade', value: 'materialGrade' },
   ],
+    [MODULES.CHILD_SALES_ORDER]: [
+    { label: 'ID', value: 'id' },
+    { label: 'Child SO Number', value: 'childSoNumber' },
+    { label: 'Parent SO Number', value: 'parentSoNumber' },
+    { label: 'Customer Name', value: 'customerName' },
+    { label: 'Order Qty', value: 'totalQtyRequired' },
+    { label: 'Requested Date', value: 'requestedDate' },
+    { label: 'Scheduled Date', value: 'scheduleDate' },
+    { label: 'Attachments', value: 'attachments' },
+    { label: 'Status', value: 'status' },
+
+  ],
 };
 
 const uomData = [

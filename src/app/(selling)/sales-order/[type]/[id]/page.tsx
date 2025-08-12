@@ -6,7 +6,7 @@ import Loader from '@/component/commons/loader/Loader';
 import { PageProps } from '@/utils/interface/crm.interface'; // Assuming this interface
 
 const Component = dynamic(
-    () => import('@/component/pages/crm-selling/selling/salesOrder/DynamicPage'),
+    () => import('@/component/pages/crm-selling/selling/salesOrders/DynamicPage'),
     {
         loading: () => <Loader />,
         ssr: false

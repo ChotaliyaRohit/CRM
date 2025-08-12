@@ -403,16 +403,19 @@ export const DUMMY_QUOTATION_PAYMENT_SCHEDULE = Array.from({ length: 12 }, (_, i
 }))
 
 export const DUMMY_SALES_ORDER_ITEMS = Array.from({ length: 10 }, (_, i) => ({
-
     key: `SO${(i + 1).toString().padStart(3, '0')}`,
     id: `SO${(i + 1).toString().padStart(3, '0')}`,
-    customer: `Customer ${i + 1}`,
-    customerName: `Smart Innovations Inc.`,
-    date: `2024-06-${(i + 1).toString().padStart(2, '0')}`,
-    deliveryStatus: `To Deliver`,
-    billingStatus: `To Bill`,
-    lastUpdated: `1d`
-}))
+    itemCode: `IC-${(i + 1).toString().padStart(3, '0')}`,
+    quotationReferenceNo: `QN-${(i + 1).toString().padStart(3, '0')}`,
+    customerName: `Customer ${(i + 1)}`,
+    totalQtyRequired: (i + 1) * 100,
+    deliverySchedule: `2025-07-10`,
+    currency: i % 2 === 0 ? 'INR' : 'Euro',
+    paymentTerms: i % 2 === 0 ? 'Net 30 days' : 'Net 60 days',
+    specialInstructions: 'To be packed carefully',
+    dispatchWarehouse: `Warehouse-${(i % 4) + 1}AHM`
+}));
+
 
 export const DUMMY_SALES_ORDER_PRODUCTS = Array.from({ length: 12 }, (_, i) => ({
     key: `SOP${(i + 1).toString().padStart(3, '0')}`,
@@ -1048,3 +1051,16 @@ export const PRODUCT_FEATURES_DATA = {
       "Centralized & programmable lubrication.",
     ],
   }
+
+  export const DUMMY_CHILD_SALES_ORDER_ITEMS = Array.from({ length: 10 }, (_, i) => ({
+    key: `SO${(i + 1).toString().padStart(3, '0')}`,
+    id: `SO${(i + 1).toString().padStart(3, '0')}`,
+    childSoNumber: `IC-${(i + 1).toString().padStart(3, '0')}`,
+    parentSoNumber: `QN-${(i + 1).toString().padStart(3, '0')}`,
+    customerName: `Customer ${(i + 1)}`,
+    totalQtyRequired: (i + 1) * 100,
+    requestedDate: `2025-07-10`,
+    scheduleDate: `2025-07-10`,
+    attachments: 'text.pdf',
+    status: ['Active', 'Inactive'][i % 2],
+}));
