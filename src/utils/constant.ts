@@ -27,6 +27,7 @@ const leadStatusOptions = [
 const requirementTypeOptions = [
   { value: 'catelog', label: 'Catelog' },
   { value: 'jobWork', label: 'Job Work' },
+  { value: 'makeToOrder', label: 'Make To Order' },
 ];
 
 const assignToOptions = [
