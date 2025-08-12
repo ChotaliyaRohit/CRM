@@ -84,7 +84,7 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                     max={250}
                 />
             </div>
-            <div className="basicInfo address bg-white  mt-6">
+            {/* <div className="basicInfo address bg-white  mt-6">
                 <div className="flex items-start justify-between">
                     <h2 className="flex items-center gap-2 mb-2">
                         <span className="text-white">{LocationIcon}</span>
@@ -240,9 +240,9 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                         )}
                     </Form.List>
                 </div>
-            </div>
+            </div> */}
             {/* Placeholder to maintain grid alignment if needed, or remove if not necessary */}
-            <div className='basicInfo contact bg-white mt-6'>
+            {/* <div className='basicInfo contact bg-white mt-6'>
                 <div className='flex items-start justify-between'>
                     <h2 className="flex items-center gap-2 mb-2">
                         <span className='text-white'>{ContactIcon}</span>
@@ -264,7 +264,7 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                                 <>
                                     {fields.map((field: any, index: any) => (
                                         <>
-                                            <div key={field.key} className="border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> {/* Added card styling */}
+                                            <div key={field.key} className="border border-gray-300 rounded-md mb-4 bg-white shadow-sm relative"> 
                                                 <div className="dlt-icon" style={{ position: 'absolute', top: 0, right: 10 }}>
                                                     {
                                                         fields?.length > 1 && <Button
@@ -398,7 +398,6 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                                                         />
                                                     </Skeleton>
                                                 </div>
-                                                {/* Primary Checkbox for Contact */}
                                                 <Form.Item
                                                     name={[field.name, 'isPrimary']} // Correctly points to the field's isPrimary
                                                     fieldKey={[field.fieldKey, 'isPrimary']} // Correct fieldKey
@@ -432,7 +431,7 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                         </Form.List>
                     </Skeleton>
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };

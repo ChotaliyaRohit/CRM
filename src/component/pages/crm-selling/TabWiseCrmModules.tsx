@@ -82,6 +82,8 @@ import SupplierContactForm from "@/component/forms/crm-selling/SupplierContactFo
 import { RawMaterialColumns } from "@/component/columns/crm-selling/SupplierRawMaterialColumns";
 import ProductInformation from "@/component/forms/crm-selling/ProductInformation";
 import ProductFeatures from "@/component/forms/crm-selling/ProductFeatures";
+import CustomerAddressForm from "@/component/forms/crm-selling/CustomerAddressForm";
+import CustomerContactForm from "@/component/forms/crm-selling/CustomerContactForm";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -104,6 +106,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [newsLetterDetailsForm] = Form.useForm();
     const [contractTemplateDetailsForm] = Form.useForm();
     const [customerDetailsForm] = Form.useForm();
+    const [customerContactForm] = Form.useForm();
+    const [customerAddressForm] = Form.useForm();
     const [customerAddressContactForm] = Form.useForm();
     const [customerTaxForm] = Form.useForm();
     const [customerSettingsForm] = Form.useForm();
@@ -194,7 +198,9 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         "email-campaign-details": emailCampaignDetailsForm,
         "newsletter-details": newsLetterDetailsForm,
         'contract-template-details': contractTemplateDetailsForm,
-        "customer-details": customerDetailsForm, // NEW: Add customerDetailsForm
+        "customer-details": customerDetailsForm, 
+        "customer-address": customerAddressForm, 
+        "customer-contact": customerContactForm, 
         "customer-address-contact": customerAddressContactForm, // NEW: Add customerAddressContactForm
         "customer-tax": customerTaxForm, // NEW: Add customerTaxForm
         "customer-settings": customerSettingsForm, // NEW: Add customerSettingsForm
@@ -292,6 +298,8 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         ],
         [MODULES.CUSTOMER]: [ // NEW: Customer module tabs
             { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsForm },
+            { key: "customer-address", tab: "Address", hasForm: true, component: CustomerAddressForm }, 
+            { key: "customer-contact", tab: "Contact", hasForm: true, component: CustomerContactForm }, 
             // { key: "customer-details", tab: "Details", hasForm: true, component: CustomerDetailsBasicForm },
             // { key: "customer-address-contact", tab: "Address & Contact", hasForm: true, component: CustomerAddressContactForm }, // Reusing CustomerDetailsForm for now, could be separate
             // { key: "customer-tax", tab: "Tax", hasForm: true, component: CustomerTaxForm }, // Reusing CustomerDetailsForm

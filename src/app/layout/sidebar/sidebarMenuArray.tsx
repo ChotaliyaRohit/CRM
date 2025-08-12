@@ -281,15 +281,22 @@ const sidebarMenuArray = [
                 "formLink": "/pricing",
                 "formOrder": 8
             },
-
-            // {
-            //     "formGroupId": 0,
-            //     "formId": 30,
-            //     "formName": "salesOrder",
-            //     "displayName": "Sales Order",
-            //     "formLink": "/sales-order",
-            //     "formOrder": 2
-            // },
+            {
+                "formGroupId": 0,
+                "formId": 30,
+                "formName": "salesOrder",
+                "displayName": "Sales Order",
+                "formLink": "/sales-order",
+                "formOrder": 2
+            },
+            {
+                "formGroupId": 0,
+                "formId": 30,
+                "formName": "childSalesOrder",
+                "displayName": "Child Sales Order",
+                "formLink": "/child-sales-order",
+                "formOrder": 2
+            },
 
             //   {
             //     "formGroupId": 0,

@@ -127,6 +127,7 @@ export enum MODULES {
     SUPPLIER = 'supplier',
     SUPPLIER_DETAILS = "supplier-details",
     CATALOG = "catalog",
+    CHILD_SALES_ORDER = "child-sales-order"
 
 }
 export enum ALL_TABS {
