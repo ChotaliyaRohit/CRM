@@ -19,7 +19,7 @@ const RawMaterialSpecificationDetailsForm: React.FC<RawMaterialSpecificationDeta
         <div >
             <Title level={4} className="mb-4">New Specification</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <SelectBox disabled={disabled} keyField='label' valueField='value' label="Customer Name " name="customerName" selectOptions={commonOptions.filter(opt => ['John', 'Mark', 'Jane'].includes(opt.label))} selectPlaceholder="Select Customer" rules={[{ required: true, message: 'Customer Name is required!' }]} />
+                <SelectBox disabled={disabled} keyField='label' valueField='value' label="Customer Name " name="customerName" selectOptions={commonOptions.filter(opt => ['John', 'Mark', 'Jane'].includes(opt.label))} selectPlaceholder="Select Customer" required />
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Supplier Preference" name="supplierPreference" selectOptions={commonOptions.filter(opt => ['By Customer', 'Approved Supplier', 'Vendor A'].includes(opt.label))} selectPlaceholder="Select Supplier" />
                 <InputBox disabled={disabled} label="Heat Number" name="heatNumber" inputPlaceholder="Enter Heat Number" />
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Material Grade" name="materialGrade" selectOptions={commonOptions.filter(opt => ['EN8', 'EN10', 'SS304'].includes(opt.label))} selectPlaceholder="Select Material Grade" />

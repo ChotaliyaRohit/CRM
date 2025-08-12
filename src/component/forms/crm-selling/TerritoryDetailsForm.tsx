@@ -78,7 +78,7 @@ const TerritoryDetailsForm: React.FC<TerritoryDetailsFormProps> = ({ form }) => 
         <div >
             <Title level={4} className="mb-4">Territory Information</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <InputBox label="Territory Name " name="territoryName" inputPlaceholder="Enter Territory Name" rules={[{ required: true, message: 'Territory Name is required!' }]} />
+                <InputBox label="Territory Name " name="territoryName" inputPlaceholder="Enter Territory Name" required />
                 <SelectBox keyField='value' valueField='label' label="Parent Territory" name="parentTerritory" selectOptions={commonOptions.filter(opt => ['All Territories', 'North Region', 'South Region', 'East Region', 'West Region'].includes(opt.label))} selectPlaceholder="Select Parent Territory" />
                 <InputBox label="Territory Manager" name="territoryManager" inputPlaceholder="For reference" />
                 <Form.Item name="isGroup" valuePropName="checked">

@@ -65,7 +65,6 @@ const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled 
             autoSize={{ minRows: 2, maxRows: 4 }}
             inputPlaceholder="Description"
             required
-            rules={[{ required: true, message: 'Description is required!' }]}
           />
           <Form.Item name="status" label="Status" valuePropName="checked" required>
             <Switch disabled={disabled} />

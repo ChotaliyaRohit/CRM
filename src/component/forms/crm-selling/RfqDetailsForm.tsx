@@ -49,7 +49,6 @@ const RfqDetailsForm: React.FC<RfqDetailsFormProps> = () => {
                     name="opportunityId"
                     selectOptions={commonOptions.filter(opt => ['OP_2025_01', 'OP_2025_02'].includes(opt.label))}
                     selectPlaceholder="Select Opportunity ID"
-                    rules={[{ required: true, message: 'Opportunity ID is required!' }]}
                 />
 
                 <InputBox
@@ -66,7 +65,6 @@ const RfqDetailsForm: React.FC<RfqDetailsFormProps> = () => {
                     name="itemCode"
                     selectOptions={commonOptions.filter(opt => ['SR-IS01-001', 'CR-BC02-005'].includes(opt.label))}
                     selectPlaceholder="Select Item Code"
-                    rules={[{ required: true, message: 'Item Code is required!' }]}
                 />
 
                 <InputBox

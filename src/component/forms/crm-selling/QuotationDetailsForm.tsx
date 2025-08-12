@@ -93,7 +93,7 @@ const QuotationDetailsForm: React.FC<QuotationDetailsFormProps> = ({ form }) => 
             {/* Top Section - Series, Date, Order Type, Quotation To, Customer, Valid Till */}
             <Title level={4} className="mb-4">Basic Information</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                <InputBox label="Series " name="series" inputPlaceholder="Enter Series" rules={[{ required: true, message: 'Series is required!' }]} />
+                <InputBox label="Series " name="series" inputPlaceholder="Enter Series" required />
                 <Datepicker
                     label="Date"
                     name="startDate"
@@ -132,7 +132,6 @@ const QuotationDetailsForm: React.FC<QuotationDetailsFormProps> = ({ form }) => 
                     name="priceList"
                     selectOptions={commonOptions.filter(opt => ['Standard Selling', 'Wholesale Selling'].includes(opt.label))}
                     selectPlaceholder="Select Price List"
-                    rules={[{ required: true, message: 'Price List is required!' }]}
                 />
                 <Form.Item name="ignorePricingRule" valuePropName="checked" className="col-span-full">
                     <Checkbox>Ignore Pricing Rule</Checkbox>

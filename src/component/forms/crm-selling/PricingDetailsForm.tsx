@@ -71,7 +71,6 @@ const PricingForm: React.FC<any> = ({ form, disabled }: any) => {
           ]}
           selectPlaceholder=""
           required
-          rules={[{ required: true, message: 'Item Code is required!' }]}
         />
         <SelectBox
           disabled={disabled}

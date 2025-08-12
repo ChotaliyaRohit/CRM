@@ -55,7 +55,6 @@ const WarehouseDetailsForm: React.FC<WarehouseDetailsFormProps> = ({ form, disab
                       ]}
                       selectPlaceholder="Select Warehouse"
                       required
-                      rules={[{ required: true, message: 'Warehouse Code is required!' }]}
                       {...restField}
                     />
                     <InputBox
@@ -84,7 +83,6 @@ const WarehouseDetailsForm: React.FC<WarehouseDetailsFormProps> = ({ form, disab
                       ]}
                       selectPlaceholder="Maintain Stock?"
                       required
-                      rules={[{ required: true, message: 'Maintain Stock is required!' }]}
                       {...restField}
                     />
                     <InputBox

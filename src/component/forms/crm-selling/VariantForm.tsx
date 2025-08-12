@@ -27,7 +27,6 @@ const VariantForm: React.FC<VariantFormProps> = ({ form, disabled }) => {
                         selectPlaceholder='Select Product'
                         disabled={disabled}
                         required
-                        rules={[{ required: true, message: 'Product is required!' }]}
                     />
                     <SelectBox
                         label='Select Attribute'

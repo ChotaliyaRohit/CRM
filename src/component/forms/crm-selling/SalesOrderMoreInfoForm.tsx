@@ -96,7 +96,7 @@ const SalesOrderMoreInfoForm: React.FC<SalesOrderMoreInfoFormProps> = ({ form })
         <div >
             <Title level={4} className="mb-4">Printing Settings</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <SelectBox valueField='value' keyField='value' label="Status" name="status" selectOptions={commonOptions.filter(opt => ['Draft', 'Submitted', 'Sales Order', 'Cancelled'].includes(opt.label))} selectPlaceholder="Select Status" rules={[{ required: true, message: 'Status is required!' }]} />
+                <SelectBox valueField='value' keyField='value' label="Status" name="status" selectOptions={commonOptions.filter(opt => ['Draft', 'Submitted', 'Sales Order', 'Cancelled'].includes(opt.label))} selectPlaceholder="Select Status" required />
             </div>
 
             <Title level={4} className="mt-8 mb-4">Commission</Title>

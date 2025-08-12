@@ -18,8 +18,7 @@ const OpportunityTypeDetailsForm: React.FC<OpportunityTypeDetailsFormProps> = ({
                         label="Name"
                         name="name"
                         inputPlaceholder="Enter Name"
-                        rules={[{ required: true, message: 'Name is required!' }]}
-                        max={100}
+                        required max={100}
                     />
                     <InputBox
                         label="Display Order"

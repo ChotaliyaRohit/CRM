@@ -95,7 +95,7 @@ const SalesOrderDetailsForm: React.FC<SalesOrderDetailsFormProps> = ({ form }) =
                 <InputBox label="Series " name="series" inputPlaceholder="Enter Series" rules={[{ required: true, message: 'Series is required!' }]} />
                 <Datepicker label="Date " name="date" placeholder="Select Date" required />
                 <InputBox label="Customer's Purchase Order" name="customerPurchaseOrder" inputPlaceholder="Enter Customer's Purchase Order" />
-                <InputBox label="Customer " name="customer" inputPlaceholder="Enter Customer" rules={[{ required: true, message: 'Customer is required!' }]} />
+                <InputBox label="Customer " name="customer" inputPlaceholder="Enter Customer" required />
                 <Datepicker label="Delivery Date" name="deliveryDate" placeholder="Select Delivery Date" />
                 <SelectBox
                     valueField='value'
