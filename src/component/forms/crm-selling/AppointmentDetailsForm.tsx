@@ -71,8 +71,8 @@ const AppointmentDetailsForm: React.FC<any> = () => {
                     <InputBox
                         label="Email"
                         name="email"
+                        required
                         inputPlaceholder="Enter email"
-                        rules={[{ type: 'email', message: 'Please enter a valid email!' }]}
                         max={100}
                     />
 

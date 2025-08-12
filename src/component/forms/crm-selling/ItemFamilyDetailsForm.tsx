@@ -21,7 +21,6 @@ const ItemFamilyDetailsForm: React.FC<ItemFamilyDetailsFormProps> = ({ form, dis
                         name="name"
                         inputPlaceholder="Enter item Family name"
                         required
-                        // rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
                     />
                 </Skeleton>

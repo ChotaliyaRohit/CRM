@@ -22,7 +22,7 @@ const LeadContactForm: React.FC<any> = ({ form, activePanels, onPanelChange, dis
     return (
         <>
 
-           
+
 
             {/* <div className='basicInfo contact bg-white shadow-md mt-6'> */}
             <div className='basicInfo contact bg-white mt-6'>
@@ -156,7 +156,7 @@ const LeadContactForm: React.FC<any> = ({ form, activePanels, onPanelChange, dis
                                                             inputPlaceholder="Website"
                                                             validateAsNumber={false}
                                                             validateAsString={false}
-                                                            rules={[{ type: 'url', message: 'Please enter a valid URL!', whitespace: true }]} // Ensure URL validation rule is present
+                                                            required
                                                             max={200}
                                                         />
                                                         <InputBox disabled={disabled}
@@ -219,7 +219,7 @@ const LeadContactForm: React.FC<any> = ({ form, activePanels, onPanelChange, dis
                 </div>
             </div>
 
-          
+
         </>
     );
 };

@@ -18,8 +18,8 @@ const DealerDetailsBasicForm: React.FC<DealerDetailsBasicFormProps> = ({ form, d
         <div >
             <Title level={4} className="mb-4">Dealer Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                <InputBox disabled={disabled} label="Dealer Name " name="dealerName" inputPlaceholder="Enter Dealer Name" rules={[{ required: true, message: 'Dealer Name is required!' }]} max={250} />
-                <SelectBox disabled={disabled} keyField='value' valueField='label' label="Customer Type " name="customerType" selectOptions={commonOptions.filter(opt => ['Company', 'Individual'].includes(opt.label))} selectPlaceholder="Select Type" rules={[{ required: true, message: 'Customer Type is required!' }]} />
+                <InputBox disabled={disabled} label="Dealer Name " name="dealerName" inputPlaceholder="Enter Dealer Name" required />
+                <SelectBox disabled={disabled} keyField='value' valueField='label' label="Customer Type " name="customerType" selectOptions={commonOptions.filter(opt => ['Company', 'Individual'].includes(opt.label))} selectPlaceholder="Select Type" />
                 <SelectBox disabled={disabled} keyField='value' valueField='label' label="Dealer Group" name="dealerGroup" selectOptions={commonOptions.filter(opt => ['Premium', 'Standard', 'Associate'].includes(opt.label))} selectPlaceholder="Select Group" />
                 <SelectBox disabled={disabled} keyField='value' valueField='label' label="Territory" name="territory" selectOptions={commonOptions.filter(opt => ['North India', 'South India', 'East India', 'West India'].includes(opt.label))} selectPlaceholder="Select Territory" />
                 <SelectBox disabled={disabled} keyField='value' valueField='label' label="From Lead" name="fromLead" selectOptions={commonOptions.filter(opt => ['Lead A', 'Lead B'].includes(opt.label))} selectPlaceholder="Select Lead" />

@@ -123,7 +123,7 @@ const SalesOrderDetailsForm: React.FC<SalesOrderDetailsFormProps> = ({ form }) =
                     name="currency"
                     selectOptions={commonOptions.filter(opt => ['INR', 'USD', 'EUR'].includes(opt.label))}
                     selectPlaceholder="Select Currency"
-                    rules={[{ required: true, message: 'Currency is required!' }]}
+                    required
                 />
                 <SelectBox
                     valueField='value'
@@ -132,8 +132,7 @@ const SalesOrderDetailsForm: React.FC<SalesOrderDetailsFormProps> = ({ form }) =
                     name="priceList"
                     selectOptions={commonOptions.filter(opt => ['Standard Selling', 'Wholesale Selling'].includes(opt.label))}
                     selectPlaceholder="Select Price List"
-                    rules={[{ required: true, message: 'Price List is required!' }]}
-                />
+                    required />
                 <Form.Item name="ignorePricingRule" valuePropName="checked" className="col-span-full">
                     <Checkbox>Ignore Pricing Rule</Checkbox>
                 </Form.Item>

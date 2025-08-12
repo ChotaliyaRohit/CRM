@@ -19,7 +19,7 @@ const CustomerDetailsBasicForm: React.FC<CustomerDetailsBasicFormProps> = ({ for
         <div >
             <Title level={4} className="mb-4">Customer Details</Title>
             <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                <InputBox label="Customer Name " name="customerName" inputPlaceholder="Enter Customer Name" rules={[{ required: true, message: 'Customer Name is required!' }]} max={250} />
+                <InputBox required label="Customer Name " name="customerName" inputPlaceholder="Enter Customer Name" max={250} />
                 <SelectBox keyField="value"
                     valueField="label" label="Customer Type" name="customerType" selectOptions={commonOptions.filter(opt => ['Company', 'Individual'].includes(opt.label))} selectPlaceholder="Select Type" />
                 <SelectBox keyField="value"
@@ -53,7 +53,7 @@ const CustomerDetailsBasicForm: React.FC<CustomerDetailsBasicFormProps> = ({ for
                 </Form.Item>
                 {isInternalCustomer && (
                     <SelectBox keyField="value"
-                        valueField="label" label="Represents Company " name="representsCompany" selectOptions={commonOptions.filter(opt => ['Company X', 'Company Y'].includes(opt.label))} selectPlaceholder="Select Company" rules={[{ required: true, message: 'Represents Company is required!' }]} />
+                        valueField="label" label="Represents Company " name="representsCompany" selectOptions={commonOptions.filter(opt => ['Company X', 'Company Y'].includes(opt.label))} selectPlaceholder="Select Company" />
                 )}
             </div>
 

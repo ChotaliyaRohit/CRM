@@ -45,7 +45,6 @@ const ItemPropertyForm: React.FC<ItemPropertyFormProps> = ({ form, disabled }) =
                         disabled={disabled}
                         inputPlaceholder='Enter UOM'
                         required
-                        rules={[{ required: true, message: 'PropertyUOM is required!' }]}
                         max={100}
                     />
                 </Skeleton>

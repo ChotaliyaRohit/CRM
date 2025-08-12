@@ -79,7 +79,7 @@ const CustomerGroupDetailsForm: React.FC<CustomerGroupDetailsFormProps> = ({ for
         <div >
             <Title level={4} className="mb-4">Customer Group Details</Title>
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <InputBox disabled={disabled} label="Customer Group Name " name="customerGroupName" inputPlaceholder="Enter Customer Group Name" rules={[{ required: true, message: 'Customer Group Name is required!' }]} />
+                <InputBox required disabled={disabled} label="Customer Group Name " name="customerGroupName" inputPlaceholder="Enter Customer Group Name" />
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Parent Customer Group" name="parentCustomerGroup" selectOptions={commonOptions.filter(opt => ['All Customer Groups', 'Government', 'Non-Profit', 'Commercial', 'Individual'].includes(opt.label))} selectPlaceholder="Select Parent Customer Group" />
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Default Price List" name="defaultPriceList" selectOptions={commonOptions.filter(opt => ['Standard Selling', 'Wholesale Selling'].includes(opt.label))} selectPlaceholder="Select Price List" />
                 <SelectBox disabled={disabled} keyField='label' valueField='value' label="Default Payment Terms Template" name="defaultPaymentTermsTemplate" selectOptions={commonOptions.filter(opt => ['Net 30', 'Net 60', 'Advance Payment'].includes(opt.label))} selectPlaceholder="Select Template" />

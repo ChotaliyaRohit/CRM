@@ -75,8 +75,8 @@ const NewsletterDetailsForm: React.FC<NewsletterDetailsFormProps> = ({ form }) =
                         label="Sender Email "
                         name="senderEmail"
                         inputPlaceholder="Enter Sender Email"
-                        rules={[{ required: true, message: 'Sender Email is required!' }, { type: 'email', message: 'Invalid email format!' }]}
                         max={100}
+                        required
                     />
                 </Skeleton>
             </div>
@@ -105,7 +105,6 @@ const NewsletterDetailsForm: React.FC<NewsletterDetailsFormProps> = ({ form }) =
                         label="Subject "
                         name="subject"
                         inputPlaceholder="Enter Subject"
-                        rules={[{ required: true, message: 'Subject is required!' }]}
                         max={250}
                     />
                 </Skeleton>

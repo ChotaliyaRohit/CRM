@@ -107,7 +107,7 @@ const ContractTemplateDetailsForm: React.FC<ContractTemplateDetailsFormProps> = 
                         label="Title"
                         name="title"
                         inputPlaceholder="Enter Title"
-                        rules={[{ required: true, message: 'Title is required!' }]}
+                        required
                         max={250}
                     />
                 </Skeleton>
@@ -122,7 +122,6 @@ const ContractTemplateDetailsForm: React.FC<ContractTemplateDetailsFormProps> = 
                             placeholder="Enter contract terms and conditions..."
                             height="400px"
                             required={true}
-                            rules={[{ required: true, message: 'Contract Terms & Conditions are required!' }]}
                         />
                     </Form.Item>
                 </Skeleton>

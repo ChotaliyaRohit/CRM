@@ -29,7 +29,6 @@ const NewDiscountForm: React.FC<NewDiscountFormProps> = ({ form, disabled }) => 
             name="name"
             inputPlaceholder="Name"
             required
-            rules={[{ required: true, message: 'Name is required!' }]}
           />
           <InputBox
             disabled={disabled}
@@ -76,7 +75,6 @@ const NewDiscountForm: React.FC<NewDiscountFormProps> = ({ form, disabled }) => 
             ]}
             selectPlaceholder="Select Discount Type"
             required
-            rules={[{ required: true, message: 'Discount Type is required!' }]}
           />
           <InputBox
             disabled={disabled}

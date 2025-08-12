@@ -44,8 +44,8 @@ const CustomerDetailsForm: React.FC<CustomerDetailsFormProps> = ({ form, disable
                     disabled={disabled}
                     label="Name"
                     name="name"
+                    required
                     inputPlaceholder="Enter Name"
-                    rules={[{ required: true, message: 'Name is required!' }]}
                     max={250}
                 />
                 <InputBox

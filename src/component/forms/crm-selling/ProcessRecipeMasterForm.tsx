@@ -38,7 +38,6 @@ const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled 
             name="parameterName"
             inputPlaceholder="Parameter Name"
             required
-            rules={[{ required: true, message: 'Parameter Name is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -53,7 +52,6 @@ const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled 
             ]}
             selectPlaceholder="Select Instrument"
             required
-            rules={[{ required: true, message: 'Instrument is required!' }]}
           />
         </Skeleton>
         <Skeleton active={true} loading={false}>

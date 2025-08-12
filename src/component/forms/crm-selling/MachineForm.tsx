@@ -23,8 +23,8 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
   // Moved useEffect here, before the return statement.
   // This hook ensures that a default row is added when the component first loads,
   // but only if the form is not disabled and the 'parameters' list is empty.
-    const [processes, setProcesses] = useState<ParameterDataType[]>(DUMMY_PARAMETERS_DATA);
-  
+  const [processes, setProcesses] = useState<ParameterDataType[]>(DUMMY_PARAMETERS_DATA);
+
   useEffect(() => {
     const parameters = form.getFieldValue('parameters');
     if (!parameters || parameters.length === 0 && !disabled) {
@@ -62,7 +62,6 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Main Category"
             required
-            rules={[{ required: true, message: 'Main Category is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -75,7 +74,6 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Department"
             required
-            rules={[{ required: true, message: 'Department is required!' }]}
           />
         </Skeleton>
         <Skeleton active={true} loading={false}>
@@ -86,7 +84,6 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
             name="machineName"
             inputPlaceholder="Machine Name"
             required
-            rules={[{ required: true, message: 'Machine Name is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -100,7 +97,6 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Sub Category"
             required
-            rules={[{ required: true, message: 'Sub Category is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -113,7 +109,6 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Process"
             required
-            rules={[{ required: true, message: 'Process is required!' }]}
           />
           <Form.Item name="status" label="Status" valuePropName="checked" required>
             <Switch disabled={disabled} />
@@ -123,14 +118,14 @@ const MachineForm: React.FC<MachineFormProps> = ({ form, disabled }) => {
 
       {/* Add Parameters Section */}
       <Title level={4} className="mt-8">Add Parameters</Title>
-   
-         <CommonTableComponent
+
+      <CommonTableComponent
         columns={ParameterColumns()}
         data={processes}
         allowInlineEdit={false}
         onSaveInlineEdit={() => Promise.resolve()}
         allowRowSelect={true}
-        onRowSelect={() => {}}
+        onRowSelect={() => { }}
         selectedRowKeys={[]}
         className={"table-layout-auto "}
       />

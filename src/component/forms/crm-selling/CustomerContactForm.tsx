@@ -3,7 +3,7 @@ import React from 'react';
 import { Button, Checkbox, Divider, Form, Skeleton, Typography } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
-import {  ADD_CONTACT_MAX_LENGTH,  genderOptions, MOBILE_NUMBER_MAX_LENGTH, MOBILE_NUMBER_MIN_LENGTH, ruleForNumber } from '@/utils/constant';
+import { ADD_CONTACT_MAX_LENGTH, genderOptions, MOBILE_NUMBER_MAX_LENGTH, MOBILE_NUMBER_MIN_LENGTH, ruleForNumber } from '@/utils/constant';
 import { ContactIcon, dltIcon } from '@/utils/icons/icons';
 import { PlusOutlined } from '@ant-design/icons';
 
@@ -14,8 +14,8 @@ interface CustomerContactFormProps {
     disabled?: boolean; // Optional prop to disable the form fields
 }
 
-const CustomerContactForm: React.FC<CustomerContactFormProps> = ({ form,disabled }) => {
-   const handlePrimaryContactChange = (changedIndex: number) => {
+const CustomerContactForm: React.FC<CustomerContactFormProps> = ({ form, disabled }) => {
+    const handlePrimaryContactChange = (changedIndex: number) => {
         const currentContacts = form.getFieldValue('contacts');
         const updatedContacts = currentContacts.map((contact: any, index: number) => ({
             ...contact,
@@ -154,7 +154,7 @@ const CustomerContactForm: React.FC<CustomerContactFormProps> = ({ form,disabled
                                                             inputPlaceholder="Website"
                                                             validateAsNumber={false}
                                                             validateAsString={false}
-                                                            rules={[{ type: 'url', message: 'Please enter a valid URL!', whitespace: true }]} // Ensure URL validation rule is present
+                                                            required
                                                             max={200}
                                                         />
                                                         <InputBox disabled={disabled}
@@ -215,7 +215,7 @@ const CustomerContactForm: React.FC<CustomerContactFormProps> = ({ form,disabled
                         </Form.List>
                     </Skeleton>
                 </div>
-            </div> 
+            </div>
         </div>
     );
 };

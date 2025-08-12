@@ -38,7 +38,6 @@ const VariantForm: React.FC<VariantFormProps> = ({ form, disabled }) => {
                         selectPlaceholder='Select Attribute'
                         disabled={disabled}
                         required
-                        rules={[{ required: true, message: 'Attribute is required!' }]}
                     />
                     <InputBox
                         label='Variant Name'
@@ -46,7 +45,6 @@ const VariantForm: React.FC<VariantFormProps> = ({ form, disabled }) => {
                         disabled={disabled}
                         inputPlaceholder='Enter Variant Name'
                         required
-                        rules={[{ required: true, message: 'Variant Name is required!' }]}
                         max={100}
                     />
                     <InputBox
@@ -55,7 +53,6 @@ const VariantForm: React.FC<VariantFormProps> = ({ form, disabled }) => {
                         disabled={disabled}
                         inputPlaceholder='Enter Variant Specific Cost'
                         required
-                        rules={[{ required: true, message: 'Variant Specific Cost is required!' }]}
                         max={100}
                     />
                     <InputBox

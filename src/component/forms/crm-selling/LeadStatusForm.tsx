@@ -21,8 +21,8 @@ const LeadStatusForm: React.FC<LeadStatusFormProps> = ({ form }) => {
                     <InputBox
                         label="Name"
                         name="name"
+                        required
                         inputPlaceholder="Enter Name"
-                        rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
                     />
                 </Skeleton>

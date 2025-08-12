@@ -21,7 +21,6 @@ const ItemTypeDetailsForm: React.FC<ItemTypeDetailsFormProps> = ({ form, disable
                         name="name"
                         inputPlaceholder="Enter Item type"
                         required
-                        // rules={[{ required: true, message: 'Name is required!' }]}
                         max={100}
                     />
                     <InputBox

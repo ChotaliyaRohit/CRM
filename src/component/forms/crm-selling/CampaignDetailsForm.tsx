@@ -59,10 +59,10 @@ const CampaignDetailsForm: React.FC<CampaignDetailsFormProps> = ({ form }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
+                        required
                         label="Campaign Name"
                         name="campaignName"
                         inputPlaceholder="Enter Campaign Name"
-                        rules={[{ required: true, message: 'Campaign Name is required!' }]}
                         max={100}
                     />
                 </Skeleton>

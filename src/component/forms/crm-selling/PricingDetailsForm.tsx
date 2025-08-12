@@ -85,7 +85,6 @@ const PricingForm: React.FC<any> = ({ form, disabled }: any) => {
           ]}
           selectPlaceholder=""
           required
-          rules={[{ required: true, message: 'Pricing Tier is required!' }]}
         />
         <InputBox
           disabled={disabled}
@@ -93,7 +92,6 @@ const PricingForm: React.FC<any> = ({ form, disabled }: any) => {
           name="currency"
           inputPlaceholder=""
           required
-          rules={[{ required: true, message: 'Currency is required!' }]}
         />
       </Skeleton>
     </div>

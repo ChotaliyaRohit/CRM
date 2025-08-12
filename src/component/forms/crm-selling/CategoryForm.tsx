@@ -21,7 +21,6 @@ const CategoryForm: React.FC<CategoryFormProps> = ({ form, disabled }) => {
                         disabled={disabled}
                         inputPlaceholder='Enter Category Name'
                         required
-                        rules={[{ required: true, message: 'Category Name is required!' }]}
                         max={100}
                     />
                 </Skeleton>

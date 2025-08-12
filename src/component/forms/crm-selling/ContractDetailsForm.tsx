@@ -57,7 +57,6 @@ const ContractDetailsForm: React.FC<any> = () => {
                         valueField="label"
                         selectOptions={commonOptions.filter(opt => ['Company', 'Individual'].includes(opt.label))} // Example: Company, Individual
                         selectPlaceholder="Select party type"
-                        rules={[{ required: true, message: 'Party Type is required!' }]}
                     />
                     <SelectBox
                         label="Party Name"
@@ -66,7 +65,6 @@ const ContractDetailsForm: React.FC<any> = () => {
                         valueField="label"
                         selectOptions={commonOptions} // Example: List of companies/individuals
                         selectPlaceholder="Select party name"
-                        rules={[{ required: true, message: 'Party Name is required!' }]}
                     />
                     <SelectBox
                         label="Party User"
@@ -120,7 +118,6 @@ const ContractDetailsForm: React.FC<any> = () => {
                         name="contractTerms"
                         required={true}
                         height="400px" // Adjust height as needed
-                        rules={[{ required: true, message: 'Contract Terms are required!' }]}
                     />
                 </Skeleton>
             </div>

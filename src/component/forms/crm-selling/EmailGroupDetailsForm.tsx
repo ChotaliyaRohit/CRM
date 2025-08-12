@@ -102,8 +102,8 @@ const EmailGroupDetailsForm: React.FC<CampaignDetailsFormProps> = ({ form, disab
                         disabled={disabled}
                         label="Welcome URL"
                         name="welcomeURL"
+                        required
                         inputPlaceholder="Enter Welcome URL"
-                        rules={[{ type: 'url', message: 'Please enter a valid URL!' }]} // Basic URL validation
                         max={255}
                     />
                     {/* 

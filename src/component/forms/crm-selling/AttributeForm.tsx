@@ -21,7 +21,6 @@ const AttributeForm: React.FC<AttributeFormProps> = ({ form, disabled }) => {
                         disabled={disabled}
                         inputPlaceholder='Enter Attribute Name'
                         required
-                        rules={[{ required: true, message: 'Attribute Name is required!' }]}
                         max={100}
                     />
 

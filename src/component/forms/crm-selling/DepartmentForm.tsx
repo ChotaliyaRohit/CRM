@@ -33,7 +33,6 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ form, disabled }) => {
                         required
                         selectOptions={[{ value: 'Unit A', label: 'Unit A' }, { value: 'Unit B', label: 'Unit B' }]}
                         selectPlaceholder="Select Unit"
-                        rules={[{ required: true, message: 'Unit Name is required!' }]}
                     />
                     <InputBox
                         label='Department Name'
@@ -41,7 +40,6 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ form, disabled }) => {
                         disabled={disabled}
                         inputPlaceholder='Enter Department Name'
                         required
-                        rules={[{ required: true, message: 'Department Name is required!' }]}
                         max={100}
                     />
                     <SelectBox
@@ -54,7 +52,6 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ form, disabled }) => {
                         required
                         selectOptions={[{ value: 'user1', label: 'User 1' }, { value: 'user2', label: 'User 2' }]}
                         selectPlaceholder="Select User"
-                        rules={[{ required: true, message: 'HOD/Supervisor is required!' }]}
                     />
                     <SelectBox
                         disabled={disabled}
@@ -66,7 +63,6 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ form, disabled }) => {
                         required
                         selectOptions={[{ value: 'user3', label: 'User 3' }, { value: 'user4', label: 'User 4' }]}
                         selectPlaceholder="Select User"
-                        rules={[{ required: true, message: 'Department Checker is required!' }]}
                     />
                 </Skeleton>
             </div>

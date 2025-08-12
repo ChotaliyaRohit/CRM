@@ -35,7 +35,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Item Source"
             required
-            rules={[{ required: true, message: 'Item Source is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -86,7 +85,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             name="name"
             inputPlaceholder="Name"
             required
-            rules={[{ required: true, message: 'Name is required!' }]}
           />
           <InputBox
             disabled={disabled}
@@ -94,7 +92,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             name="itemSeries"
             inputPlaceholder="Item Series"
             required
-            rules={[{ required: true, message: 'Item Series is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -123,7 +120,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Item Category"
             required
-            rules={[{ required: true, message: 'Item Category is required!' }]}
           />
           <InputBox
             disabled={disabled}
@@ -164,7 +160,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Item Family"
             required
-            rules={[{ required: true, message: 'Item Family is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -179,7 +174,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             ]}
             selectPlaceholder="Select Material Grade"
             required
-            rules={[{ required: true, message: 'Material Grade is required!' }]}
           />
           <SelectBox
             disabled={disabled}
@@ -207,7 +201,6 @@ const ItemMasterForm: React.FC<ItemMasterFormProps> = ({ form, disabled }) => {
             name="hsnNumber"
             inputPlaceholder="HSN Number"
             required
-            rules={[{ required: true, message: 'HSN Number is required!' }]}
           />
           <InputBox
             disabled={disabled}
