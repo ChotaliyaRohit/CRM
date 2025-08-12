@@ -25,13 +25,8 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
-    const [formData, setFormData] = useState<any | null>(null);
+    const [formData, setFormData] = useState<any>({});
 
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_STATUS }));
-        // Do uncomment when API is ready
-        // id ? fetchData() : setLoading(false);
-    }, [id]);
     const fetchData = async () => {
         setLoading(true);
         try {
@@ -45,24 +40,28 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
             }
         } catch (err) {
             message.error('Failed to load data.');
-            router.push(`/${module}`);
+            router.push(`/${currentModule}`);
         } finally {
-
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_STATUS }));
+        if (id) fetchData();
+        else setLoading(false);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [id]);
 
     const onFinish = async (values: any) => {
         try {
             await form.validateFields();
             if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                let response = await updateItem(id, values);
-                console.log(response, 'response');
+                const requestBody = { ...values, leadStatusId: id, isActive: true };
+                await updateItem(id, requestBody);
             } else {
-                let response = await createItem(values);
-                console.log(response, 'response');
+                await createItem(values);
             }
-            // Redirect to listing page
             router.push(`/${currentModule}`);
         } catch (error) {
             console.error('Error saving data:', error);
@@ -75,12 +74,9 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
 
     return (
         <>
-            <CrmCommonHeader
-                isDynamicRoute
-            />
+            <CrmCommonHeader isDynamicRoute />
             {loading && currentPageMode !== COMMON_TEXTS.ADD ? (
                 <Loader />
-                // <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (
                 <CommonFormForTab
                     initialValues={formData}
@@ -89,7 +85,6 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
                     body={<LeadStatusForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
                     onFinishFailed={onFormFailed}
                 />
-
             )}
         </>
     );

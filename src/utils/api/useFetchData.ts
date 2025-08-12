@@ -72,7 +72,7 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
         if (module) {
             fetchData();
         }
-    }, [fetchData, module]);
+    }, [module]);
 
     return { data: moduleData, loading, error, totalItems, fetchData };
 };

@@ -24,18 +24,18 @@ export const useCrudOperations = (endpoint: string) => {
         try {
             const response = await axios.post(fullUrl, data);
             message.success(response?.data?.apiMessage || 'Item created successfully.');
-            return response.data;
+            return response?.data;
         } catch (error: any) {
             extractAndShowErrors(error, 'Failed to create item.');
             throw error;
         }
     };
 
-    const updateItem = async (id: string, data: any) => {
+    const updateItem = async (id: string, data: any, idByQueryParam: boolean = false) => {
         try {
-            const response = await axios.put(`${fullUrl}/${id}`, data);
+            const response = idByQueryParam ? await axios.put(`${fullUrl}?id=${id}`, data) : await axios.put(`${fullUrl}`, data);
             message.success(response?.data?.apiMessage || 'Item updated successfully.');
-            return response.data;
+            return response?.data;
         } catch (error: any) {
             extractAndShowErrors(error, 'Failed to update item.');
             throw error;
@@ -44,7 +44,8 @@ export const useCrudOperations = (endpoint: string) => {
 
     const deleteItem = async (id: string) => {
         try {
-            await axios.delete(`${fullUrl}/${id}`);
+            let response = await axios.delete(`${fullUrl}/${id}`);
+            return response?.data
         } catch (error: any) {
             extractAndShowErrors(error, 'Failed to delete item.');
             throw error;
