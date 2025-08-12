@@ -1,5 +1,5 @@
 import { PRODUCT_DATA } from "@/dummyData";
-import { Button } from "antd";
+import { Button } from "antd/es";
 import React from "react";
 
 const ProductInformation: React.FC = () => {

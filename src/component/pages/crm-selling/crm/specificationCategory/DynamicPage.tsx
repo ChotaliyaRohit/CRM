@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Spin, message } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import {  DUMMY_SPECIFICATION_CATEGORY_ITEMS } from '@/dummyData';
+import { DUMMY_SPECIFICATION_CATEGORY_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
@@ -82,7 +82,7 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
                     onFinish={onFinish}
                     form={form}
                     body={<SpecificationCategoryDetailsForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
-                    onFormSubmitFailed={onFormFailed}
+                    onFinishFailed={onFormFailed}
                 />
 
             )}

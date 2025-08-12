@@ -1,31 +1,32 @@
-// src/component/columns/RfqColumns.tsx
 import React from 'react';
 import { ColumnsType } from 'antd/es/table';
+import { message } from 'antd/es';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { COMMON_TEXTS } from '@/utils/enums';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import { rolePermiListArray } from '@/utils/functions/commonFunction';
-import { editIcon, dltIcon } from '@/utils/icons/icons';
-import { Flex, Button, Tag, Checkbox } from 'antd/es';
 
-interface RfqDataType {
+interface ProcessParameter {
     key: string;
-    srNo: number;
-    rfqId: string;
-    opportunityId: string;
-    itemCode: string;
-    deliverySchedule: string; // Corrected from deliveryScheduled
-    requestedQuantity: number;
-    quotationValidityDays: number;
-    quoteSubmissionDate: string;
-    paymentTerms: string;
-    totalCost: number;
-    status: string;
-    documents: string[];
+    parameterName: string;
+    uom: string;
+    ucl: number;
+    lcl: number;
+    deviationAllowed: boolean;
 }
 
-export const RfqColumns = (): ColumnsType<RfqDataType> => {
+interface MachineProcessDataType {
+    key: string;
+    srNo: number;
+    machine: string;
+    processName: string;
+    eligibleLoss: number;
+    description: string;
+    parameters: ProcessParameter[];
+}
+
+export const ProcessRecipeInnerColumns = (): ColumnsType<MachineProcessDataType> => {
+    // This function can be used to handle actions like editing a specific row or parameter
     const dispatch = useDispatch();
     const router = useRouter();
     const { fieldPermissions, currentModule } = useSelector((state: any) => state.reduxData);
@@ -36,6 +37,9 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
                 reduxSliceData({ key: 'deleteModalId', data: id })
             );
             dispatch(addOpenModal('deleteModal'));
+        } else if (eventType == COMMON_TEXTS.LIKE) {
+            message.info(`${id} liked successfully!`);
+
         } else {
             router.push(`/${currentModule}/${eventType}/${id}`);
             dispatch(reduxSliceData({ key: 'eventType', data: eventType }));
@@ -43,107 +47,133 @@ export const RfqColumns = (): ColumnsType<RfqDataType> => {
         }
     };
 
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'Accept': return 'success';
-            case 'Hold': return 'warning';
-            case 'Rejected': return 'error';
-            case 'In Review': return 'processing';
-            default: return 'default';
-        }
-    };
+    const nestedColumns: ColumnsType<ProcessParameter> = [
+        {
+            title: 'Parameter Name',
+            dataIndex: 'parameterName',
+            key: 'parameterName',
+        },
+        {
+            title: 'UOM',
+            dataIndex: 'uom',
+            key: 'uom',
+        },
+        {
+            title: 'UCL',
+            dataIndex: 'ucl',
+            key: 'ucl',
+        },
+        {
+            title: 'LCL',
+            dataIndex: 'lcl',
+            key: 'lcl',
+        },
+        {
+            title: 'Deviation Allowed',
+            dataIndex: 'deviationAllowed',
+            key: 'deviationAllowed',
+            render: (value: boolean) => (value ? 'Yes' : 'No'),
+        },
 
-    const columns: ColumnsType<RfqDataType> = [
-
-        {
-            title: 'RFQ ID',
-            dataIndex: 'rfqId',
-            key: 'rfqId',
-            width: 120,
-        },
-        {
-            title: 'Opportunity ID',
-            dataIndex: 'opportunityId',
-            key: 'opportunityId',
-            width: 150,
-            ellipsis: true,
-        },
-        {
-            title: 'Item Code',
-            dataIndex: 'itemCode',
-            key: 'itemCode',
-            width: 150,
-            ellipsis: true,
-        },
-        {
-            title: 'Delivery Schedule',
-            dataIndex: 'deliveryScheduled',
-            key: 'deliveryScheduled',
-            width: 150,
-        },
-        {
-            title: 'Requested Quantity',
-            dataIndex: 'requestedQuantity',
-            key: 'requestedQuantity',
-            width: 150,
-        },
-        {
-            title: 'Quotation Validity (Days)',
-            dataIndex: 'quotationValidityDays',
-            key: 'quotationValidityDays',
-            width: 180,
-        },
-        {
-            title: 'Quote Submission Date',
-            dataIndex: 'quoteSubmissionDate',
-            key: 'quoteSubmissionDate',
-            width: 180,
-        },
-        {
-            title: 'Payment Terms',
-            dataIndex: 'paymentTerms',
-            key: 'paymentTerms',
-            width: 200,
-            ellipsis: true,
-        },
-        {
-            title: 'Total Cost (INR)',
-            dataIndex: 'totalCost',
-            key: 'totalCost',
-            width: 150,
-        },
-        {
-            title: 'Status',
-            dataIndex: 'status',
-            key: 'status',
-            width: 120,
-            render: (status: string) => <Tag color={getStatusColor(status)}>{status}</Tag>,
-        },
-        {
-            title: 'Actions',
-            dataIndex: 'actions',
-            key: 'actions',
-            width: 150,
-            fixed: 'right',
-            render: (_: any, record: any) => {
-                const canUpdate = rolePermiListArray(fieldPermissions, 'U');
-                const canDelete = rolePermiListArray(fieldPermissions, 'D');
-                return (
-                    <Flex gap={15} className="action-icon">
-                        {canUpdate && <Button
-                            title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
-                            className="btn-outline"
-                        >
-                            {editIcon}
-                        </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
-                        }
-                    </Flex>
-                );
-            },
-        },
     ];
 
-    return columns;
+    return [
+
+        {
+            title: 'No.',
+            dataIndex: 'srNo',
+            key: 'srNo',
+        },
+        {
+            title: 'Machine',
+            dataIndex: 'machine',
+            key: 'machine',
+        },
+        {
+            title: 'Process Name',
+            dataIndex: 'processName',
+            key: 'processName',
+        },
+        {
+            title: 'Eligible Loss (%)',
+            dataIndex: 'eligibleLoss',
+            key: 'eligibleLoss',
+        },
+        {
+            title: 'Parameter Name',
+            dataIndex: 'parameters',
+            key: 'parameters',
+            render: (value: any, record: any) => {
+                return (
+                    <div>
+                        {value?.map((item: any, index: number) => (
+                            <div key={index}>
+                                {item?.parameterName}
+                            </div>
+                        ))}
+                    </div>
+                );
+            }
+        },
+        {
+            title: 'UOM',
+            dataIndex: 'parameters',
+            key: 'parameters',
+            render: (value: any, record: any) => {
+                return (
+                    <div>
+                        {value?.map((item: any, index: number) => (
+                            <div key={index}>
+                                {item?.uom}
+                            </div>
+                        ))}
+                    </div>
+                );
+            }
+        },
+        {
+            title: 'UCL',
+            dataIndex: 'parameters',
+            key: 'parameters',
+            render: (value: any, record: any) => {
+                return (
+                    <div>
+                        {value?.map((item: any, index: number) => (
+                            <div key={index}>
+                                {item?.ucl}
+                            </div>
+                        ))}
+                    </div>
+                );
+            }
+        },
+        {
+            title: 'LCL',
+            dataIndex: 'parameters',
+            key: 'parameters',
+            render: (value: any, record: any) => {
+                return (
+                    <div>
+                        {value?.map((item: any, index: number) => (
+                            <div key={index}>
+                                {item?.lcl}
+                            </div>
+                        ))}
+                    </div>
+                );
+            }
+        },
+        {
+            title: 'Deviation Allowed',
+            dataIndex: 'deviationAllowed',
+            key: 'deviationAllowed',
+            render: (value: boolean) => (value ? 'Yes' : 'No'),
+        },
+        {
+            title: 'Description',
+            dataIndex: 'description',
+            key: 'description',
+        },
+
+    ];
 };

@@ -1,7 +1,7 @@
 // src/component/commons/CommonImageComponent.tsx
 "use client";
 import React, { useState } from "react";
-import { Button, Row, Col, Form } from "antd";
+import { Button, Row, Col, Form } from "antd/es";
 import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
@@ -21,17 +21,17 @@ const CommonImageComponent: React.FC<ImageGridProps> = ({
 }) => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();
- const {  currentModule } = useSelector((state: any) => state.reduxData);
-   const router = useRouter();
+  const { currentModule } = useSelector((state: any) => state.reduxData);
+  const router = useRouter();
 
   const view = (id: any, eventType: string) => {
-     router.push(`/${currentModule}/${eventType}/${id}`);
-     dispatch(reduxSliceData({ key: 'eventType', data: eventType }));
-     dispatch(reduxSliceData({ key: 'eventId', data: id }));
+    router.push(`/${currentModule}/${eventType}/${id}`);
+    dispatch(reduxSliceData({ key: 'eventType', data: eventType }));
+    dispatch(reduxSliceData({ key: 'eventId', data: id }));
   };
   return (
     <Row
-      gutter={[40, 50]} 
+      gutter={[40, 50]}
       justify="start"
       style={{ gap: "40px", margin: "auto" }}
     >

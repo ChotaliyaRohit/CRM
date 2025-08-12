@@ -39,13 +39,7 @@ export const ParameterMasterColumns = (): ColumnsType<ParameterMasterDataType> =
     };
 
     const columns: ColumnsType<ParameterMasterDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Parameter Name',
             dataIndex: 'parameterName',

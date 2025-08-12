@@ -1,11 +1,11 @@
 import { PRODUCT_FEATURES_DATA } from "@/dummyData";
-import { Button } from "antd";
+import { Button } from "antd/es";
 import React from "react";
 
 const ProductFeatures: React.FC = () => {
-  
-  const productData  = PRODUCT_FEATURES_DATA;
-  
+
+  const productData = PRODUCT_FEATURES_DATA;
+
   const styles = {
     price: { fontSize: "36px", color: "#16B364", margin: "0 0 10px 0", fontWeight: 600 },
     text: { fontSize: "14px", color: "#9E9E9E", fontWeight: 500, margin: "0 0 10px 0" },

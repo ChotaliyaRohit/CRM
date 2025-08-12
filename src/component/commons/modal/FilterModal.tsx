@@ -12,9 +12,12 @@ interface FilterModalProps {
     body: React.ReactNode;
     className?: string;
     title?: string;
+    onFinish?: (values: any) => void;
+    buttonText?: Array<string>; // Optional button text array
+
 }
 
-const FilterModal: FC<FilterModalProps> = ({ body, className, title }) => {
+const FilterModal: FC<FilterModalProps> = ({ onFinish, buttonText, body, className, title }) => {
     const dispatch = useDispatch();
     const modals = useSelector((state: any) => state.modals);
     const [form] = Form.useForm();
@@ -27,9 +30,9 @@ const FilterModal: FC<FilterModalProps> = ({ body, className, title }) => {
         form.resetFields();
     };
 
-    const handleApply = () => {
+    const handleApply = async () => {
         const values = form.getFieldsValue();
-
+        await form.validateFields();
         dispatch(addCloseModal('filterModal'));
     };
 
@@ -42,14 +45,14 @@ const FilterModal: FC<FilterModalProps> = ({ body, className, title }) => {
             footer={null}
             className={`filter-modal ${className}`}
         >
-            <Form form={form} layout="vertical">
+            <Form form={form} layout="vertical" onFinish={onFinish}>
                 {body}
                 <div className="flex gap-4 mt-5 filter-btn-group">
                     <Button onClick={handleClear} className="btn-outline">
-                        Clear All
+                        {buttonText && buttonText[0] ? buttonText[0] : 'Clear All'}
                     </Button>
                     <Button type="primary" onClick={handleApply} className="btn-main">
-                        Apply Filter
+                        {buttonText && buttonText[1] ? buttonText[1] : 'Save'}
                     </Button>
                 </div>
             </Form>

@@ -1,6 +1,6 @@
 import SelectBox from "@/component/commons/selectbox/selectbox";
 import InputBox from "@/component/commons/commonInput/Input";
-import { Button, Form } from "antd";
+import { Form } from "antd/es";
 import { followUpOptions } from "@/utils/constant";
 
 const FollowUpForm = () => {
@@ -18,17 +18,17 @@ const FollowUpForm = () => {
           selectPlaceholder="Pricing/Closure/Classification"
         />
 
-        
+
         <InputBox
           label="Reason"
           name="reason"
           inputPlaceholder="Enter Reason"
-          isTextArea 
+          isTextArea
           max={200}
         />
       </div>
 
-     
+
     </Form>
   );
 };

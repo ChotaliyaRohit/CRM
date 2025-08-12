@@ -39,31 +39,23 @@ export const ProcessRecipeMasterColumns = (): ColumnsType<ProcessRecipeMasterDat
     };
 
     const columns: ColumnsType<ProcessRecipeMasterDataType> = [
-        {
-            title: 'Sr. No.',
-            dataIndex: 'id',
-            key: 'id',
-            width: 80,
-            sorter: { compare: commonSorter('id'), multiple: 1 },
-        },
+
         {
             title: 'Item Code',
             dataIndex: 'itemCode',
             key: 'itemCode',
-            width: 150,
             sorter: (a, b) => a.itemCode.localeCompare(b.itemCode),
             ellipsis: true,
         },
-       
-       {
+
+        {
             title: 'Material Grade ',
             dataIndex: 'materialGrade',
             key: 'materialGrade',
-            width: 150,
             sorter: (a, b) => a.materialGrade.localeCompare(b.materialGrade),
             ellipsis: true,
         },
-       
+
         {
             title: 'Status',
             dataIndex: 'status',
