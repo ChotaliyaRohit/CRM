@@ -941,7 +941,7 @@ export const DUMMY_JOB_DATA = Array.from({ length: 5 }, (_, i) => ({
     key: `${i + 1}`,
     no: i + 1,
     product: `MAT-MR-2025-000${(i + 1)}`,
-    jobDescription: `Job Description ${(i + 1)}`,
+    specification: `MAT-MR-2025-000${(i + 1)}`,
     qty: `${(i + 1) * 10} `,
     expectedDeliveryDate: `${(i + 1).toString().padStart(2, '0')}-08-2025`,
     description: `Description for Product ${(i + 1)}`,
@@ -1081,4 +1081,14 @@ export const DUMMY_PROCESS_RECIPE_INNER_DATA = Array.from({ length: 2 }, (_, i) 
     scheduleDate: `2025-07-10`,
     attachments: 'text.pdf',
     status: ['Active', 'Inactive'][i % 2],
+}));
+
+export const DUMMY_MAKE_TO_ORDER_DATA = Array.from({ length: 5 }, (_, i) => ({
+    key: `${i + 1}`,
+    no: i + 1,
+    product: `MAT-MR-2025-000${(i + 1)}`,
+    specification: `MAT-MR-2025-000${(i + 1)}`,
+    qty: `${(i + 1) * 10} `,
+    expectedDeliveryDate: `${(i + 1).toString().padStart(2, '0')}-08-2025`,
+    description: `Description for Product ${(i + 1)}`,
 }));

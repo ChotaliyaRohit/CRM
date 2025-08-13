@@ -25,7 +25,7 @@ export const JobDetailsColumns = (): ColumnsType<JobDetailsType> => {
 
 const columns: ColumnsType<JobDetailsType> = [
     {
-      title: 'Product',
+      title: 'Relevant Product',
       dataIndex: 'product',
       key: 'product',
       sorter: {
@@ -33,21 +33,21 @@ const columns: ColumnsType<JobDetailsType> = [
         multiple: 1
       },
     },
-    {
+  {
+      title: 'Specification',
+      dataIndex: 'specification',
+      key: 'specification',
+      sorter: {
+        compare: commonSorter('specification'),
+        multiple: 1
+      },
+    },
+        {
       title: 'Quantity',
       dataIndex: 'qty',
       key: 'qty',
       sorter: {
         compare: commonSorter('qty'),
-        multiple: 1
-      },
-    },
-        {
-      title: 'Job Description',
-      dataIndex: 'jobDescription',
-      key: 'jobDescription',
-      sorter: {
-        compare: commonSorter('jobDescription'),
         multiple: 1
       },
     },

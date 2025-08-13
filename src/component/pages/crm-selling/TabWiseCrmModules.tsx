@@ -15,7 +15,7 @@ import OpportunityForm from "@/component/forms/crm-selling/OpportunityForm";
 import OpportunityItemFields from "@/component/forms/crm-selling/OpportunityItemFields";
 import ProspectOpportunityFields from "@/component/forms/crm-selling/ProspectOpportunityForm";
 import ProspectOverviewForm from "@/component/forms/crm-selling/ProspectOverviewwForm";
-import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA, DUMMY_JOB_DATA, DUMMY_OPPORTUNITY_PRODUCT_DATA,DUMMY_SUPPLIER_RAW_MATERIAL_DATA } from "@/dummyData";
+import { DUMMY_CUSTOMER_PORTAL_USERS, DUMMY_CUSTOMER_GROUP_CREDIT_LIMITS, DUMMY_DEALER_CREDIT_LIMITS, DUMMY_DEALER_DEFAULT_ACCOUNTS, DUMMY_DEALER_PORTAL_USERS, DUMMY_DEALER_SALES_TEAM, DUMMY_OPPORTUNITY_ITEMS, DUMMY_PROSPECT_LEADS, DUMMY_PROSPECT_OPPORTUNITIES, DUMMY_QUOTATION_PAYMENT_SCHEDULE, DUMMY_QUOTATION_PRODUCTS, DUMMY_QUOTATION_TAXES_CHARGES, DUMMY_SALES_ORDER_PAYMENT_SCHEDULE, DUMMY_SALES_ORDER_PRODUCTS, DUMMY_SALES_ORDER_SALES_TEAM, DUMMY_SALES_ORDER_TAXES_CHARGES, DUMMY_SALES_PARTNER_TARGETS, DUMMY_SALES_PERSON_TARGETS, DUMMY_TERRITORY_TARGETS, DUMMY_PROPERTY_DATA, DUMMY_CUSTOMER_SPECIFICATION_OPTIONS, DUMMY_CUSTOMER_TYPE_PRICING, DUMMY_PRODUCT_DATA, DUMMY_JOB_DATA, DUMMY_OPPORTUNITY_PRODUCT_DATA,DUMMY_SUPPLIER_RAW_MATERIAL_DATA, DUMMY_MAKE_TO_ORDER_DATA } from "@/dummyData";
 import { reduxSliceData, addOpenModal } from "@/redux/features/reduxData";
 import { COMMON_TEXTS, MODULES } from "@/utils/enums";
 import { Button, Form, message, Tabs } from "antd/es";
@@ -84,6 +84,7 @@ import ProductInformation from "@/component/forms/crm-selling/ProductInformation
 import ProductFeatures from "@/component/forms/crm-selling/ProductFeatures";
 import CustomerAddressForm from "@/component/forms/crm-selling/CustomerAddressForm";
 import CustomerContactForm from "@/component/forms/crm-selling/CustomerContactForm";
+import { MakeToOrderColumns } from "@/component/columns/crm-selling/MakeToOrderColumns";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
@@ -248,6 +249,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
             { key: "lead-contacts", tab: "Contacts", hasForm: true, component: LeadContactForm },
             { key: "lead-product-list", tab: "Product List", hasForm: false, data:DUMMY_PRODUCT_DATA, columns: ProductDetailsColumns() },
             { key: "lead-job-list", tab: "Job Work List", hasForm: false, data:DUMMY_JOB_DATA, columns: JobDetailsColumns() },
+            { key: "lead-make-to-order-list", tab: "Make To Order", hasForm: false, data:DUMMY_MAKE_TO_ORDER_DATA, columns: MakeToOrderColumns() },
             ],
 
         [MODULES.SUPPLIER]: [
@@ -483,6 +485,9 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     const tabsToRender = salesTypeTabs[fromModule] || [];
     const filteredTabs = tabsToRender.filter(tab => {
       if (tab.key === "lead-product-list" && !requirementType.includes("catelog")) {
+        return false;
+      }
+      if (tab.key === "lead-make-to-order-list" && !requirementType.includes("makeToOrder")) {
         return false;
       }
       if (tab.key === "lead-job-list" && !requirementType.includes("jobWork")) {

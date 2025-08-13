@@ -13,32 +13,44 @@ import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
 import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
 import { LeadSourceColumns } from '@/component/columns/crm-selling/LeadSourceColumn';
+import { useFetchData } from '@/utils/api/useFetchData';
+import service from '@/component/commons/service/service';
+import _ from 'lodash';
 
 const LeadSourceListPage: React.FC = () => {
     const { eventType } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_LEAD_SOURCE_ITEMS);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_SOURCE })); // Set current module
     }, [eventType, pathname, dispatch]);
 
-    const handleSaveInlineEdit = async (updatedRecord: any) => {
-        return new Promise<void>(resolve => {
-            setTimeout(() => {
-                setTableData(prevData =>
-                    prevData.map(row => (row.key === updatedRecord.key ? updatedRecord : row))
-                );
-                message.success(`Data for ${updatedRecord.sourceName} saved successfully!`);
-                resolve();
-            }, 500);
-        });
-    };
+ const [tableData, setTableData] = useState(DUMMY_LEAD_SOURCE_ITEMS);
+
 
     const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
+    };
+
+    
+    const moveRow = (dragIndex: number, hoverIndex: number) => {
+      console.log("Moving row from index", dragIndex, "to index", hoverIndex);
+      // Store previous order
+      const prevOrder = tableData.map(item => item.key);
+
+      const newData = _.cloneDeep(tableData);
+      const [removed] = newData.splice(dragIndex, 1);
+      newData.splice(hoverIndex, 0, removed);
+
+      // Store new order
+      const newOrder = newData.map(item => item.key);
+
+      console.log("Previous order:", prevOrder);
+      console.log("New order:", newOrder);
+
+      setTableData(newData);
     };
 
     return (
@@ -49,10 +61,12 @@ const LeadSourceListPage: React.FC = () => {
                         columns={LeadSourceColumns()}
                         data={tableData}
                         allowInlineEdit={false}
-                        onSaveInlineEdit={handleSaveInlineEdit}
+                        // onSaveInlineEdit={handleSaveInlineEdit}
                         allowRowSelect={true} // Enable row selection
                         onRowSelect={handleRowSelect} // Pass callback for selection changes
                         selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys
+                        isDrag={true} // Enable drag and drop
+                        moveRow={moveRow} // Pass the moveRow function
                     />
                 </Form>
         </>
