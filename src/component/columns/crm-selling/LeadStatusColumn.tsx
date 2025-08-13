@@ -72,7 +72,7 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
                 multiple: 1
             },
             ellipsis: true,
-        }, { title: 'Display Order', dataIndex: 'displayOrder', key: 'displayOrder' },
+        },
         {
             title: 'Display Order',
             dataIndex: 'displayOrder',
@@ -81,24 +81,25 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
                 compare: commonSorter('displayOrder'),
                 multiple: 1
             },
-        }, {
-            title: 'Created By',
-            dataIndex: 'createdBy',
-            key: 'createdBy',
-            sorter: {
-                compare: commonSorter('createdBy'),
-                multiple: 1
-            },
         },
-        {
-            title: 'Last Updated',
-            dataIndex: 'modifiedDate',
-            key: 'modifiedDate',
-            sorter: {
-                compare: commonSorter('modifiedDate'),
-                multiple: 1
-            },
-        },
+        // {
+        //     title: 'Created By',
+        //     dataIndex: 'createdBy',
+        //     key: 'createdBy',
+        //     sorter: {
+        //         compare: commonSorter('createdBy'),
+        //         multiple: 1
+        //     },
+        // },
+        // {
+        //     title: 'Last Updated',
+        //     dataIndex: 'modifiedDate',
+        //     key: 'modifiedDate',
+        //     sorter: {
+        //         compare: commonSorter('modifiedDate'),
+        //         multiple: 1
+        //     },
+        // },
         {
             title: 'Status',
             dataIndex: 'isActive',

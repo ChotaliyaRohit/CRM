@@ -24,19 +24,19 @@ const LeadStatusList: React.FC = () => {
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
     // Do uncomment when API is ready
-    //  const {
-    //     // data:DUMMY_LEAD_LISTING_DATA,
-    //     data: tableData,
-    //     loading,
-    //     error,
-    //     totalItems,
-    //     fetchData: fetchLeads
-    //     // } = useFetchData<any>('machine-parts'
-    // } = useFetchData<any>(service.API_URL.leadStatus.listing
-    //     , {
-    //         isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-    //     }
-    // ); 
+    const {
+        // data:DUMMY_LEAD_LISTING_DATA,
+        data: tableData,
+        loading,
+        error,
+        totalItems,
+        fetchData: fetchLeads
+        // } = useFetchData<any>('machine-parts'
+    } = useFetchData<any>(service.API_URL.leadStatus.listing
+        , {
+            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+        }
+    );
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_STATUS }));
     }, [eventType, pathname, dispatch]);
@@ -84,8 +84,8 @@ const LeadStatusList: React.FC = () => {
             <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                 <CommonTableComponent
                     columns={LeadStatusColumns()}
-                    data={DUMMY_LEAD_LISTING_DATA}
-                    // data={tableData}   //do uncomment while api call
+                    // data={DUMMY_LEAD_LISTING_DATA}
+                    data={tableData}   //do uncomment while api call
                     allowInlineEdit={false}
                     allowRowSelect={true}
                     onRowSelect={handleRowSelect}

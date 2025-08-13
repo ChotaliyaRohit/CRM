@@ -218,7 +218,7 @@ const TableComponent = <T extends { key: React.Key }>({
   }
 
   useEffect(() => {
-    if (!historyId && commonPagination?.pageIndex == 1) {
+    if (commonPagination?.pageIndex == 1) {
       setCurrentPage(1)
     }
   }, [commonPagination]);

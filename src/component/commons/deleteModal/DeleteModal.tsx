@@ -5,14 +5,17 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { closeIcon, cnfrmIcon, saveIcon } from '@/utils/icons/icons';
 
-import { addCloseModal } from '@/redux/features/reduxData';
+import { addCloseModal, pagination } from '@/redux/features/reduxData';
 import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import { useFetchData } from '@/utils/api/useFetchData';
 
 const DeleteModal = ({ id, deleteUrl }: any) => {
     const modals = useSelector((state: any) => state.modals);
     const { deleteModalId } = useSelector((state: any) => state.reduxData);
     const { deleteItem } = useCrudOperations(deleteUrl);
-
+    const { fetchData } = useFetchData<any>(deleteUrl, {
+        isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+    })
     const dispatch = useDispatch();
 
     const handleCancel = () => {
@@ -21,8 +24,15 @@ const DeleteModal = ({ id, deleteUrl }: any) => {
     console.log(deleteModalId, deleteUrl, 'deleteModalId');
     const handleSave = async () => {
         try {
-            return
-            let response = await deleteItem(deleteModalId);
+            // return
+            let response: any = await deleteItem(deleteModalId);
+            console.log(response, 'response');
+
+            if (response?.apiStatus) {
+                dispatch(addCloseModal('deleteModal'));
+                let response: any = await fetchData()
+                dispatch(pagination({ pageIndex: 1, pageSize: 10 }))
+            }
             console.log(response, 'response');
         } catch (error) {
             console.error('Error saving data:', error);
