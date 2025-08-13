@@ -195,8 +195,12 @@ const TableComponent = <T extends { key: React.Key }>({
   const [tableData, setTableData] = useState(data);
 
   useEffect(() => {
+        if (activeTab) {
+      setPageSize(process.env.NEXT_PUBLIC_TABLE_PAGE)
+    }
+
     setTableData(data);
-  }, [data]);
+  }, [data, activeTab]);
 
 
   const isEditing = (record: T) => record.key === editingKey;
@@ -215,7 +219,7 @@ const TableComponent = <T extends { key: React.Key }>({
   };
 
   useEffect(() => {
-    if (!historyId && commonPagination?.pageIndex == 1) {
+    if (commonPagination?.pageIndex == 1) {
       setCurrentPage(1);
     }
   }, [commonPagination]);
