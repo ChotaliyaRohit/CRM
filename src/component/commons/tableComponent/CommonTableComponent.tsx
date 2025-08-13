@@ -2,18 +2,13 @@
 
 import { Table, Button, Space, Tooltip, Form, Input, Typography, Popconfirm, message } from 'antd/es'
 import { EditOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { ColumnsType, TableProps } from 'antd/es/table'
 import { usePathname } from 'next/navigation'
 import Loader from '../loader/Loader'
 import { setSearchText, reduxSliceData, pagination } from '@/redux/features/reduxData'
 import { deleteIcon, editIcon, vieweyeIcon } from '@/utils/icons/icons'
-import { DndProvider, useDrag, useDrop } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
-import _ from 'lodash'
-import { DraggableBodyRow } from './DraggableBodyRow'
-
 
 
 interface EditableCellProps extends React.HTMLAttributes<HTMLElement> {
@@ -153,8 +148,6 @@ interface TableComponentProps<T> {
   selectedRowKeys?: React.Key[]; // NEW PROP: Controlled selected row keys (optional)
   onDelete?: (key: React.Key) => void; // NEW PROP: Callback for delete action
   deleteOnly?: boolean; // NEW PROP: If true, only delete action is allowed
-  isDrag?: boolean; // NEW PROP: To enable drag-and-drop functionality
-  moveRow?: (dragIndex: number, hoverIndex: number) => void; // NEW PROP: Function to handle row movement in drag-and-drop
 }
 
 const TableComponent = <T extends { key: React.Key }>({
@@ -175,61 +168,66 @@ const TableComponent = <T extends { key: React.Key }>({
   selectedRowKeys: controlledSelectedRowKeys, // For controlled usage
   onDelete = () => { },
   deleteOnly = false, // Default to false
-  isDrag = false, // NEW PROP: To enable drag-and-drop functionality
-  moveRow, // NEW PROP: Function to handle row movement in drag-and-drop
 }: TableComponentProps<T>) => {
   const dispatch = useDispatch()
   const [form] = Form.useForm();
-  const [editingKey, setEditingKey] = useState<React.Key>("");
-  const [internalSelectedRowKeys, setInternalSelectedRowKeys] = useState<React.Key[]>([]);
-  const [pageSize, setPageSize] = useState(process.env.NEXT_PUBLIC_TABLE_PAGE as any);
-  const [currentPage, setCurrentPage] = useState(1);
-  const pathname = usePathname();
+  const [editingKey, setEditingKey] = useState<React.Key>('');
+  const [internalSelectedRowKeys, setInternalSelectedRowKeys] = useState<React.Key[]>([]); // Internal state for selected rows
 
-  const activeTab = useSelector((state: any) => state.currentActiveTab);
-  const { loadingApiStatus, historyId } = useSelector((state: any) => state.reduxData);
-  const commonPagination = useSelector((state: any) => state.pagination);
-  const modals = useSelector((state: any) => state.modals);
+  const [pageSize, setPageSize] = useState(process.env.NEXT_PUBLIC_TABLE_PAGE as any)
+  const activeTab = useSelector((state: any) => state.currentActiveTab)
+  const { loadingApiStatus, historyId, filterModal } = useSelector((state: any) => state.reduxData)
+  const commonPagination = useSelector((state: any) => state.pagination)
 
-  // State for draggable data
-  const [tableData, setTableData] = useState(data);
-
-  useEffect(() => {
-        if (activeTab) {
-      setPageSize(process.env.NEXT_PUBLIC_TABLE_PAGE)
-    }
-
-    setTableData(data);
-  }, [data, activeTab]);
-
+  const [currentPage, setCurrentPage] = useState(1)
+  const pathname = usePathname()
 
   const isEditing = (record: T) => record.key === editingKey;
 
   const handlePageChange = (page: any, pageSize: any) => {
-    dispatch(pagination({ pageIndex: page, pageSize }));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setCurrentPage(page);
-    setPageSize(pageSize);
-    pathname?.includes("hmi-offline") && dispatch(setSearchText(""));
-    dispatch(reduxSliceData({ key: "isResetFilter", data: false }));
-  };
+    dispatch(pagination({ pageIndex: page, pageSize }))
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setCurrentPage(page)
+    setPageSize(pageSize)
+    pathname?.includes('hmi-offline') && dispatch(setSearchText(''));
+    dispatch(reduxSliceData({ key: 'isResetFilter', data: false }));
+  }
+
+  useEffect(() => {
+    if (activeTab) {
+      setPageSize(process.env.NEXT_PUBLIC_TABLE_PAGE)
+    }
+  }, [activeTab])
+
+  const handleChange = (currentpagination: any, filters: any, sorter: any) => {
+    const { current: pageIndex, pageSize } = currentpagination
+    const sortColumn = sorter?.column?.dataIndex
+    const sortOrder = sorter.order === 'descend' ? 'desc' : 'asc'
+
+    const payload: any = { pageIndex, pageSize }
+
+    if (sortColumn) {
+      payload.sortColumn = sortColumn
+      payload.sortOrder = sortOrder
+    }
+    dispatch(pagination(payload))
+  }
 
   const handlePageSizeChange = (current: any, size: any) => {
-    setPageSize(size);
-  };
+    setPageSize(size)
+  }
 
   useEffect(() => {
     if (commonPagination?.pageIndex == 1) {
-      setCurrentPage(1);
+      setCurrentPage(1)
     }
   }, [commonPagination]);
-
+  const modals = useSelector((state: any) => state.modals);
   useEffect(() => {
     if (modals?.filterModal) {
-      setEditingKey("");
+      setEditingKey('')
     }
-  }, [modals?.filterModal]);
-
+  }, [modals?.filterModal])
   const edit = (record: T) => {
     form.setFieldsValue({ ...record });
     setEditingKey(record.key);
@@ -237,7 +235,7 @@ const TableComponent = <T extends { key: React.Key }>({
   };
 
   const cancel = () => {
-    setEditingKey("");
+    setEditingKey('');
   };
 
   const save = async (key: React.Key) => {
@@ -247,15 +245,15 @@ const TableComponent = <T extends { key: React.Key }>({
 
       if (onSaveInlineEdit) {
         await onSaveInlineEdit(updatedRecord);
-        message.success("Row updated successfully!");
+        message.success('Row updated successfully!');
       } else {
-        console.warn("onSaveInlineEdit not provided.");
-        message.warning("Save handler not provided. Data not persisted.");
+        console.warn('onSaveInlineEdit prop not provided. Data will not be persisted.');
+        message.warning('Save handler not provided. Data not persisted.');
       }
-      setEditingKey("");
+      setEditingKey('');
     } catch (errInfo) {
-      console.error("Validation Failed:", errInfo);
-      message.error("Validation failed. Please check inputs.");
+      console.error('Validation Failed:', errInfo);
+      message.error('Validation failed. Please check inputs.');
     }
   };
 
@@ -280,8 +278,8 @@ const TableComponent = <T extends { key: React.Key }>({
               dataIndex: col.dataIndex,
               title: col.title,
               editing: isEditing(record),
-              inputComponent: (col as any).inputComponent, 
-              inputProps: (col as any).inputProps,       
+              inputComponent: (col as any).inputComponent, // Type assertion
+              inputProps: (col as any).inputProps,       // Type assertion
             }),
           };
         }
@@ -305,23 +303,37 @@ const TableComponent = <T extends { key: React.Key }>({
               </Popconfirm>
             </Space>
           ) : (
+            // <Button
+            //   type="link"
+            //   icon={<EditOutlined />}
+            //   disabled={editingKey !== ''}
+            //   onClick={() => edit(record)}
+            // />
             <div className="action-icon flex items-center">
-              {!deleteOnly && (
-                <>
-                  <Button onClick={() => edit(record)} title="Edit" disabled={editingKey !== ""}>
-                    Edit
-                  </Button>
-                  <Button title="View">View</Button>
-                </>
-              )}
-              <Button title="Delete" onClick={() => onDelete(record.key)}>
-                Delete
+              {!deleteOnly && (<> <Button
+                onClick={() => edit(record)}
+                title='Edit'
+                disabled={editingKey !== ''}
+              >
+                {editIcon}
+              </Button>
+                <Button
+                  title='View'
+                >
+                  {vieweyeIcon}
+                </Button> </>)}
+              <Button
+                title='Delete'
+                onClick={() => onDelete(record.key)}
+              >
+                {deleteIcon}
               </Button>
             </div>
           );
         },
       });
     }
+
     return baseColumns;
   };
 
@@ -359,60 +371,44 @@ const TableComponent = <T extends { key: React.Key }>({
     };
   };
 
-  const tableNode = (
-    <Form form={form} component={false}>
-    <Table
-  scroll={scroll ? { x: scroll } : undefined}
-  defaultExpandAllRows={defaultExpandAllRows}
-  expandable={expandable}
-  columns={getColumns()}
-  dataSource={isDrag ? tableData : data}
-  loading={{ spinning: !!loadingApiStatus }}
-  onChange={handlePageChange}
-  rowSelection={getRowSelection()}
-  pagination={
-    paginationShow === false
-      ? false
-      : {
-          total: totalRecords,
-          current: currentPage,
-          pageSize,
-          pageSizeOptions: ["10", "50", "100", "500", "1000"],
-          showSizeChanger: true,
-          onChange: handlePageChange,
-          onShowSizeChange: handlePageSizeChange,
-          position: ["bottomCenter"],
-          showQuickJumper: true,
-        }
-  }
-  className={`block-table overflow-auto rounded-[1rem] shadow-md ${className}`}
-  components={
-    isDrag
-      ? {
-          body: {
-            row: (rowProps: any) => (
-              <DraggableBodyRow
-                {...rowProps}
-                index={rowProps['data-row-key'] !== undefined ? tableData.findIndex((item: any) => item.key === rowProps['data-row-key']) : undefined}
-                moveRow={moveRow}
-              />
-            ),
-          },
-        }
-      : {
-          body: {
-            cell: EditableCell,
-          },
-        }
-  }
-  rowKey="key"
-  onRow={isDrag ? undefined : undefined}
-/>
-
-    </Form>
+  return (
+    <>
+      <Form form={form} component={false}>
+        <Table
+          scroll={scroll ? { x: scroll } : undefined}
+          defaultExpandAllRows={defaultExpandAllRows}
+          expandable={expandable}
+          columns={getColumns()}
+          dataSource={data && data.length > 0 && !loadingApiStatus ? data : []}
+          loading={{ spinning: !!loadingApiStatus, indicator: <Loader /> }}
+          onChange={handleChange}
+          {...(rowClassName && { rowClassName })}
+          rowSelection={getRowSelection()} // Pass row selection config here
+          pagination={
+            paginationShow === false ? false :
+              {
+                total: totalRecords,
+                current: currentPage,
+                pageSize,
+                pageSizeOptions: ['10', '50', '100', '500', '1000'],
+                showSizeChanger: true,
+                onChange: handlePageChange,
+                onShowSizeChange: handlePageSizeChange,
+                position: ['bottomCenter'],
+                showQuickJumper: true,
+              }
+          }
+          className={`block-table overflow-auto rounded-[1rem] shadow-md ${className}`}
+          components={{
+            body: {
+              cell: EditableCell,
+            },
+          }}
+          rowKey="key"
+        />
+      </Form>
+    </>
   );
-
-  return isDrag ? <DndProvider backend={HTML5Backend}>{tableNode}</DndProvider> : tableNode;
 };
 
 export default TableComponent;

@@ -27,48 +27,48 @@ const LeadSourceListPage: React.FC = () => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_SOURCE })); // Set current module
     }, [eventType, pathname, dispatch]);
 
- const [tableData, setTableData] = useState(DUMMY_LEAD_SOURCE_ITEMS);
+    const [tableData, setTableData] = useState(DUMMY_LEAD_SOURCE_ITEMS);
 
 
     const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
     };
 
-    
+
     const moveRow = (dragIndex: number, hoverIndex: number) => {
-      console.log("Moving row from index", dragIndex, "to index", hoverIndex);
-      // Store previous order
-      const prevOrder = tableData.map(item => item.key);
+        console.log("Moving row from index", dragIndex, "to index", hoverIndex);
+        // Store previous order
+        const prevOrder = tableData.map(item => item.key);
 
-      const newData = _.cloneDeep(tableData);
-      const [removed] = newData.splice(dragIndex, 1);
-      newData.splice(hoverIndex, 0, removed);
+        const newData = _.cloneDeep(tableData);
+        const [removed] = newData.splice(dragIndex, 1);
+        newData.splice(hoverIndex, 0, removed);
 
-      // Store new order
-      const newOrder = newData.map(item => item.key);
+        // Store new order
+        const newOrder = newData.map(item => item.key);
 
-      console.log("Previous order:", prevOrder);
-      console.log("New order:", newOrder);
+        console.log("Previous order:", prevOrder);
+        console.log("New order:", newOrder);
 
-      setTableData(newData);
+        setTableData(newData);
     };
 
     return (
         <>
             <CrmCommonHeader />
-                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CommonTableComponent
-                        columns={LeadSourceColumns()}
-                        data={tableData}
-                        allowInlineEdit={false}
-                        // onSaveInlineEdit={handleSaveInlineEdit}
-                        allowRowSelect={true} // Enable row selection
-                        onRowSelect={handleRowSelect} // Pass callback for selection changes
-                        selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys
-                        isDrag={true} // Enable drag and drop
-                        moveRow={moveRow} // Pass the moveRow function
-                    />
-                </Form>
+            <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+                <CommonTableComponent
+                    columns={LeadSourceColumns()}
+                    data={tableData}
+                    allowInlineEdit={false}
+                    // onSaveInlineEdit={handleSaveInlineEdit}
+                    allowRowSelect={true} // Enable row selection
+                    onRowSelect={handleRowSelect} // Pass callback for selection changes
+                    selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys
+                // isDrag={true} // Enable drag and drop
+                // moveRow={moveRow} // Pass the moveRow function
+                />
+            </Form>
         </>
     );
 };
