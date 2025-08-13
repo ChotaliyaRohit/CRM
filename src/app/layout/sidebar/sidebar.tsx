@@ -89,6 +89,12 @@ const Sidebar = ({ resCollapsed }: any) => {
     if (pathname.includes('edit') || params?.type === 'edit') mode = 'edit';
     if (pathname.includes('view') || params?.type === 'view') mode = 'view';
     if (pathname.includes('add')) mode = 'add';
+    let currentPath = mode ? '/' + pathname?.split('/')?.[1] : pathname
+    setSelectedKeys([currentPath])
+    const activeGroup: any = sidebarMenu?.find((group: any) =>
+      group.forms.some((form: any) => form?.formLink === currentPath)
+    );
+    (activeGroup) && setOpenKeys([`sub${activeGroup.formGroupId}`]); // Open the matching submenu
     dispatch(reduxSliceData({ key: 'currentPageMode', data: mode }));
   }, [pathname])
   const findFormByLink = (data: any, link: any) => {
@@ -122,18 +128,19 @@ const Sidebar = ({ resCollapsed }: any) => {
     }
   }, [permissionMenu])
 
-  useEffect(() => {
-    const activeGroup: any = sidebarMenu?.find((group: any) =>
-      group.forms.some((form: any) => form?.formLink === pathname)
-    );
+  // useEffect(() => {
+  //   const activeGroup: any = sidebarMenu?.find((group: any) =>
+  //     group.forms.some((form: any) => form?.formLink === pathname)
+  //   );
+  //   console.log(activeGroup, 'activeGroup');
 
-    if (activeGroup) {
+  //   if (activeGroup) {
 
-      setOpenKeys([`sub${activeGroup.formGroupId}`]); // Open the matching submenu
-    } else {
+  //     setOpenKeys([`sub${activeGroup.formGroupId}`]); // Open the matching submenu
+  //   } else {
 
-    }
-  }, [pathname, sidebarMenu]);
+  //   }
+  // }, [pathname, sidebarMenu]);
 
   const handleOpenChange = (keys: string[]) => {
     const latestOpenKey = keys.find((key) => !openKeys.includes(key));

@@ -30,14 +30,14 @@ const ParentChild = ({ children }: { children: any }) => {
     //     setIsMounted(true); 
     //   }
     // }, 100); 
-        router.push('/');
+    // router.push('/');
 
-        setIsMounted(true); 
+    setIsMounted(true);
 
   }, [router]);
 
   if (!isMounted) {
-    return null; 
+    return null;
   }
   return <div className={`block-main__top ${loadingApiStatus && !['/', '/machine-shop-planning', '/qc-check', '/chart'].includes(pathName) ? 'comman-loading' : ''}`}>{children}</div>;
 
