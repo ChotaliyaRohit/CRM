@@ -19,7 +19,7 @@ const RawMaterialForm: React.FC<RawMaterialFormProps> = ({ form, disabled }) => 
                     <InputBox
                         disabled={disabled}
                         label=" Material Type"
-                        name="name"
+                        name="materialType"
                         inputPlaceholder="Enter Material Type"
                         required
                         // rules={[{ required: true, message: 'Name is required!' }]}

@@ -9,6 +9,8 @@ import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFuncti
 import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
 import { Flex, Button, message } from 'antd/es';
 import { HeartOutlined } from '@ant-design/icons';
+import service from '@/component/commons/service/service';
+import SwitchComponent from '@/component/commons/switchComponent/SwitchComponent';
 
 interface RawMaterialDataType {
     key: string;
@@ -43,18 +45,34 @@ export const RawMaterialColumns = (): ColumnsType<RawMaterialDataType> => {
 
         {
             title: 'Material Type',
-            dataIndex: 'name',
-            key: 'name', sorter: {
-                compare: commonSorter('RawMaterialNamer'),
+            dataIndex: 'materialType',
+            key: 'materialType', sorter: {
+                compare: commonSorter('materialType'),
                 multiple: 1
             },
         },
 
 
+        // {
+        //     title: 'Last Updated',
+        //     dataIndex: 'lastUpdated',
+        //     key: 'lastUpdated',
+        // },
         {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
+            title: 'Status',
+            dataIndex: 'isActive',
+            key: 'isActive',
+            render: (_: any, record: any) => (
+                <SwitchComponent
+                    masterName="Raw Materials"
+                    formName="rawMaterials"
+                    idName="materialId"
+                    idValue={record.materialId}
+                    status={record.isActive}
+                    url={service?.API_URL?.rawMaterials?.listing} // adjust if endpoint differs
+                    disabled={!rolePermiListArray(fieldPermissions, 'CS')}
+                />
+            ),
         },
         {
             title: 'Action',
@@ -66,22 +84,22 @@ export const RawMaterialColumns = (): ColumnsType<RawMaterialDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.materialId, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record.materialId, COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.materialId, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.materialId, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

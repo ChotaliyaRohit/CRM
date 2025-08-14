@@ -26,19 +26,19 @@ const LeadTypeList: React.FC = () => {
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
     // Do uncomment when API is ready
 
-    // const {
-    //     // data:DUMMY_LEAD_LISTING_DATA,
-    //     data: tableData,
-    //     loading,
-    //     error,
-    //     totalItems,
-    //     fetchData: fetchLeadTypes
-    //     // } = useFetchData<any>('machine-parts'
-    // } = useFetchData<any>(service.API_URL.leadType.listing
-    //     , {
-    //         isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-    //     }
-    // );
+    const {
+        // data:DUMMY_LEAD_LISTING_DATA,
+        data: tableData,
+        loading,
+        error,
+        totalItems,
+        fetchData: fetchLeadTypes
+        // } = useFetchData<any>('machine-parts'
+    } = useFetchData<any>(service.API_URL.leadType.listing
+        , {
+            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+        }
+    );
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_TYPE }));
     }, [eventType, pathname, dispatch]);
@@ -86,8 +86,8 @@ const LeadTypeList: React.FC = () => {
             <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                 <CommonTableComponent
                     columns={LeadTypeColumns()}
-                    data={DUMMY_LEAD_TYPE_ITEMS}
-                    // data={tableData}     // Do uncomment when API is ready
+                    // data={DUMMY_LEAD_TYPE_ITEMS}
+                    data={tableData}     // Do uncomment when API is ready
                     allowInlineEdit={false}
                     allowRowSelect={true}
                     onRowSelect={handleRowSelect}

@@ -4,15 +4,16 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import { Form, Spin, message } from 'antd/es';
+import { Form, message } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import OpportunityTypeDetailsForm from '@/component/forms/crm-selling/OpportunityTypeDetailsForm';
-import { DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import service from '@/component/commons/service/service';
 import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import Loader from '@/component/commons/loader/Loader';
+import LeadTypeDetailsForm from '@/component/forms/crm-selling/LeadTypeForm';
 
 interface DynamicPageProps {
     params: {
@@ -28,13 +29,8 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
-    const [formData, setFormData] = useState<any | null>(null);
+    const [formData, setFormData] = useState<any>({});
 
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_TYPE }));
-        // Do uncomment when API is ready
-        // id ? fetchData() : setLoading(false);
-    }, [id]);
     const fetchData = async () => {
         setLoading(true);
         try {
@@ -48,24 +44,29 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
             }
         } catch (err) {
             message.error('Failed to load data.');
-            router.push(`/${module}`);
+            router.push(`/${currentModule}`);
         } finally {
-
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_TYPE }));
+        if (id) fetchData();
+        else setLoading(false);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [id]);
 
     const onFinish = async (values: any) => {
         try {
             await form.validateFields();
             if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                let response = await updateItem(id, values);
-                console.log(response, 'response');
+                const requestBody = { ...values, leadTypeId: id, isActive: true };
+                await updateItem(id, requestBody);
             } else {
-                let response = await createItem(values);
-                console.log(response, 'response');
+                const requestBody = { ...values, isActive: true };
+                await createItem(requestBody);
             }
-            // Redirect to listing page
             router.push(`/${currentModule}`);
         } catch (error) {
             console.error('Error saving data:', error);
@@ -75,22 +76,20 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed::', errorInfo);
     };
+
     return (
         <>
-            <CrmCommonHeader
-                isDynamicRoute={true}
-            />
-            {loading && id !== 'new' ? (
-                <Spin size="large" className="flex justify-center items-center h-full" />
+            <CrmCommonHeader isDynamicRoute />
+            {loading && currentPageMode !== COMMON_TEXTS.ADD ? (
+                <Loader />
             ) : (
                 <CommonFormForTab
                     initialValues={formData}
                     onFinish={onFinish}
                     form={form}
-                    body={<OpportunityTypeDetailsForm form={form} />}
+                    body={<LeadTypeDetailsForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
                     onFinishFailed={onFormFailed}
                 />
-
             )}
         </>
     );

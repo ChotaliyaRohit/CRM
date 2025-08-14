@@ -629,6 +629,15 @@ const API_URL = {
     export: 'lead-type/export',
     import: 'lead-type/import',
     delete: 'lead-type'
+  },
+  rawMaterials: {
+    listing: 'raw-materials',
+    add: 'raw-materials',
+    update: 'raw-materials',
+    getbyid: 'raw-materials',
+    export: 'raw-materials/export',
+    import: 'raw-materials/import',
+    delete: 'raw-materials'
   }
 };
 
