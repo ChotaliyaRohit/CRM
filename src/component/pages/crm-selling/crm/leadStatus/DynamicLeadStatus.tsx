@@ -56,11 +56,12 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
     const onFinish = async (values: any) => {
         try {
             await form.validateFields();
+            const baseRequestBody = { ...values, isActive: true };
             if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                const requestBody = { ...values, leadStatusId: id, isActive: true };
+                const requestBody = { ...baseRequestBody, leadStatusId: id };
                 await updateItem(id, requestBody);
             } else {
-                await createItem(values);
+                await createItem(baseRequestBody);
             }
             router.push(`/${currentModule}`);
         } catch (error) {
