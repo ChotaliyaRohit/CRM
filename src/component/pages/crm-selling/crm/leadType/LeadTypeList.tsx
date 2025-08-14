@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { Form, message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import { DUMMY_LEAD_STATUS_ITEMS, DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
+import { DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
@@ -14,11 +14,10 @@ import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import { LeadTypeColumns } from '@/component/columns/crm-selling/LeadTypeColumn';
 import service from '@/component/commons/service/service';
 import { useFetchData } from '@/utils/api/useFetchData';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 const LeadTypeList: React.FC = () => {
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
-    const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
-    console.log(moduleData, 'moduleData');
     const pathname = usePathname();
     const dispatch = useDispatch();
     // const [tableData, setTableData] = useState(DUMMY_LEAD_TYPE_ITEMS);
@@ -26,22 +25,11 @@ const LeadTypeList: React.FC = () => {
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
     // Do uncomment when API is ready
 
-    const {
-        // data:DUMMY_LEAD_LISTING_DATA,
-        data: tableData,
-        loading,
-        error,
-        totalItems,
-        fetchData: fetchLeadTypes
-        // } = useFetchData<any>('machine-parts'
-    } = useFetchData<any>(service.API_URL.leadType.listing
-        , {
-            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-        }
-    );
+    const { data } = useFetchData<any>(service.API_URL.leadType.listing, { isPaginated: false });
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_TYPE }));
     }, [eventType, pathname, dispatch]);
+    const filteredTableData = useFilteredData(data);
 
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
@@ -87,7 +75,7 @@ const LeadTypeList: React.FC = () => {
                 <CommonTableComponent
                     columns={LeadTypeColumns()}
                     // data={DUMMY_LEAD_TYPE_ITEMS}
-                    data={tableData}     // Do uncomment when API is ready
+                    data={filteredTableData}     // Do uncomment when API is ready
                     allowInlineEdit={false}
                     allowRowSelect={true}
                     onRowSelect={handleRowSelect}

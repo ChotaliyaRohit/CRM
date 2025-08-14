@@ -18,10 +18,6 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
     const [error, setError] = useState<string | null>(null);
     const [totalItems, setTotalItems] = useState<number>(0);
     const dispatch = useDispatch();
-    const { loadingApiStatus = true } = useSelector((state: any) => state.reduxData);
-    const moduleData = useSelector((state: any) => state.reduxData?.[`${module}_data`]) || [];
-
-    // Get common pagination state from Redux
     const commonPagination = useSelector((state: RootState) => state.pagination);
 
     const fetchData = useCallback(async () => {
@@ -48,7 +44,7 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
             );
 
             if (response?.data) {
-                setData(response?.data?.apiData);
+                setData(response?.data?.apiData || []);
 
                 setTotalItems(response?.data?.apiData?.totalRecords || response?.data?.apiData?.length || 0);
                 dispatch(reduxSliceData({ key: `${module}_data`, data: response?.data?.apiData }))
@@ -74,5 +70,5 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
         }
     }, [module]);
 
-    return { data: moduleData, loading, error, totalItems, fetchData };
+    return { data, loading, error, totalItems, fetchData };
 };

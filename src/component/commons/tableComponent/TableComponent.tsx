@@ -45,7 +45,7 @@ const TableComponent = <T extends object>({
     window.scrollTo({ top: 0, behavior: 'smooth' })
     setCurrentPage(page)
     setPageSize(pageSize)
-    pathname?.includes('hmi-offline') && dispatch(setSearchText(''));
+    dispatch(setSearchText(''));
     dispatch(reduxSliceData({ key: 'isResetFilter', data: false }));
     // setLoading(true)
   }

@@ -110,3 +110,8 @@ const CrmCommonHeader = ({
 }
 
 export default CrmCommonHeader
+
+// JUST FOR THE REFERENCE OF GETTING MODULE WISE DATA ::
+
+// const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
+// console.log(moduleData, 'moduleData');

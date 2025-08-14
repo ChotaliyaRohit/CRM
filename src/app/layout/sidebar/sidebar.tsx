@@ -9,13 +9,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { sidebarIcon } from '@/utils/functions/commonFunction';
-import PPCLogo from '../../../../public/images/Smart PPS.svg';
 import LogoIcon from '../../../../public/logo.png';
 import Logo from '../../../../public/ppsLogo2.png';
 import useFetchData from '@/utils/api/customFetchData';
 import sidebarMenuArray from './sidebarMenuArray';
-import service from '@/component/commons/service/service';
-import { addCloseModal, pagination, reduxSliceData } from '@/redux/features/reduxData';
+import { addCloseModal, pagination, reduxSliceData, setSearchText } from '@/redux/features/reduxData';
 import { Layout, Typography, Input, Menu, Button } from 'antd/es';
 
 
@@ -73,6 +71,7 @@ const Sidebar = ({ resCollapsed }: any) => {
       dispatch(reduxSliceData({ key: 'selectedFormId', data: formId }));
       dispatch(reduxSliceData({ key: 'currentPageMode', data: null }));
       router.push(link);
+      dispatch(setSearchText(''));
     } catch (error) {
       console.error("Error in handleMenuItemClick:", error);
     }

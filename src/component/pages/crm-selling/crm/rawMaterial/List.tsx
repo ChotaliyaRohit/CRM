@@ -14,34 +14,19 @@ import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import service from '@/component/commons/service/service';
 import { useFetchData } from '@/utils/api/useFetchData';
 import { RawMaterialColumns } from '@/component/columns/crm-selling/RawMaterialColumn';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 const List: React.FC = () => {
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
-    const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
-    console.log(moduleData, 'moduleData');
     const pathname = usePathname();
     const dispatch = useDispatch();
-    // const [tableData, setTableData] = useState(DUMMY_LEAD_TYPE_ITEMS);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const [filterForm] = Form.useForm(); // Form instance for the dynamic filter modal
-    // Do uncomment when API is ready
-
-    const {
-        // data:DUMMY_LEAD_LISTING_DATA,
-        data: tableData,
-        loading,
-        error,
-        totalItems,
-        fetchData: fetchLeadTypes
-        // } = useFetchData<any>('machine-parts'
-    } = useFetchData<any>(service.API_URL.rawMaterials.listing
-        , {
-            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-        }
-    );
+    const { data } = useFetchData<any>(service.API_URL.rawMaterials.listing, { isPaginated: false });
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.RAW_MATERIAL }));
     }, [eventType, pathname, dispatch]);
+    const filteredTableData = useFilteredData(data);
 
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
@@ -87,7 +72,7 @@ const List: React.FC = () => {
                 <CommonTableComponent
                     columns={RawMaterialColumns()}
                     // data={DUMMY_LEAD_TYPE_ITEMS}
-                    data={tableData}     // Do uncomment when API is ready
+                    data={filteredTableData}     // Do uncomment when API is ready
                     allowInlineEdit={false}
                     allowRowSelect={true}
                     onRowSelect={handleRowSelect}
