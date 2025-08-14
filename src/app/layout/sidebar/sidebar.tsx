@@ -71,7 +71,6 @@ const Sidebar = ({ resCollapsed }: any) => {
       dispatch(reduxSliceData({ key: 'selectedFormId', data: formId }));
       dispatch(reduxSliceData({ key: 'currentPageMode', data: null }));
       router.push(link);
-      dispatch(setSearchText(''));
     } catch (error) {
       console.error("Error in handleMenuItemClick:", error);
     }
@@ -95,6 +94,7 @@ const Sidebar = ({ resCollapsed }: any) => {
     );
     (activeGroup) && setOpenKeys([`sub${activeGroup.formGroupId}`]); // Open the matching submenu
     dispatch(reduxSliceData({ key: 'currentPageMode', data: mode }));
+    dispatch(setSearchText(''));
   }, [pathname])
   const findFormByLink = (data: any, link: any) => {
     return data?.map((group: any) => group.forms)?.flat()?.find((form: any) => form.formLink === link) || null;
