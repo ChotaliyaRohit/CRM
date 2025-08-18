@@ -236,7 +236,7 @@ const sidebarMenuArray = [
                 "formId": 31,
                 "formName": "stockItem",
                 "displayName": "Item Master",
-                "formLink": "/stock-item",
+                "formLink": "/item",
                 "formOrder": 2
             },
             {

@@ -5,7 +5,7 @@ import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { COMMON_TEXTS } from '@/utils/enums';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import { rolePermiListArray } from '@/utils/functions/commonFunction';
+import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFunction';
 import { editIcon, dltIcon, vieweyeIcon } from '@/utils/icons/icons';
 import { Flex, Button, message } from 'antd/es';
 import { HeartOutlined } from '@ant-design/icons';
@@ -44,19 +44,23 @@ export const MaterialGradeColumns = (): ColumnsType<MaterialGradeDataType> => {
 
         {
             title: 'Material Type ',
-            dataIndex: 'gradeName',
-            key: 'gradeName',
-            width: 150,
-            sorter: (a, b) => a.gradeName.localeCompare(b.gradeName),
+            dataIndex: 'materialTypeName',
+            key: 'materialTypeName',
             ellipsis: true,
+            sorter: {
+                compare: commonSorter('materialTypeName'),
+                multiple: 1
+            },
         },
         {
             title: 'Material Grade ',
-            dataIndex: 'gradeName',
-            key: 'gradeName',
-            width: 150,
-            sorter: (a, b) => a.gradeName.localeCompare(b.gradeName),
+            dataIndex: 'materialGradeName',
+            key: 'materialGradeName',
             ellipsis: true,
+            sorter: {
+                compare: commonSorter('materialGradeName'),
+                multiple: 1
+            },
         },
         // {
         //     title: 'Grade Name',
@@ -77,28 +81,27 @@ export const MaterialGradeColumns = (): ColumnsType<MaterialGradeDataType> => {
             title: 'Action',
             dataIndex: 'action',
             key: 'action',
-            width: 180,
             render: (_: any, record: any) => {
                 const canUpdate = rolePermiListArray(fieldPermissions, 'U');
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record?.materialGradeId, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record?.materialGradeId, COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record?.materialGradeId, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record?.materialGradeId, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

@@ -41,11 +41,11 @@ export const InstrumentMasterColumns = (): ColumnsType<InstrumentMasterDataType>
     const columns: ColumnsType<InstrumentMasterDataType> = [
 
         {
-            title: 'Instrument Name',
-            dataIndex: 'instrumentName',
-            key: 'instrumentName',
+            title: ' Name',
+            dataIndex: 'name',
+            key: 'name',
             fixed: 'left',
-            sorter: { compare: commonSorter('instrumentName'), multiple: 1 },
+            sorter: { compare: commonSorter('name'), multiple: 1 },
         },
         {
             title: 'Description',
@@ -56,15 +56,16 @@ export const InstrumentMasterColumns = (): ColumnsType<InstrumentMasterDataType>
 
         {
             title: 'Status',
-            dataIndex: 'status',
+            dataIndex: 'isActive',
+            key: 'isActive',
             render: (_: any, record: any) => (
                 <SwitchComponent
-                    masterName="Parts"
-                    formName='machinepartsdetails'
-                    idName="id"
-                    idValue={record.id}
-                    status={record.status}
-                    url={service?.API_URL?.machineparts?.listing}
+                    masterName="Instrument Master"
+                    formName="instrumentMaster"
+                    idName="instrumentId"
+                    idValue={record?.instrumentId}
+                    status={record?.isActive}
+                    url={service?.API_URL?.instrument?.listing} // adjust if endpoint differs
                     disabled={!rolePermiListArray(fieldPermissions, 'CS')}
                 />
             ),
@@ -78,16 +79,16 @@ export const InstrumentMasterColumns = (): ColumnsType<InstrumentMasterDataType>
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record?.instrumentId, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
-                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)} className="btn-outline">
+                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record?.instrumentId, COMMON_TEXTS.EDIT)} className="btn-outline">
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record?.instrumentId, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record?.instrumentId, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

@@ -1,42 +1,32 @@
-// src/component/pages/masters/InstrumentMasterList.tsx
+// src/component/pages/crm/opportunityType/LeadTypeList.tsx
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Form, Layout, message } from 'antd/es';
+import { Form, message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import { DUMMY_INSTRUMEENT, DUMMY_PARAMETER } from '@/dummyData';
+import { DUMMY_INSTRUMEENT } from '@/dummyData';
 import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
-import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
+import service from '@/component/commons/service/service';
+import { useFetchData } from '@/utils/api/useFetchData';
 import { InstrumentMasterColumns } from '@/component/columns/crm-selling/InstrumentMasterColumn';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
-const InstrumentMasterList: React.FC = () => {
+const List: React.FC = () => {
+    const { data } = useFetchData<any>(service.API_URL.instrument.listing, { isPaginated: false, currentModule: MODULES.INSTRUMEENT_MASTER });
+    const filteredTableData = useFilteredData(data);
     const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_INSTRUMEENT);
-    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
-    const [filterForm] = Form.useForm();
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.INSTRUMEENT_MASTER }));
     }, [eventType, pathname, dispatch]);
 
-    const handleSaveInlineEdit = async (updatedRecord: any) => {
-        return new Promise<void>(resolve => {
-            setTimeout(() => {
-                setTableData(prevData =>
-                    prevData.map(row => (row.key === updatedRecord.key ? updatedRecord : row))
-                );
-                message.success(`Data for ${updatedRecord.parameterName} saved successfully!`);
-                resolve();
-            }, 500);
-        });
-    };
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
         setSelectedKeys(selectedRowKeys);
@@ -65,8 +55,8 @@ const InstrumentMasterList: React.FC = () => {
                     return true;
             }
         });
-        setTableData(filteredData);
-        dispatch(addOpenModal(''));
+        // setTableData(filteredData);
+        dispatch(addOpenModal('')); // Close the modal
     };
 
     const handleFormFailed = (errorInfo: any) => {
@@ -76,22 +66,19 @@ const InstrumentMasterList: React.FC = () => {
 
     return (
         <>
-            <CrmCommonHeader addBtnTitle="Add Instrument" />
-            <Layout style={{ minHeight: '100vh' }} className='gap-4 bg-transparent layout-main'>
-                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    <CommonTableComponent
-                        columns={InstrumentMasterColumns()}
-                        data={tableData}
-                        allowInlineEdit={false}
-                        onSaveInlineEdit={handleSaveInlineEdit}
-                        allowRowSelect={true}
-                        onRowSelect={handleRowSelect}
-                        selectedRowKeys={selectedKeys}
-                    />
-                </Form>
-            </Layout>
+            <CrmCommonHeader deleteUrl={service.API_URL.instrument.delete} />
+            <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+                <CommonTableComponent
+                    columns={InstrumentMasterColumns()}
+                    data={filteredTableData}     // Do uncomment when API is ready
+                    allowInlineEdit={false}
+                    allowRowSelect={true}
+                    onRowSelect={handleRowSelect}
+                    selectedRowKeys={selectedKeys}
+                />
+            </Form>
         </>
     );
 };
 
-export default InstrumentMasterList;
+export default List;

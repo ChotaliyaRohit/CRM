@@ -13,30 +13,32 @@ interface InstrumentMasterFormProps {
 const InstrumentMasterForm: React.FC<InstrumentMasterFormProps> = ({ form, disabled }) => {
     return (
         <div className="p-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
                 <Skeleton active={true} loading={false}>
                     <InputBox
+                        required
                         label='Instrument'
-                        name='instrumentName'
+                        name='name'
                         disabled={disabled}
                         inputPlaceholder='Enter Instrument'
                         rows={4}
                         max={100}
                     />
                     <InputBox
+                        required
                         label='Description'
                         name='description'
                         disabled={disabled}
                         inputPlaceholder='Enter Description'
                         rows={4}
                         autoSize={{ minRows: 4, maxRows: 6 }}
-                        isTextArea
+                        // isTextArea
                         max={500}
                     />
 
-                    <Form.Item name="status" label="Status" valuePropName="checked" className="col-span-1">
+                    {/* <Form.Item name="status" label="Status" valuePropName="checked" className="col-span-1">
                         <Switch disabled={disabled} />
-                    </Form.Item>
+                    </Form.Item> */}
                 </Skeleton>
             </div>
         </div>

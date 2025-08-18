@@ -1,25 +1,37 @@
-// src/component/forms/materialGrade/MaterialGradeDetailsForm.tsx
 import React from 'react';
-import { Form, Typography } from 'antd/es';
+import { Typography } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
-import { commonOptions } from '@/utils/constant';
 
 const { Title } = Typography;
 
 interface MaterialGradeDetailsFormProps {
     form: any; // Ant Design form instance
     disabled?: boolean;
+    selectOptions?: any[]; // Options for the select box
 }
 
-const MaterialGradeDetailsForm: React.FC<MaterialGradeDetailsFormProps> = ({ form, disabled }) => {
+const MaterialGradeDetailsForm: React.FC<MaterialGradeDetailsFormProps> = ({ form, disabled, selectOptions }) => {
     return (
         <div >
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">
-                <SelectBox keyField='label' valueField='value' required disabled={disabled} label="Material Grade Type" name="materialGradeType" selectOptions={commonOptions} />
-                {/* <InputBox disabled={disabled} label="Material Grade type" name="materialGradeId" inputPlaceholder="Auto-Generated" /> */}
-                <InputBox disabled={disabled} label="Material Grade Name " name="materialGradeName" inputPlaceholder="Enter Material Grade Name" required />
-                {/* <TextArea label="Description" name="description" inputPlaceholder="Enter Description" rows={3} autoSize={{ minRows: 3, maxRows: 5 }} className="col-span-full" /> */}
+                <SelectBox
+                    selectPlaceholder="Select Material Type"
+                    keyField='materialId' // Use materialId as the value
+                    valueField='materialType' // Use materialType for display
+                    required
+                    disabled={disabled}
+                    label="Material Grade Type"
+                    name="materialTypeId" // Changed to materialTypeId to match the required output format
+                    selectOptions={selectOptions}
+                />
+                <InputBox
+                    disabled={disabled}
+                    label="Material Grade Name "
+                    name="materialGradeName"
+                    inputPlaceholder="Enter Material Grade Name"
+                    required
+                />
             </div>
         </div>
     );
