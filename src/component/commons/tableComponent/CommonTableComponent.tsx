@@ -273,25 +273,47 @@ const TableComponent = <T extends { key: React.Key }>({
         key: 'index',
         width: 80,
         render: (text: any, record: any, index: any) =>
-          // pathname?.includes('machine-shop-planning') || pathname?.includes('scheduling-play-ground')?
           currentPage * pageSize - pageSize + index + 1
-        // : (commonPagination?.pageIndex - 1) * commonPagination?.pageSize + index + 1,
       },
       ...columns?.map((col: any) => {
-        if ((col as any).editable) {
-          return {
-            ...col,
+        const originalRender = col.render;
+        return {
+          ...col,
+          render: (value: any, record: any, index: any) => {
+            // If parent provides a render, use it, but fallback to dash if value is empty
+            if (originalRender) {
+              const rendered = originalRender(value, record, index);
+              // If parent render returns null/undefined/empty string, show dash
+              if (
+                rendered === null ||
+                rendered === undefined ||
+                (typeof rendered === 'string' && rendered.trim() === '')
+              ) {
+                return <span className="text-gray-400">-</span>;
+              }
+              return rendered;
+            }
+            // Default: show dash if value is null/undefined/empty string
+            if (
+              value === null ||
+              value === undefined ||
+              (typeof value === 'string' && value.trim() === '')
+            ) {
+              return <span className="text-gray-400">-</span>;
+            }
+            return value;
+          },
+          ...(col.editable && {
             onCell: (record: T) => ({
               record,
               dataIndex: col.dataIndex,
               title: col.title,
               editing: isEditing(record),
-              inputComponent: (col as any).inputComponent, // Type assertion
-              inputProps: (col as any).inputProps,       // Type assertion
+              inputComponent: col.inputComponent,
+              inputProps: col.inputProps,
             }),
-          };
-        }
-        return col;
+          }),
+        };
       }),
     ];
 

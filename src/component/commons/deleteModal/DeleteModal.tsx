@@ -13,9 +13,6 @@ const DeleteModal = ({ id, deleteUrl }: any) => {
     const modals = useSelector((state: any) => state.modals);
     const { deleteModalId } = useSelector((state: any) => state.reduxData);
     const { deleteItem } = useCrudOperations(deleteUrl);
-    const { fetchData } = useFetchData<any>(deleteUrl, {
-        isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-    })
     const dispatch = useDispatch();
 
     const handleCancel = () => {
@@ -30,7 +27,6 @@ const DeleteModal = ({ id, deleteUrl }: any) => {
 
             if (response?.apiStatus) {
                 dispatch(addCloseModal('deleteModal'));
-                let response: any = await fetchData()
                 dispatch(pagination({ pageIndex: 1, pageSize: 10 }))
             }
             console.log(response, 'response');

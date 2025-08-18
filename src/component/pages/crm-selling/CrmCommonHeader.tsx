@@ -1,3 +1,4 @@
+'use client'
 import { formatModuleName } from '@/utils/functions/commonFunction'
 import { ReloadOutlined, PlusOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
 import { Button, Flex, Input } from 'antd/es'

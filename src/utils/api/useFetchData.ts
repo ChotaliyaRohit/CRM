@@ -10,6 +10,7 @@ const API_BASE_URL = API_URL.base
 interface FetchDataOptions {
     params?: Record<string, any>; // For additional query parameters
     isPaginated?: boolean; // New option to control pagination
+    currentModule?: string; // Optional module name for context
 }
 
 export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
@@ -19,6 +20,7 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
     const [totalItems, setTotalItems] = useState<number>(0);
     const dispatch = useDispatch();
     const commonPagination = useSelector((state: RootState) => state.pagination);
+    const modals = useSelector((state: any) => state.modals);
 
     const fetchData = useCallback(async () => {
         setLoading(true);
@@ -47,7 +49,7 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
                 setData(response?.data?.apiData || []);
 
                 setTotalItems(response?.data?.apiData?.totalRecords || response?.data?.apiData?.length || 0);
-                dispatch(reduxSliceData({ key: `${module}_data`, data: response?.data?.apiData }))
+                dispatch(reduxSliceData({ key: `${options?.currentModule || module}_data`, data: response?.data?.apiData }))
             }
         } catch (err: unknown) {
             const axiosError = err as AxiosError;
@@ -62,13 +64,12 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
             }, 1000);
             setLoading(false);
         }
-    }, [module, commonPagination, options?.params]); // Re-fetch only when these dependencies change
-
+    }, [module, commonPagination, options?.params, modals?.deleteModal]); // Re-fetch only when these dependencies change
     useEffect(() => {
-        if (module) {
+        if (modals && !modals.deleteModal) {
             fetchData();
         }
-    }, [module]);
+    }, [modals?.deleteModal]); // Re-fetch when module or delete modal state changes
 
     return { data, loading, error, totalItems, fetchData };
 };

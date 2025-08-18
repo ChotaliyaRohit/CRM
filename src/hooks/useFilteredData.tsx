@@ -6,19 +6,22 @@ import { useSelector } from 'react-redux';
  * @param data The original array of data to filter.
  * @returns The filtered array of data.
  */
-export const useFilteredData = (data: any[] = []) => {
-    // Get the search text from the Redux store
+export const useFilteredData = (data?: any) => {
+    const { currentModule } = useSelector((state: any) => state.reduxData)
+    const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
     const searchText = useSelector((state: any) => state.searchText);
-    const [filteredData, setFilteredData] = useState(data);
+    const [filteredData, setFilteredData] = useState(moduleData); // Initialize with module data
+
+    useEffect(() => {
+        setFilteredData(moduleData);
+    }, [moduleData]) // This effect is just to ensure the moduleData is logged when it changes
 
     useEffect(() => {
         const handler = setTimeout(() => {
-            // If there is no search text, show the original data
             if (!searchText?.trim()?.length) {
-                setFilteredData(data);
+                setFilteredData(moduleData);
             } else {
-                // Filter the data. This logic is now centralized here.
-                const newFilteredData = data?.filter(item =>
+                const newFilteredData = moduleData?.filter((item: any) =>
                     Object.values(item).some(value =>
                         String(value)?.trim().toLowerCase().includes(searchText?.trim().toLowerCase())
                     )
@@ -29,7 +32,7 @@ export const useFilteredData = (data: any[] = []) => {
         }, 300); // 300ms debounce
 
         return () => clearTimeout(handler);
-    }, [searchText, data]); // Re-run the effect when search text or original data changes
+    }, [searchText, moduleData]); // Re-run the effect when search text or original data changes
 
     return filteredData || [];
 };

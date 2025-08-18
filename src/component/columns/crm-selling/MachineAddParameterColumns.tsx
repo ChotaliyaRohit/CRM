@@ -6,7 +6,7 @@ import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFuncti
 import { useDispatch, useSelector } from 'react-redux';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS } from '@/utils/enums';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 interface ParameterDataType {
   key: string;
