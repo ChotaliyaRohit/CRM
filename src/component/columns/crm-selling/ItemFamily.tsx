@@ -42,10 +42,10 @@ export const ItemFamilyColumns = (): ColumnsType<ItemFamilyDataType> => {
     const columns: ColumnsType<ItemFamilyDataType> = [
         {
             title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
+            dataIndex: 'itemFamilyId',
+            key: 'itemFamilyId',
             fixed: 'left', sorter: {
-                compare: commonSorter('id'),
+                compare: commonSorter('itemFamilyId'),
                 multiple: 1
             },
         },
@@ -83,22 +83,22 @@ export const ItemFamilyColumns = (): ColumnsType<ItemFamilyDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.itemFamilyId || record.id, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record.itemFamilyId || record.id, COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.itemFamilyId || record.id, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.itemFamilyId || record.id, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

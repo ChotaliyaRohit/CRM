@@ -1,40 +1,35 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Form, Layout, message } from 'antd/es';
+import { Form } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import { DUMMY_SALES_STAGE_ITEMS } from '@/dummyData'; // Ensure this path is correct
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import CrmFilter from '@/component/pages/crm-selling/CrmFilter';
-import SideFilterPanel from '@/component/pages/crm-selling/CrmSideFilter';
 import { SalesStageColumns } from '@/component/columns/crm-selling/SalesStageColumn';
+import { useFetchData } from '@/utils/api/useFetchData';
+import service from '@/component/commons/service/service';
 
 const SalesStageListPage: React.FC = () => {
-    const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const { eventType } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_SALES_STAGE_ITEMS);
-    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
 
+    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+    const {
+        data: tableData,
+    } = useFetchData<any>(service.API_URL.salesStages.listing
+        , {
+            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+        }
+    );
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.SALES_STAGE })); // Set current module
     }, [eventType, pathname, dispatch]);
 
-    const handleSaveInlineEdit = async (updatedRecord: any) => {
-        return new Promise<void>(resolve => {
-            setTimeout(() => {
-                setTableData(prevData =>
-                    prevData.map(row => (row.key === updatedRecord.key ? updatedRecord : row))
-                );
-                message.success(`Data for ${updatedRecord.sourceName} saved successfully!`);
-                resolve();
-            }, 500);
-        });
-    };
+
 
     const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
@@ -48,7 +43,6 @@ const SalesStageListPage: React.FC = () => {
                         columns={SalesStageColumns()}
                         data={tableData}
                         allowInlineEdit={false}
-                        onSaveInlineEdit={handleSaveInlineEdit}
                         allowRowSelect={true} // Enable row selection
                         onRowSelect={handleRowSelect} // Pass callback for selection changes
                         selectedRowKeys={selectedKeys} // (Optional) Pass controlled selected keys

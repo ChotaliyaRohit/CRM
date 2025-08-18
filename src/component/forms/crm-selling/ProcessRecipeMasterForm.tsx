@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Typography, Skeleton, Switch } from 'antd/es';
+import { Typography, Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 import FilterModal from '@/component/commons/modal/FilterModal';
@@ -35,14 +35,14 @@ const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled 
           <InputBox
             disabled={disabled}
             label="Parameter Name"
-            name="parameterName"
+            name="name"
             inputPlaceholder="Parameter Name"
             required
           />
           <SelectBox
             disabled={disabled}
             label="Instrument"
-            name="instrument"
+            name="instrumentName"
             keyField="value"
             valueField="label"
             selectOptions={[
@@ -66,9 +66,6 @@ const ProcessRecipeMasterForm: React.FC<ParameterFormProps> = ({ form, disabled 
             inputPlaceholder="Description"
             required
           />
-          <Form.Item name="status" label="Status" valuePropName="checked" required>
-            <Switch disabled={disabled} />
-          </Form.Item>
         </Skeleton>
       </div>
       <Title level={4} style={{ marginBottom: "1.5rem" }}>Manage Process</Title>

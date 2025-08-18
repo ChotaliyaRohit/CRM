@@ -1,14 +1,15 @@
 'use client'
 import { reduxSliceData } from '@/redux/features/reduxData';
-import { MODULES } from '@/utils/enums';
+import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CrmCommonHeader from '../../CrmCommonHeader';
 import LeadSourceDetailsForm from '@/component/forms/crm-selling/LeadSourceDetailsForm';
-import { Layout, Spin, Form, Button, message } from 'antd/es';
-import { DUMMY_LEAD_SOURCE_ITEMS } from '@/dummyData';
+import {  Spin, Form,  message } from 'antd/es';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 interface LeadSourceDetailsPageProps {
     params: {
         id: string | null; // The dynamic ID from the URL
@@ -22,41 +23,51 @@ const DynamicLeadSourcePage: React.FC<LeadSourceDetailsPageProps> = ({ params })
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [leadSourceData, setLeadSourceData] = useState<any | null>(null);
+    const [formData, setFormData] = useState<any>({});
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.leadSource.listing);
+
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                if (id) {
+                    const data = await getById(id);
+                    setFormData(data);
+                    form.setFieldsValue(data);
+                } else {
+                    form.resetFields();
+                    setFormData({});
+                }
+            } catch (err) {
+                message.error('Failed to load data.');
+                router.push(`/${currentModule}`);
+            } finally {
+                setLoading(false);
+            }
+        };
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD_SOURCE }));
-        const fetchLeadSource = async () => {
-            setLoading(true);
-            const data = DUMMY_LEAD_SOURCE_ITEMS.find(source => source.key == id);
-            console.log('data', data, id);
+        if (id) fetchData();
+        else setLoading(false);
+    }, [id]);
 
-            if (data) {
-                setLeadSourceData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setLeadSourceData({});
-                form.resetFields();
+
+
+        const onFinish = async (values: any) => {
+            try {
+                await form.validateFields();
+                if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                    const requestBody = { ...values, leadSourceId: id, isActive: true };
+                    await updateItem(id, requestBody);
+                } else {
+                    await createItem(values);
+                }
+                router.push(`/${currentModule}`);
+            } catch (error) {
+                console.error('Error saving data:', error);
             }
-
-            setLoading(false);
         };
-
-        id ? fetchLeadSource() : setLoading(false);
-    }, [id, dispatch, form, router]);
-
-
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Contract Form Data:', values);
-            message.success('Contract saved successfully!');
-            // Implement your API call here to save the contract data
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
@@ -70,7 +81,7 @@ const DynamicLeadSourcePage: React.FC<LeadSourceDetailsPageProps> = ({ params })
             ) : (
                 <div >
                     <CommonFormForTab
-                        initialValues={leadSourceData}
+                        initialValues={formData}
                         onFinish={onFinish}
                         form={form}
                         body={<LeadSourceDetailsForm form={form} />}

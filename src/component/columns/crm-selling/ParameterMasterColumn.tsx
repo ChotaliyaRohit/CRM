@@ -42,10 +42,10 @@ export const ParameterMasterColumns = (): ColumnsType<ParameterMasterDataType> =
 
         {
             title: 'Parameter Name',
-            dataIndex: 'parameterName',
-            key: 'parameterName',
+            dataIndex: 'name',
+            key: 'name',
             fixed: 'left',
-            sorter: { compare: commonSorter('parameterName'), multiple: 1 },
+            sorter: { compare: commonSorter('name'), multiple: 1 },
         },
         {
             title: 'Description',
@@ -55,9 +55,9 @@ export const ParameterMasterColumns = (): ColumnsType<ParameterMasterDataType> =
         },
         {
             title: 'Instrument',
-            dataIndex: 'instrument',
-            key: 'instrument',
-            sorter: { compare: commonSorter('instrument'), multiple: 1 },
+            dataIndex: 'instrumentName',
+            key: 'instrumentName',
+            sorter: { compare: commonSorter('instrumentName'), multiple: 1 },
         },
         {
             title: 'Status',

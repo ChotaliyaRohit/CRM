@@ -6,11 +6,12 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Spin, message } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import { DUMMY_PARAMETER } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import ParameterMasterForm from '@/component/forms/crm-selling/ProcessRecipeMasterForm';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicPageProps {
     params: {
@@ -19,51 +20,61 @@ interface DynamicPageProps {
 }
 
 const DynamicParameterMaster: React.FC<DynamicPageProps> = ({ params }) => {
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.parameters.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [parameterData, setParameterData] = useState<any | null>(null);
+      const [formData, setFormData] = useState<any>({});
+        
+            const fetchData = async () => {
+                setLoading(true);
+                try {
+                    if (id) {
+                        const data = await getById(id);
+                        setFormData(data);
+                        form.setFieldsValue(data);
+                    } else {
+                        form.resetFields();
+                        setFormData({});
+                    }
+                } catch (err) {
+                    message.error('Failed to load data.');
+                    router.push(`/${currentModule}`);
+                } finally {
+                    setLoading(false);
+                }
+            };
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.PARAMETER_MASTER }));
-        const fetchProcess = async () => {
-            setLoading(true);
-            const data = DUMMY_PARAMETER.find(type => type.key === id);
-
-            if (data) {
-                setParameterData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setParameterData({});
-                form.resetFields();
-            } else {
-                // message.error('Parameter not found!');
-                // router.push('/masters/process-master');
-            }
-            setLoading(false);
-        };
-
-        fetchProcess();
+         if (id) fetchData();
+        else setLoading(false);
     }, [id, dispatch, form, router]);
 
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Parameter Master Form Data:', values);
-            message.success('Parameter saved successfully!');
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
+    
+        const onFinish = async (values: any) => {
+            try {
+                await form.validateFields();
+                if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                    const requestBody = { ...values, parameterId: id, isActive: true };
+                    await updateItem(id, requestBody);
+                } else {
+                    await createItem(values);
+                }
+                router.push(`/${currentModule}`);
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        };
+
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
         message.error('Form submission failed. Please check inputs.');
     };
-    const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
 
     return (
         <>
@@ -73,7 +84,7 @@ const DynamicParameterMaster: React.FC<DynamicPageProps> = ({ params }) => {
             ) : (
                 <CommonFormForTab
                     shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW}
-                    initialValues={parameterData}
+                    initialValues={formData}
                     onFinish={onFinish}
                     form={form}
                     body={<ParameterMasterForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}
