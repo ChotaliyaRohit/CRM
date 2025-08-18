@@ -125,16 +125,16 @@ export const LeadStatusColumns = (): ColumnsType<LeadStatusDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.leadStatusId  , COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
                         {canUpdate && (
-                            <Button title="Edit" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.EDIT)}>
+                            <Button title="Edit" className="btn-outline" onClick={() => handleClick(record.leadStatusId  , COMMON_TEXTS.EDIT)}>
                                 {editIcon}
                             </Button>
                         )}
                         {canDelete && (
-                            <Button title="Delete" className="btn-outline" onClick={() => handleClick(record.leadStatusId || record.id, COMMON_TEXTS.DELETE)}>
+                            <Button title="Delete" className="btn-outline" onClick={() => handleClick(record.leadStatusId  , COMMON_TEXTS.DELETE)}>
                                 {dltIcon}
                             </Button>
                         )}

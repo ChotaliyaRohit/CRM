@@ -1,9 +1,8 @@
 // src/component/forms/MarketSegmentDetailsForm.tsx
 import React from 'react';
-import { Form, Typography, Skeleton } from 'antd/es';
+import { Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 
-const { Title } = Typography;
 
 interface MarketSegmentDetailsFormProps {
     form: any; // Ant Design form instance
@@ -16,7 +15,7 @@ const MarketSegmentDetailsForm: React.FC<MarketSegmentDetailsFormProps> = ({ for
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         label="Market Segment"
-                        name="segmentName"
+                        name="name"
                         inputPlaceholder="Enter Market Segment Name"
                         max={100}
                     />

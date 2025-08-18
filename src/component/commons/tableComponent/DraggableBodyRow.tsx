@@ -1,14 +1,15 @@
+import { HolderOutlined } from "@ant-design/icons";
 import { useRef } from "react";
 import { useDrag, useDrop } from "react-dnd";
 
 const type = "DraggableBodyRow";
 
-export const DraggableBodyRow = ({ index, moveRow, className, style, ...restProps }:any) => {
-  const ref:any = useRef();
+export const DraggableBodyRow = ({ index, moveRow, className, style, ...restProps }: any) => {
+  const ref: any = useRef();
 
   const [, drop] = useDrop({
     accept: type,
-    hover(item:any, monitor) {
+    hover(item: any, monitor) {
       if (!ref.current) return;
       const dragIndex = item.index;
       const hoverIndex = index;
@@ -16,7 +17,7 @@ export const DraggableBodyRow = ({ index, moveRow, className, style, ...restProp
 
       const hoverBoundingRect = ref.current?.getBoundingClientRect();
       const hoverMiddleY = (hoverBoundingRect.bottom - hoverBoundingRect.top) / 2;
-      const clientOffset:any = monitor.getClientOffset();
+      const clientOffset: any = monitor.getClientOffset();
       const hoverClientY = clientOffset.y - hoverBoundingRect.top;
 
       if (dragIndex < hoverIndex && hoverClientY < hoverMiddleY) return;
@@ -46,6 +47,11 @@ export const DraggableBodyRow = ({ index, moveRow, className, style, ...restProp
         cursor: "move",
       }}
       {...restProps}
-    />
+    >
+      <td style={{ width: 30, textAlign: "center" }}>
+        <HolderOutlined style={{ fontSize: 16, color: "#888" }} />
+      </td>
+      {restProps.children}
+    </tr>
   );
 };

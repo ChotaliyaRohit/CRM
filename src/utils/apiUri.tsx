@@ -630,6 +630,78 @@ const API_URL = {
     import: 'lead-type/import',
     delete: 'lead-type'
   },
+  marketSegment: {
+    listing: 'market-segments',
+    add: 'market-segments',
+    update: 'market-segments',
+    getbyid: 'market-segments',
+    export: 'market-segments/export',
+    import: 'market-segments/import',
+    delete: 'market-segments'
+  },
+  processMasters: {
+    listing: 'process-masters',
+    add: 'process-masters',
+    update: 'process-masters',
+    getbyid: 'process-masters',
+    export: 'process-masters/export',
+    import: 'process-masters/import',
+    delete: 'process-masters'
+  },
+  salesStages: {
+    listing: 'sales-stages',
+    add: 'sales-stages',
+    update: 'sales-stages',
+    getbyid: 'sales-stages',
+    export: 'sales-stages/export',
+    import: 'sales-stages/import',
+    delete: 'sales-stages'
+  },
+  itemFamily: {
+    listing: 'item-family',
+    add: 'item-family',
+    update: 'item-family',
+    getbyid: 'item-family',
+    export: 'item-family/export',
+    import: 'item-family/import',
+    delete: 'item-family'
+  },
+  itemPropertyMasters: {
+    listing: 'item-property-masters',
+    add: 'item-property-masters',
+    update: 'item-property-masters',
+    getbyid: 'item-property-masters',
+    export: 'item-property-masters/export',
+    import: 'item-property-masters/import',
+    delete: 'item-property-masters'
+  },
+  itemSeries: {
+    listing: 'item-series',
+    add: 'item-series',
+    update: 'item-series',
+    getbyid: 'item-series',
+    export: 'item-series/export',
+    import: 'item-series/import',
+    delete: 'item-series'
+  },
+  parameters: {
+    listing: 'parameters',
+    add: 'parameters',
+    update: 'parameters',
+    getbyid: 'parameters',
+    export: 'parameters/export',
+    import: 'parameters/import',
+    delete: 'parameters'
+  },
+  itemType: {
+    listing: 'item-type',
+    add: 'item-type',
+    update: 'item-type',
+    getbyid: 'item-type',
+    export: 'item-type/export',
+    import: 'item-type/import',
+    delete: 'item-type'
+  },
   rawMaterials: {
     listing: 'raw-materials',
     add: 'raw-materials',

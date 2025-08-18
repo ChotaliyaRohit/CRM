@@ -42,17 +42,17 @@ export const ItemPropertyColumns = (): ColumnsType<ItemPropertyDataType> => {
     const columns: ColumnsType<ItemPropertyDataType> = [
         {
             title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
+            dataIndex: 'itemPropertyMasterId',
+            key: 'itemPropertyMasterId',
             fixed: 'left', sorter: {
-                compare: commonSorter('id'),
+                compare: commonSorter('itemPropertyMasterId'),
                 multiple: 1
             },
         },
         {
             title: 'Name ',
-            dataIndex: 'name',
-            key: 'name', sorter: {
+            dataIndex: 'propertyName',
+            key: 'propertyName', sorter: {
                 compare: commonSorter('ItemPropertyNamer'),
                 multiple: 1
             },
@@ -66,11 +66,11 @@ export const ItemPropertyColumns = (): ColumnsType<ItemPropertyDataType> => {
             },
         },
 
-        {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
-        },
+        // {
+        //     title: 'Last Updated',
+        //     dataIndex: 'lastUpdated',
+        //     key: 'lastUpdated',
+        // },
         {
             title: 'Action',
             dataIndex: 'action',
@@ -81,22 +81,22 @@ export const ItemPropertyColumns = (): ColumnsType<ItemPropertyDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.itemPropertyMasterId  , COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record.itemPropertyMasterId  , COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.itemPropertyMasterId  , COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.itemPropertyMasterId  , COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

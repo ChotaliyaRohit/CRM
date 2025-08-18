@@ -1,6 +1,6 @@
 // src/component/forms/masters/ProcessMasterForm.tsx
 import React from 'react';
-import { Form, Typography, Skeleton, Switch } from 'antd/es';
+import { Typography, Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 
 const { Title } = Typography;
@@ -25,7 +25,7 @@ const ProcessMasterForm: React.FC<ProcessMasterFormProps> = ({ form, disabled })
                     />
                     <InputBox
                         label='Description'
-                        name='description'
+                        name='processDescription'
                         disabled={disabled}
                         inputPlaceholder='Enter Description'
                         rows={4}
@@ -33,9 +33,6 @@ const ProcessMasterForm: React.FC<ProcessMasterFormProps> = ({ form, disabled })
                         isTextArea
                         max={500}
                     />
-                    <Form.Item name="status" label="Status" valuePropName="checked" className="col-span-1">
-                        <Switch disabled={disabled} />
-                    </Form.Item>
                 </Skeleton>
             </div>
         </div>

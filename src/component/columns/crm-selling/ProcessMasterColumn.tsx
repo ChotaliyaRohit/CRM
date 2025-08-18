@@ -49,21 +49,21 @@ export const ProcessMasterColumns = (): ColumnsType<ProcessMasterDataType> => {
         },
         {
             title: 'Description',
-            dataIndex: 'description',
-            key: 'description',
-            sorter: { compare: commonSorter('description'), multiple: 1 },
+            dataIndex: 'processDescription',
+            key: 'processDescription',
+            sorter: { compare: commonSorter('processDescription'), multiple: 1 },
         },
         {
             title: 'Status',
-            dataIndex: 'status',
+            dataIndex: 'isActive',
             render: (_: any, record: any) => (
                 <SwitchComponent
                     masterName="Parts"
                     formName='machinepartsdetails'
                     idName="id"
                     idValue={record.id}
-                    status={record.status}
-                    url={service?.API_URL?.machineparts?.listing}
+                    status={record.isActive}
+                    url={service?.API_URL?.processMasters?.listing}
                     disabled={!rolePermiListArray(fieldPermissions, 'CS')}
                 />
             ),
@@ -77,16 +77,16 @@ export const ProcessMasterColumns = (): ColumnsType<ProcessMasterDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.processId  , COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
-                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)} className="btn-outline">
+                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record.processId  , COMMON_TEXTS.EDIT)} className="btn-outline">
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.processId  , COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.processId  , COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

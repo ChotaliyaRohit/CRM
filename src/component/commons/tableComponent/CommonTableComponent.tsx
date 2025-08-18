@@ -1,13 +1,17 @@
 'use client'
 
-import { Table, Button, Space, Tooltip, Form, Input, Typography, Popconfirm, message } from 'antd/es'
-import { EditOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons'
+import { Table, Button, Space,  Form, Input,  Popconfirm, message } from 'antd/es'
+import {  CheckOutlined, CloseOutlined } from '@ant-design/icons'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { ColumnsType, TableProps } from 'antd/es/table'
 import { usePathname } from 'next/navigation'
 import Loader from '../loader/Loader'
 import { setSearchText, reduxSliceData, pagination } from '@/redux/features/reduxData'
+import { DndProvider} from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
+import _ from 'lodash'
+import { DraggableBodyRow } from './DraggableBodyRow'
 import { deleteIcon, editIcon, vieweyeIcon } from '@/utils/icons/icons'
 
 
@@ -148,6 +152,8 @@ interface TableComponentProps<T> {
   selectedRowKeys?: React.Key[]; // NEW PROP: Controlled selected row keys (optional)
   onDelete?: (key: React.Key) => void; // NEW PROP: Callback for delete action
   deleteOnly?: boolean; // NEW PROP: If true, only delete action is allowed
+  isDrag?: boolean; // NEW PROP: To enable drag-and-drop functionality
+  moveRow?: (dragIndex: number, hoverIndex: number) => void; // NEW PROP: Function to handle row movement in drag-and-drop
 }
 
 const TableComponent = <T extends { key: React.Key }>({
@@ -168,6 +174,8 @@ const TableComponent = <T extends { key: React.Key }>({
   selectedRowKeys: controlledSelectedRowKeys, // For controlled usage
   onDelete = () => { },
   deleteOnly = false, // Default to false
+  isDrag = false, // NEW PROP: To enable drag-and-drop functionality
+  moveRow, // NEW PROP: Function to handle row movement in drag-and-drop
 }: TableComponentProps<T>) => {
   const dispatch = useDispatch()
   const [form] = Form.useForm();
@@ -176,7 +184,7 @@ const TableComponent = <T extends { key: React.Key }>({
 
   const [pageSize, setPageSize] = useState(process.env.NEXT_PUBLIC_TABLE_PAGE as any)
   const activeTab = useSelector((state: any) => state.currentActiveTab)
-  const { loadingApiStatus, historyId, filterModal } = useSelector((state: any) => state.reduxData)
+  const { loadingApiStatus } = useSelector((state: any) => state.reduxData)
   const commonPagination = useSelector((state: any) => state.pagination)
 
   const [currentPage, setCurrentPage] = useState(1)
@@ -303,26 +311,24 @@ const TableComponent = <T extends { key: React.Key }>({
               </Popconfirm>
             </Space>
           ) : (
-            // <Button
-            //   type="link"
-            //   icon={<EditOutlined />}
-            //   disabled={editingKey !== ''}
-            //   onClick={() => edit(record)}
-            // />
             <div className="action-icon flex items-center">
-              {!deleteOnly && (<> <Button
+              {!deleteOnly && (
+                <>
+                  <Button
                 onClick={() => edit(record)}
                 title='Edit'
                 disabled={editingKey !== ''}
               >
                 {editIcon}
               </Button>
-                <Button
+                  <Button
                   title='View'
                 >
                   {vieweyeIcon}
-                </Button> </>)}
-              <Button
+                </Button> 
+                </>
+              )}
+             <Button
                 title='Delete'
                 onClick={() => onDelete(record.key)}
               >
@@ -371,7 +377,7 @@ const TableComponent = <T extends { key: React.Key }>({
     };
   };
 
-  return (
+  const tableNode = (
     <>
       <Form form={form} component={false}>
         <Table
@@ -399,7 +405,20 @@ const TableComponent = <T extends { key: React.Key }>({
               }
           }
           className={`block-table overflow-auto rounded-[1rem] shadow-md ${className}`}
-          components={{
+    components={
+    isDrag
+      ? {
+          body: {
+            row: (rowProps: any) => (
+              <DraggableBodyRow
+                {...rowProps}
+                index={rowProps['data-row-key'] !== undefined ? data.findIndex((item: any) => item.key === rowProps['data-row-key']) : undefined}
+                moveRow={moveRow}
+              />
+            ),
+          },
+        }
+      : {
             body: {
               cell: EditableCell,
             },
@@ -409,6 +428,8 @@ const TableComponent = <T extends { key: React.Key }>({
       </Form>
     </>
   );
+
+  return isDrag ? <DndProvider backend={HTML5Backend}>{tableNode}</DndProvider> : tableNode;
 };
 
 export default TableComponent;

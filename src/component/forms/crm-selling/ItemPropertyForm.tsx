@@ -1,6 +1,6 @@
 // src/component/forms/ItemPropertyForm.tsx
 import React from 'react';
-import { Form, Typography, Skeleton } from 'antd/es';
+import {  Typography, Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 import SelectBox from '@/component/commons/selectbox/selectbox';
 
@@ -28,7 +28,7 @@ const ItemPropertyForm: React.FC<ItemPropertyFormProps> = ({ form, disabled }) =
                     <SelectBox
                         disabled={disabled}
                         label="Name"
-                        name="itemProperty"
+                        name="propertyName"
                         keyField="value"
                         valueField="label"
                         mode={false}

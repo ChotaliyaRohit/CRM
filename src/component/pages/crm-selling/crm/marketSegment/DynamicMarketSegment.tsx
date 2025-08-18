@@ -3,14 +3,15 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useDispatch } from 'react-redux';
-import { Form, Spin, message, Layout } from 'antd/es';
+import { useDispatch, useSelector } from 'react-redux';
+import { Form, Spin, message } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import MarketSegmentDetailsForm from '@/component/forms/crm-selling/MarketSegmentDetailsForm';
-import { DUMMY_MARKET_SEGMENT_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
-import { MODULES } from '@/utils/enums';
+import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicMarketSegmentPageProps {
     params: {
@@ -19,48 +20,56 @@ interface DynamicMarketSegmentPageProps {
 }
 
 const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ params }) => {
+     const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.marketSegment.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [marketSegmentData, setMarketSegmentData] = useState<any | null>(null);
+    const [formData, setFormData] = useState<any>({});
+
+
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                if (id) {
+                    const data = await getById(id);
+                    setFormData(data);
+                    form.setFieldsValue(data);
+                } else {
+                    form.resetFields();
+                    setFormData({});
+                }
+            } catch (err) {
+                message.error('Failed to load data.');
+                router.push(`/${currentModule}`);
+            } finally {
+                setLoading(false);
+            }
+        };
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.MARKET_SEGMENT }));
-        const fetchMarketSegment = async () => {
-            setLoading(true);
-            const data = DUMMY_MARKET_SEGMENT_ITEMS.find(segment => segment.key === id);
-
-            if (data) {
-                setMarketSegmentData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setMarketSegmentData({});
-                form.resetFields();
-            } else {
-                message.error('Market Segment not found!');
-                router.push('/crm/market_segment');
-            }
-            setLoading(false);
-        };
-
-        id ? fetchMarketSegment() : setLoading(false);
-    }, [id, dispatch, form, router]);
+        if (id) fetchData();
+        else setLoading(false);
+    }, [id]);
 
 
     const onFinish = async (values: any) => {
         try {
             await form.validateFields();
-            console.log('Contract Form Data:', values);
-            message.success('Contract saved successfully!');
-            // Implement your API call here to save the contract data
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
+            if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                const requestBody = { ...values, marketSegmentId: id, isActive: true };
+                await updateItem(id, requestBody);
+            } else {
+                await createItem(values);
+            }
+            router.push(`/${currentModule}`);
+        } catch (error) {
+            console.error('Error saving data:', error);
         }
     };
-
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
     };
@@ -74,7 +83,7 @@ const DynamicMarketSegmentPage: React.FC<DynamicMarketSegmentPageProps> = ({ par
             ) : (
                 <div >
                     <CommonFormForTab
-                        initialValues={marketSegmentData}
+                        initialValues={formData}
                         onFinish={onFinish}
                         form={form}
                         body={<MarketSegmentDetailsForm form={form} />}
