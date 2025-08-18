@@ -77,22 +77,22 @@ export const MarketSegmentColumns = (): ColumnsType<MarketSegmentDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.marketSegmentId || record.id, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.marketSegmentId  , COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.marketSegmentId || record.id, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record.marketSegmentId  , COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.marketSegmentId || record.id, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.marketSegmentId  , COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.marketSegmentId || record.id, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.marketSegmentId  , COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

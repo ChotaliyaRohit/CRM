@@ -12,6 +12,7 @@ import { DndProvider} from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import _ from 'lodash'
 import { DraggableBodyRow } from './DraggableBodyRow'
+import { deleteIcon, editIcon, vieweyeIcon } from '@/utils/icons/icons'
 
 
 interface EditableCellProps extends React.HTMLAttributes<HTMLElement> {
@@ -313,14 +314,25 @@ const TableComponent = <T extends { key: React.Key }>({
             <div className="action-icon flex items-center">
               {!deleteOnly && (
                 <>
-                  <Button onClick={() => edit(record)} title="Edit" disabled={editingKey !== ""}>
-                    Edit
+                  <Button
+                onClick={() => edit(record)}
+                title='Edit'
+                disabled={editingKey !== ''}
+              >
+                {editIcon}
               </Button>
-                  <Button title="View">View</Button>
+                  <Button
+                  title='View'
+                >
+                  {vieweyeIcon}
+                </Button> 
                 </>
               )}
-              <Button title="Delete" onClick={() => onDelete(record.key)}>
-                Delete
+             <Button
+                title='Delete'
+                onClick={() => onDelete(record.key)}
+              >
+                {deleteIcon}
               </Button>
             </div>
           );
