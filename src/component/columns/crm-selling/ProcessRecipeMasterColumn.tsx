@@ -16,7 +16,7 @@ interface ProcessRecipeMasterDataType {
     key: string;
     id: number;
     itemCode: string;
-    materialGrade: string;
+    materialGradeId: string;
     status: boolean;
 }
 
@@ -50,9 +50,9 @@ export const ProcessRecipeMasterColumns = (): ColumnsType<ProcessRecipeMasterDat
 
         {
             title: 'Material Grade ',
-            dataIndex: 'materialGrade',
-            key: 'materialGrade',
-            sorter: (a, b) => a.materialGrade.localeCompare(b.materialGrade),
+            dataIndex: 'materialGradeId',
+            key: 'materialGradeId',
+            sorter: (a, b) => a.materialGradeId.localeCompare(b.materialGradeId),
             ellipsis: true,
         },
 

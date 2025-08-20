@@ -12,6 +12,7 @@ import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import { ProcessMasterColumns } from '@/component/columns/crm-selling/ProcessMasterColumn';
 import { useFetchData } from '@/utils/api/useFetchData';
 import service from '@/component/commons/service/service';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 const ProcessMasterList: React.FC = () => {
     const { eventType } = useSelector((state: any) => state.reduxData);
@@ -24,13 +25,13 @@ const ProcessMasterList: React.FC = () => {
     }, [eventType, pathname, dispatch]);
 
     const {
-        data: tableData        // } = useFetchData<any>('machine-parts'
+        data        // } = useFetchData<any>('machine-parts'
     } = useFetchData<any>(service.API_URL.processMasters.listing
         , {
             isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
         }
     );
-
+    const filteredTableData = useFilteredData(data);
     const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
     };
@@ -40,11 +41,11 @@ const ProcessMasterList: React.FC = () => {
 
     return (
         <>
-            <CrmCommonHeader addBtnTitle="Add Process" />
+            <CrmCommonHeader addBtnTitle="Add Process" deleteUrl={service.API_URL.processMasters.delete}/>
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                     <CommonTableComponent
                         columns={ProcessMasterColumns()}
-                        data={tableData}
+                        data={filteredTableData}
                         allowInlineEdit={false}
                         // onSaveInlineEdit={handleSaveInlineEdit}
                         allowRowSelect={true}

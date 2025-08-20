@@ -79,7 +79,8 @@ const API_URL = {
     update: 'leads',
     getbyid: 'leads',
     export: 'leads/export',
-    import: 'leads/import'
+    import: 'leads/import',
+    delete: 'leads',
   },
   leadSource: {
     listing: 'lead-sources',
@@ -87,7 +88,8 @@ const API_URL = {
     update: 'lead-sources',
     getbyid: 'lead-sources',
     export: 'lead-sources/export',
-    import: 'lead-sources/import'
+    import: 'lead-sources/import',
+    delete: 'lead-sources'
   },
   leadStatus: {
     listing: 'lead-status',
@@ -188,6 +190,24 @@ const API_URL = {
     import: 'raw-materials/import',
     delete: 'raw-materials'
   },
+  processRecipes: {
+    listing: 'process-recipes',
+    add: 'process-recipes',
+    update: 'process-recipes',
+    getbyid: 'process-recipes',
+    export: 'process-recipes/export',
+    import: 'process-recipes/import',
+    delete: 'process-recipes'
+  },
+  leadSourceAttribute: {
+    listing: 'lead-source-attribute',
+    add: 'lead-source-attribute',
+    update: 'lead-source-attribute',
+    getbyid: 'lead-source-attribute',
+    export: 'lead-source-attribute/export',
+    import: 'lead-source-attribute/import',
+    delete: 'lead-source-attribute'
+  },
   instrument: {
     listing: 'instruments',
     add: 'instruments',
@@ -206,6 +226,16 @@ const API_URL = {
     import: 'material-grades/import',
     delete: 'material-grades'
   },
+  suppliers: {
+    listing: 'suppliers',
+    add: 'suppliers',
+    update: 'suppliers',
+    getbyid: 'suppliers',
+    export: 'suppliers/export',
+    import: 'suppliers/import',
+    delete: 'suppliers'
+  },
+
 };
 
 export default API_URL;

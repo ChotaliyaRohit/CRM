@@ -552,6 +552,7 @@ const uomData = [
 const CRM_MODULE_VALIDATION_MAP: any = {
   [MODULES.OPPORTUNITY]: 'isOpportunityDetailsData',
   [MODULES.PROSPECT]: 'isProspectDetailsData',
+  [MODULES.SUPPLIER]: 'isSupplierDetailsData',
 };
 const ruleForNumber = [
   {

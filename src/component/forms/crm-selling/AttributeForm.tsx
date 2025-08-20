@@ -17,7 +17,7 @@ const AttributeForm: React.FC<AttributeFormProps> = ({ form, disabled }) => {
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         label='Attribute Name'
-                        name='attributeName'
+                        name='name'
                         disabled={disabled}
                         inputPlaceholder='Enter Attribute Name'
                         required

@@ -14,6 +14,8 @@ import { LeadColumns } from '@/component/columns/crm-selling/LeadColums';
 import { useFetchData } from '@/utils/api/useFetchData';
 import { useCrudOperations } from '@/utils/api/useCrudOperation';
 import { DUMMY_LEAD_LISTING_DATA } from '@/dummyData';
+import service from '@/component/commons/service/service';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 // Define the type for a Lead
 interface Lead {
@@ -23,87 +25,44 @@ interface Lead {
 }
 
 const LeadList = () => {
-  const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+ const { data } = useFetchData<any>(service.API_URL.instrument.listing, { isPaginated: false, currentModule: MODULES.LEAD });
+    const filteredTableData = useFilteredData(data);
+    const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+    const pathname = usePathname();
+    const dispatch = useDispatch();
 
-  const { deleteModalId } = useSelector((state: any) => state.reduxData);
-  const openAddModal = useSelector((state: any) => state.isModalOpen);
-  const [form] = Form.useForm();
-
-  const { eventType } = useSelector((state: any) => state.reduxData);
-  const pathname = usePathname()
-  const dispatch = useDispatch();
-  let tableData = DUMMY_LEAD_LISTING_DATA
-  // Use the generic custom hook for data fetching
-  // const {
-  //   // data:DUMMY_LEAD_LISTING_DATA,
-  //   // data:tableData,
-  //   loading,
-  //   error,
-  //   totalItems,
-  //   fetchData: fetchLeads
-  // } = useFetchData<Lead>('machine-parts',
-  //   // , {
-  //   //   isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
-  //   // }
-  // );
-
-  // Pass the module name here
-
-  // Use the generic CRUD hook
-  const { deleteItem, updateItem } = useCrudOperations('machine-parts');
-  // const { deleteItem, updateItem } = useCrudOperations(MODULES.LEAD);
-
-  useEffect(() => {
-    dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD }));
-  }, [eventType, pathname, dispatch]);
-
-  // const handleSaveInlineEdit = async (updatedRecord: any) => {
-  //   try {
-  //     await updateItem(updatedRecord.key, updatedRecord);
-  //     fetchLeads(); // Refresh the table data
-  //   } catch (err) {
-  //     console.error('Inline edit failed:', err);
-  //   }
-  // };
-
-  // const handleDeleteRecord = async (id: string) => {
-  //   try {
-  //     await deleteItem(id);
-  //     fetchLeads(); // Refresh the table data
-  //     setSelectedKeys([]); // Clear selection
-  //     dispatch(reduxSliceData({ key: 'deleteModalId', data: null })); // Close the modal
-  //   } catch (err) {
-  //     console.error('Delete failed:', err);
-  //   }
-  // };
-
-  const handleRowSelect = (selectedRowKeys: React.Key[]) => {
-    setSelectedKeys(selectedRowKeys);
-  };
-
-  useEffect(() => {
-    if (!openAddModal) {
-      form.resetFields();
-    }
-  }, [openAddModal, form]);
+    useEffect(() => {
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD }));
+    }, [eventType, pathname, dispatch]);
 
 
-  return (
-    <>
-      <CrmCommonHeader />
-      <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-        <CommonTableComponent
-          className="customTable shadow-md rounded-[1rem]"
-          columns={LeadColumns()}
-          data={tableData}
-          allowInlineEdit={false}
-          allowRowSelect={true} // Enable row selection
-          onRowSelect={handleRowSelect}
-          selectedRowKeys={selectedKeys}
-        />
-      </Form>
-    </>
-  );
+    const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
+        setSelectedKeys(selectedRowKeys);
+    };
+
+ 
+
+    const handleFormFailed = (errorInfo: any) => {
+        console.error('Dynamic filter form submission failed:', errorInfo);
+        message.error('Dynamic filter form submission failed. Please check inputs.');
+    };
+
+    return (
+        <>
+            <CrmCommonHeader deleteUrl={service.API_URL.lead.delete} />
+            <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
+                <CommonTableComponent
+                    columns={LeadColumns()}
+                    data={filteredTableData}     // Do uncomment when API is ready
+                    allowInlineEdit={false}
+                    allowRowSelect={true}
+                    onRowSelect={handleRowSelect}
+                    selectedRowKeys={selectedKeys}
+                />
+            </Form>
+        </>
+    );
 };
 
 export default LeadList;
