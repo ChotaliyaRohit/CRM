@@ -37,16 +37,16 @@ export const AttributeColumns = (): ColumnsType<AttributeDataType> => {
 
         {
             title: 'Attribute Name',
-            dataIndex: 'attributeName',
-            key: 'attributeName',
+            dataIndex: 'name',
+            key: 'name',
             fixed: 'left',
-            sorter: { compare: commonSorter('attributeName'), multiple: 1 },
+            sorter: { compare: commonSorter('name'), multiple: 1 },
         },
         {
             title: 'Description',
-            dataIndex: 'attributeValue',
-            key: 'attributeValue',
-            sorter: { compare: commonSorter('attributeValue'), multiple: 1 },
+            dataIndex: 'description',
+            key: 'description',
+            sorter: { compare: commonSorter('description'), multiple: 1 },
         },
         {
             title: 'Action',
@@ -57,16 +57,16 @@ export const AttributeColumns = (): ColumnsType<AttributeDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.leadSourceAttributeId, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
-                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)} className="btn-outline">
+                        {canUpdate && <Button title='Edit' onClick={() => handleClick(record.leadSourceAttributeId, COMMON_TEXTS.EDIT)} className="btn-outline">
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.leadSourceAttributeId, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>}
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.leadSourceAttributeId, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />

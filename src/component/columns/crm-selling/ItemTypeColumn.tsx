@@ -54,11 +54,11 @@ export const ItemTypeColumns = (): ColumnsType<ItemTypeDataType> => {
             key: 'description',
 
         },
-        {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
-        },
+        // {
+        //     title: 'Last Updated',
+        //     dataIndex: 'lastUpdated',
+        //     key: 'lastUpdated',
+        // },
         {
             title: 'Action',
             dataIndex: 'action',

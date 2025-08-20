@@ -11,6 +11,8 @@ import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import AttributeForm from '@/component/forms/crm-selling/AttributeForm';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicPageProps {
     params: {
@@ -19,51 +21,61 @@ interface DynamicPageProps {
 }
 
 const DynamicAttribute: React.FC<DynamicPageProps> = ({ params }) => {
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.leadSourceAttribute.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [attributeData, setAttributeData] = useState<any | null>(null);
-
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ATTRIBUTE }));
-        const fetchAttribute = async () => {
-            setLoading(true);
-            const data = DUMMY_ATTRIBUTES.find(type => type.key === id);
-
-            if (data) {
-                setAttributeData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setAttributeData({});
-                form.resetFields();
-            } else {
-                // message.error('Attribute not found!');
-                // router.push('/masters/attribute');
-            }
-            setLoading(false);
-        };
-
-        fetchAttribute();
-    }, [id, dispatch, form, router]);
-
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Attribute Master Form Data:', values);
-            message.success('Attribute saved successfully!');
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
+    const [formData, setFormData] = useState<any>({});
+  
+  
+          const fetchData = async () => {
+              setLoading(true);
+              try {
+                  if (id) {
+                      const data = await getById(id);
+                      setFormData(data);
+                      form.setFieldsValue(data);
+                  } else {
+                      form.resetFields();
+                      setFormData({});
+                  }
+              } catch (err) {
+                  message.error('Failed to load data.');
+                  router.push(`/${currentModule}`);
+              } finally {
+                  setLoading(false);
+              }
+          };
+  
+      useEffect(() => {
+          dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ATTRIBUTE }));
+          if (id) fetchData();
+          else setLoading(false);
+      }, [id]);
+  
+  
+      const onFinish = async (values: any) => {
+          try {
+              await form.validateFields();
+              if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                  const requestBody = { ...values, leadSourceAttributeId: id, isActive: true };
+                  await updateItem(id, requestBody);
+              } else {
+                  await createItem(values);
+              }
+              router.push(`/${currentModule}`);
+          } catch (error) {
+              console.error('Error saving data:', error);
+          }
+      };
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
         message.error('Form submission failed. Please check inputs.');
     };
-    const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
 
     return (
         <>
@@ -73,7 +85,7 @@ const DynamicAttribute: React.FC<DynamicPageProps> = ({ params }) => {
             ) : (
                 <CommonFormForTab
                     shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW}
-                    initialValues={attributeData}
+                    initialValues={formData}
                     onFinish={onFinish}
                     form={form}
                     body={<AttributeForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}

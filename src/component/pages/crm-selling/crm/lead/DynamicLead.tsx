@@ -50,21 +50,7 @@ const DynamicLead: React.FC<LeadSourceDetailsPageProps> = ({ params }) => {
         <>
             <CrmCommonHeader isDynamicRoute={true} fromModule={MODULES.LEAD}/>
             <TabWiseCrmModules fromModule={MODULES.LEAD} defaultKey={MODULES.LEAD_DETAILS} />
-            {/* {loading ? (
-                <Spin size="large" className="flex justify-center items-center h-full" />
-            ) : (
-                <div className='inner-layout'>
-                    <CommonFormForTab
-                        initialValues={leadSourceData}
-                        onFinish={onFinish}
-                        form={form}
-                        body={<LeadForm form={form} />}
-                        onFinishFailed={onFormFailed}
-                        hasClass={true}
-                    />
-                </div>
-
-            )} */}
+           
         </>
     )
 }

@@ -13,6 +13,7 @@ import { LeadSourceColumns } from '@/component/columns/crm-selling/LeadSourceCol
 import { useFetchData } from '@/utils/api/useFetchData';
 import service from '@/component/commons/service/service';
 import _ from 'lodash';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 const LeadSourceListPage: React.FC = () => {
     const { eventType } = useSelector((state: any) => state.reduxData);
@@ -31,8 +32,9 @@ const LeadSourceListPage: React.FC = () => {
             isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
         }
     );
+    
  const [tableData, setTableData] = useState(leadSourceData);
-
+  const filteredTableData = useFilteredData(tableData);
 
     const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
@@ -59,11 +61,11 @@ const LeadSourceListPage: React.FC = () => {
 
     return (
         <>
-            <CrmCommonHeader />
+            <CrmCommonHeader deleteUrl={service.API_URL.leadSource.delete}/>
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                     <CommonTableComponent
                         columns={LeadSourceColumns()}
-                        data={tableData}
+                        data={filteredTableData}
                         allowInlineEdit={false}
                         allowRowSelect={true} // Enable row selection
                         onRowSelect={handleRowSelect} // Pass callback for selection changes

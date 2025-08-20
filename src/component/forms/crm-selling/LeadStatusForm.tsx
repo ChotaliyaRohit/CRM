@@ -19,7 +19,7 @@ const LeadStatusForm: React.FC<LeadStatusFormProps> = ({ form, disabled }) => {
                     <InputBox
                         required
                         disabled={disabled}
-                        label="Name"
+                        label="Lead Status Name"
                         name="name"
                         required
                         inputPlaceholder="Enter Name"

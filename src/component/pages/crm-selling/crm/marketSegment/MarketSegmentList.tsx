@@ -12,6 +12,7 @@ import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import { MarketSegmentColumns } from '@/component/columns/crm-selling/MarketSegmentColumn';
 import { useFetchData } from '@/utils/api/useFetchData';
 import service from '@/component/commons/service/service';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 const MarketSegmentList: React.FC = () => {
     const { eventType } = useSelector((state: any) => state.reduxData);
@@ -24,12 +25,14 @@ const MarketSegmentList: React.FC = () => {
     }, [eventType, pathname, dispatch]);
     
     const {
-        data: tableData,
+        data,
     } = useFetchData<any>(service.API_URL.marketSegment.listing
         , {
             isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
         }
     );
+
+    const filteredTableData = useFilteredData(data);
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
         setSelectedKeys(selectedRowKeys);
@@ -38,12 +41,11 @@ const MarketSegmentList: React.FC = () => {
   
     return (
         <>
-            <CrmCommonHeader addBtnTitle="Add Market Segment" />
-                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
-                    
+            <CrmCommonHeader addBtnTitle="Add Market Segment" deleteUrl={service.API_URL.marketSegment.delete}/>
+                <Form layout="vertical" className="mb-[15px] main-form w-[100%]">   
                     <CommonTableComponent
                         columns={MarketSegmentColumns()}
-                        data={tableData}
+                        data={filteredTableData}
                         allowInlineEdit={false}
                         allowRowSelect={true}
                         onRowSelect={handleRowSelect}
