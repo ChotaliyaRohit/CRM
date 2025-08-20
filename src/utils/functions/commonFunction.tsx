@@ -6,6 +6,7 @@ import {
   CategorieIcon,
   DashboardIcons,
 } from '../icons/icons'
+import service from '@/component/commons/service/service'
 
 
 export const setCookie = (name: string, value: string, days?: number): void => {
@@ -730,4 +731,26 @@ export const extractAndShowErrors = (error: any, defaultMsg: string) => {
 
   // Fallback
   message.error(defaultMsg);
+};
+
+export const getApiUrlTabWise = (activeTabKey: string): string => {
+  switch (activeTabKey) {
+    case "lead-details":
+      return service.API_URL.lead.details;
+    case "lead-contacts":
+      return service.API_URL.lead.contact;
+    case "lead-image":
+      return service.API_URL.lead.image;
+    // case "supplier-contacts":
+    //     return service.API_URL.supplier.contact;
+    // case "catalog-product-details":
+    //     return service.API_URL.catalogProduct.details;
+    // case "catalog-product-key-features":
+    //     return service.API_URL.catalogProduct.keyFeatures;
+    // case "lead-contacts":
+    //     return service.API_URL.lead.contacts;
+    default:
+      console.warn(`No API URL found for tab key: ${activeTabKey}`);
+      return '';
+  }
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Skeleton,
   Form,
@@ -14,36 +14,40 @@ import { COMMON_TEXTS } from "@/utils/enums";
 import { useSelector } from "react-redux";
 import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
 
-const LeadImageForm: React.FC<any> = ({
-  form,
-  activePanels,
-  onPanelChange,
-  disabled,
-}: any) => {
-  const [selectedKeys, setSelectedKeys] = React.useState<React.Key[]>([]);
-  const [tableData, setTableData] = React.useState(DUMMY_PRODUCT_IMAGE_DATA);
-  const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
+const LeadImageForm: React.FC<any> = ({ dynamicId, form, disabled, data, onFinish }: any) => {
+
+  const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+  const { currentPageMode = null, tabWiseData } = useSelector((state: any) => state.reduxData);
 
   const handleRowSelect = (type: any) => (keys: any) => {
     setSelectedKeys((prev) => ({ ...prev, [type]: keys }));
   };
-const handleDelete = (key: React.Key) => {
-  setTableData((prev) => prev.filter((row) => row.key !== key));
-};
+
+  const handleDelete = (key: React.Key) => {
+    const updatedRequestData = tabWiseData.filter((item: any) => item.attachmentId
+      !== key);
+    const requestBody = { leadId: dynamicId, attachments: updatedRequestData }
+    onFinish(requestBody, false);
+  };
 
   const handleAdd = () => {
     form
       .validateFields(["itemImage", "description"])
       .then((values: any) => {
-        const newRow = {
-          key: Date.now().toString(),
-          no: tableData.length + 1,
-          attachmentName: values.itemImage?.[0]?.name || "",
-          description: values.description || "",
+        let data = form.getFieldsValue(["itemImage", "description"]);
+
+        const requestBody = {
+          leadId: dynamicId,
+          attachments: [
+            {
+              name: data?.itemImage[0].name,
+              description: data?.description,
+              isActive: true,
+              attachmentId: 0,
+            }, ...tabWiseData
+          ],
         };
-        setTableData((prev) => [...prev, newRow]);
-        form.resetFields(["itemImage", "description"]);
-        message.success("Row added successfully");
+        onFinish(requestBody);
       })
       .catch(() => {
         message.error("Please fill required fields");
@@ -52,7 +56,7 @@ const handleDelete = (key: React.Key) => {
 
   return (
     <>
-     <div className="basicInfo bg-white p-4 rounded shadow">
+      <div className="basicInfo bg-white p-4 rounded shadow">
         <Skeleton active={true} loading={false}>
           <Form
             form={form}
@@ -77,6 +81,7 @@ const handleDelete = (key: React.Key) => {
             </Form.Item>
 
             <InputBox
+              required
               label="Description"
               name="description"
               inputPlaceholder="Description"
@@ -103,10 +108,13 @@ const handleDelete = (key: React.Key) => {
       <CommonTableComponent
         selectedRowKeys={selectedKeys}
         onRowSelect={handleRowSelect}
-        columns={ProductImageDetailsColumns()} 
-        data={tableData} 
+        columns={ProductImageDetailsColumns()}
+        data={tabWiseData?.length ? tabWiseData?.map((item: any) => ({
+          key: item.attachmentId,
+          ...item, // Spread the item to include all its properties
+        })) : []}
         allowInlineEdit={currentPageMode !== COMMON_TEXTS.VIEW && true}
-        allowRowSelect={true}
+        allowRowSelect={!disabled && true}
         onDelete={handleDelete}
         deleteOnly={true}
       />

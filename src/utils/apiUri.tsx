@@ -81,6 +81,9 @@ const API_URL = {
     export: 'leads/export',
     import: 'leads/import',
     delete: 'leads',
+    details: 'leads',
+    contact: 'leads/contacts',
+    image: 'leads/attachments'
   },
   leadSource: {
     listing: 'lead-sources',

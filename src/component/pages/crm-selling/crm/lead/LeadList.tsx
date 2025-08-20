@@ -1,52 +1,34 @@
-// src/component/your_path/LeadList.tsx
 'use client';
-import React, { useEffect, useState, useMemo } from 'react';
-import { Form, Layout, message } from 'antd/es';
+
+import React, { useEffect, useState } from 'react';
+import { Form, message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
-import SideFilterPanel from '../../CrmSideFilter';
-import CrmFilter from '../../CrmFilter';
-import CrmCommonHeader from '../../CrmCommonHeader';
-import { LeadColumns } from '@/component/columns/crm-selling/LeadColums';
+import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import { useFetchData } from '@/utils/api/useFetchData';
-import { useCrudOperations } from '@/utils/api/useCrudOperation';
-import { DUMMY_LEAD_LISTING_DATA } from '@/dummyData';
 import service from '@/component/commons/service/service';
 import { useFilteredData } from '@/hooks/useFilteredData';
-
-// Define the type for a Lead
-interface Lead {
-  key: string;
-  name: string;
-  // ... other lead properties
-}
-
-const LeadList = () => {
- const { data } = useFetchData<any>(service.API_URL.instrument.listing, { isPaginated: false, currentModule: MODULES.LEAD });
-    const filteredTableData = useFilteredData(data);
-    const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
-    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+import { LeadColumns } from '@/component/columns/crm-selling/LeadColums';
+const LeadList: React.FC = () => {
+    const { eventType } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();
     const dispatch = useDispatch();
-
+    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+    const { data } = useFetchData<any>(service.API_URL.lead.listing, { isPaginated: false, currentModule: MODULES.LEAD });
+    const filteredTableData = useFilteredData(data);
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.LEAD }));
     }, [eventType, pathname, dispatch]);
 
 
-    const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
+    const handleRowSelect = (selectedRowKeys: React.Key[]) => {
         setSelectedKeys(selectedRowKeys);
     };
 
- 
 
-    const handleFormFailed = (errorInfo: any) => {
-        console.error('Dynamic filter form submission failed:', errorInfo);
-        message.error('Dynamic filter form submission failed. Please check inputs.');
-    };
 
     return (
         <>

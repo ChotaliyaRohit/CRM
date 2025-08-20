@@ -2,9 +2,9 @@ import { MODULES } from "./enums";
 
 const CUSTOM_WIDTH_100 = 100;
 const CUSTOM_WIDTH_150 = 150;
-const MOBILE_NUMBER_MAX_LENGTH = 10;
+const MOBILE_NUMBER_MAX_LENGTH = 12;
 const MOBILE_NUMBER_MIN_LENGTH = 8;
-const ADD_CONTACT_MAX_LENGTH = 5;
+const ADD_CONTACT_MAX_LENGTH = 12;
 const ADD_ADDRESS_MAX_LENGTH = 5;
 const genderOptions = [
   { value: 'male', label: 'Male' },
@@ -49,7 +49,7 @@ const followUpOptions = [
   { value: "pricing", label: "Pricing" },
   { value: "closure", label: "Closure" },
   { value: "classification", label: "Classification" },
-          ]
+]
 
 
 
@@ -145,12 +145,12 @@ const languageOptions = [
 ];
 
 
-const sourceTypeOptions =  [
-          { value: "Website", label: "Website" },
-          { value: "Referral", label: "Referral" },
-          { value: "Trade Show", label: "Trade Show" },
-          { value: "Cold Call", label: "Cold Call" },
-        ];
+const sourceTypeOptions = [
+  { value: "Website", label: "Website" },
+  { value: "Referral", label: "Referral" },
+  { value: "Trade Show", label: "Trade Show" },
+  { value: "Cold Call", label: "Cold Call" },
+];
 
 const statusOptions = [
   { value: 'open', label: 'Open' },
@@ -502,11 +502,11 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: "ID", value: "id" },
     { label: "Category Name", value: "categoryName" },
   ],
-   [MODULES.SPECIFICATION_CATEGORY]: [
+  [MODULES.SPECIFICATION_CATEGORY]: [
     { label: 'Specification Category', value: 'specificationNategory' },
     { label: 'Description', value: 'description' },
   ],
-   [MODULES.ITEM_SPECIFICATION]: [
+  [MODULES.ITEM_SPECIFICATION]: [
     { label: 'Specification Category', value: 'specificationNategory' },
     { label: 'Item Specification', value: 'itemSpecification' },
     { label: 'Description', value: 'description' },
@@ -521,7 +521,7 @@ const DefaultFields: { [key: string]: { label: string; value: string }[] } = {
     { label: 'Raw Material', value: 'rawMaterial' },
     { label: 'Material Grade', value: 'materialGrade' },
   ],
-    [MODULES.CHILD_SALES_ORDER]: [
+  [MODULES.CHILD_SALES_ORDER]: [
     { label: 'ID', value: 'id' },
     { label: 'Child SO Number', value: 'childSoNumber' },
     { label: 'Parent SO Number', value: 'parentSoNumber' },
@@ -550,6 +550,7 @@ const uomData = [
   },
 ];
 const CRM_MODULE_VALIDATION_MAP: any = {
+  [MODULES.LEAD]: 'isLeadDetailsData',
   [MODULES.OPPORTUNITY]: 'isOpportunityDetailsData',
   [MODULES.PROSPECT]: 'isProspectDetailsData',
   [MODULES.SUPPLIER]: 'isSupplierDetailsData',

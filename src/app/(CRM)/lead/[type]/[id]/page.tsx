@@ -1,6 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import Loader from '@/component/commons/loader/Loader';
+import { PageProps } from '@/utils/interface/crm.interface';
 
 
 const DynamicLeadPages = dynamic(
@@ -10,8 +11,8 @@ const DynamicLeadPages = dynamic(
         ssr: false
     }
 );
-const page = () => {
-    return <DynamicLeadPages />;
+const Page = ({ params }: PageProps) => {
+    return <DynamicLeadPages params={params} />;
 };
 
-export default page;
+export default Page;

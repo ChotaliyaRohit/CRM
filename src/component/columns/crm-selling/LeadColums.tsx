@@ -120,73 +120,20 @@ export const LeadColumns = () => {
     //     ),
     // },
     {
-      title: "Name",
-      dataIndex: "name",
-      key: "name",
-      editable: true,
-      inputComponent: InputBox,
-      inputProps: {
-        inputPlaceholder: "Enter Name",
-        validateAsString: true,
-        required: true,
-        max: 50,
-      },
+      title: " Organization Name",
+      dataIndex: "organizationName",
+      key: "organizationName",
+      editable: false,
+
     },
     {
-      title: "Product",
-      dataIndex: "product",
-      key: "product",
-      editable: true,
-      inputComponent: InputBox,
-      inputProps: {
-        inputPlaceholder: "Enter Product",
-        validateAsString: true,
-        required: true,
-        max: 50,
-      },
+      title: "Description",
+      dataIndex: "description",
+      key: "Description",
+      editable: false,
+
     },
-    {
-      title: "Source Type",
-      dataIndex: "sourceType",
-      key: "sourceType",
-      editable: true,
-      inputComponent: SelectBox,
-      inputProps: {
-        selectOptions: sourceTypeOptions,
-        selectPlaceholder: "Select Source Type",
-        keyField: "value",
-        valueField: "label",
-        required: true,
-      },
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      editable: true,
-      inputComponent: SelectBox,
-      inputProps: {
-        selectOptions: statusOptions,
-        selectPlaceholder: "Select Status",
-        keyField: "value",
-        valueField: "label",
-        required: true,
-      },
-    },
-    {
-      title: "Assign To",
-      dataIndex: "assignTo",
-      key: "assignTo",
-      editable: true,
-      inputComponent: SelectBox,
-      inputProps: {
-        selectOptions: assignToOptions,
-        selectPlaceholder: "Select User",
-        keyField: "value",
-        valueField: "label",
-        required: true,
-      },
-    },
+
     {
       title: "Action",
       dataIndex: "action",
@@ -200,7 +147,7 @@ export const LeadColumns = () => {
             <Button
               title="View"
               className="btn-outline"
-              onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}
+              onClick={() => handleClick(record.leadId, COMMON_TEXTS.VIEW)}
             >
               {vieweyeIcon}
             </Button>
@@ -208,7 +155,7 @@ export const LeadColumns = () => {
             {canUpdate && (
               <Button
                 title="Edit"
-                onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                onClick={() => handleClick(record.leadId, COMMON_TEXTS.EDIT)}
                 className="btn-outline"
               >
                 {editIcon}
@@ -218,7 +165,7 @@ export const LeadColumns = () => {
               <Button
                 title="Delete"
                 className="btn-outline"
-                onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}
+                onClick={() => handleClick(record.leadId, COMMON_TEXTS.DELETE)}
               >
                 {" "}
                 {dltIcon}{" "}
@@ -226,7 +173,7 @@ export const LeadColumns = () => {
             )}
             <Button
               title="Like"
-              onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+              onClick={() => handleClick(record.leadId, COMMON_TEXTS.LIKE)}
               className="btn-outline"
             >
               <HeartOutlined />

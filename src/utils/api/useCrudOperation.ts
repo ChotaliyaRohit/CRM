@@ -9,9 +9,10 @@ const API_BASE_URL = API_URL.base;
 
 export const useCrudOperations = (endpoint: string) => {
     const fullUrl = `${API_BASE_URL}${endpoint}`;
-    const getData = async (url: string) => {
+    const getData = async (url: string, params?: any) => {
         try {
-            const response = await axios.get(`${API_BASE_URL}${url}`);
+            // const response = await axios.get(`${API_BASE_URL}${url}`);
+            const response = await axios.get(`${API_BASE_URL}${url}`, { params });
             return response?.data?.apiData || [];
         } catch (error: any) {
             extractAndShowErrors(error, 'Failed to fetch data.');

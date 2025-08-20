@@ -1,6 +1,6 @@
 import React from 'react';
 import { ColumnsType } from 'antd/es/table';
-import {  message } from 'antd/es';
+import { message } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import { commonSorter, rolePermiListArray } from '@/utils/functions/commonFunction';
 interface ProductImageDetailsType {
@@ -23,13 +23,13 @@ export const ProductImageDetailsColumns = (): ColumnsType<ProductImageDetailsTyp
     // dispatch(addOpenModal('editPropertyModal'));
   };
 
-const columns: ColumnsType<ProductImageDetailsType> = [
+  const columns: ColumnsType<ProductImageDetailsType> = [
     {
       title: 'Attachment Name',
-      dataIndex: 'attachmentName',
-      key: 'attachmentName',
+      dataIndex: 'name',
+      key: 'name',
       sorter: {
-        compare: commonSorter('attachmentName'),
+        compare: commonSorter('name'),
         multiple: 1
       },
     },
