@@ -21,6 +21,7 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
     const dispatch = useDispatch();
     const commonPagination = useSelector((state: RootState) => state.pagination);
     const modals = useSelector((state: any) => state.modals);
+    const { isDeleteSuccess } = useSelector((state: any) => state.reduxData);
 
     const fetchData = useCallback(async () => {
         setLoading(true);
@@ -66,10 +67,10 @@ export const useFetchData = <T>(module: string, options?: FetchDataOptions) => {
         }
     }, [module, commonPagination, options?.params, modals?.deleteModal]); // Re-fetch only when these dependencies change
     useEffect(() => {
-        if (modals && !modals.deleteModal) {
+        if ((modals && !modals.deleteModal) || isDeleteSuccess) {
             fetchData();
         }
-    }, [modals?.deleteModal]); // Re-fetch when module or delete modal state changes
+    }, [isDeleteSuccess]); // Re-fetch when module or delete modal state changes
 
     return { data, loading, error, totalItems, fetchData };
 };

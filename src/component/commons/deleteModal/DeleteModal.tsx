@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { closeIcon, cnfrmIcon, saveIcon } from '@/utils/icons/icons';
 
-import { addCloseModal, pagination } from '@/redux/features/reduxData';
+import { addCloseModal, pagination, reduxSliceData } from '@/redux/features/reduxData';
 import { useCrudOperations } from '@/utils/api/useCrudOperation';
 import { useFetchData } from '@/utils/api/useFetchData';
 
@@ -26,11 +26,13 @@ const DeleteModal = ({ id, deleteUrl }: any) => {
             console.log(response, 'response');
 
             if (response?.apiStatus) {
+                dispatch(reduxSliceData({ key: 'isDeleteSuccess', data: true }));
                 dispatch(addCloseModal('deleteModal'));
                 dispatch(pagination({ pageIndex: 1, pageSize: 10 }))
             }
             console.log(response, 'response');
         } catch (error) {
+            dispatch(reduxSliceData({ key: 'isDeleteSuccess', data: false }));
             console.error('Error saving data:', error);
 
         }

@@ -98,14 +98,14 @@ const CrmCommonHeader = ({
 
                 <CrmFilterDrawer open={isDrawerOpen} onClose={closeDrawer} />
             </Flex>
-            <CommonModal
+            {/* <CommonModal
                 className="edit-modal"
                 title="Follow Up"
                 body={
                     FollowUpForm()
                 }
                 onFinish={() => { }}
-            />
+            /> */}
         </>
     )
 }

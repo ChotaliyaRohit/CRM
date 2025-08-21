@@ -38,6 +38,7 @@ const LeadForm: React.FC<any> = ({
           <Skeleton active={true} loading={false}>
             {/* Series */}
             <InputBox
+              required
               label="Series"
               name="series"
               inputPlaceholder="CRM-LEAD-YYYY"
@@ -120,6 +121,7 @@ const LeadForm: React.FC<any> = ({
               validateAsString={false}
               max={50}
               disabled={disabled}
+              required
             />
 
             {/* Requirement Type */}
@@ -172,6 +174,7 @@ const LeadForm: React.FC<any> = ({
           <Skeleton active={true} loading={false}>
             {/* Customer Name */}
             <InputBox
+              required
               disabled={disabled}
               label="Customer Name"
               name="name"
@@ -183,6 +186,7 @@ const LeadForm: React.FC<any> = ({
 
             {/* Industry */}
             <SelectBox
+              required
               disabled={disabled}
               label="Industry"
               name="industryId"
@@ -212,6 +216,7 @@ const LeadForm: React.FC<any> = ({
               label="No. Of Employees"
               name="noOfEmployees"
               inputPlaceholder="Number of Employees"
+              required
             />
 
             {/* Market Segment */}

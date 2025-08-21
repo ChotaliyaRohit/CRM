@@ -555,7 +555,10 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
                 if (response?.apiStatus) {
                     activeTabKey.includes('details') && dispatch(reduxSliceData({ key: 'isLeadDetailsData', data: true })); // Update redux state with new data
                     // setActiveTabKey(defaultKey);
-                    fetchData()
+                    dispatch(reduxSliceData({ key: 'idAfterCreation', data: response?.apiData })); // Set mode to view after creation
+                    fetchData(response?.apiData)
+                } else {
+                    dispatch(reduxSliceData({ key: 'idAfterCreation', data: null })); // Reset idAfterCreation on failure
                 }
             }
             // Redirect to listing page
@@ -565,11 +568,11 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         }
     };
 
-    const fetchData = async () => {
+    const fetchData = async (fromId = id) => {
         setLoading(true);
         try {
-            if (id) {
-                const data = ["lead-image", "lead-contacts"].includes(activeTabKey) ? await getData(getApiUrlTabWise(activeTabKey), { leadId: id }) : await getById(id as string);
+            if (fromId) {
+                const data = ["lead-image", "lead-contacts"].includes(activeTabKey) ? await getData(getApiUrlTabWise(activeTabKey), { leadId: fromId }) : await getById(fromId as string);
                 if (!data) return
                 ["lead-details"].includes(activeTabKey) ? setResponseData({ ...data?.lead, ...data?.organizaion }) : setResponseData(data);
                 dispatch(reduxSliceData({ key: 'tabWiseData', data: data || null }));
@@ -591,7 +594,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     useEffect(() => {
         const initializeData = async () => {
             if (id) {
-                await fetchData();
+                await fetchData(id);
             } else {
                 setLoading(false);
             }
