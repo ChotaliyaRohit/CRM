@@ -12,6 +12,8 @@ import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
 import MachineForm from '@/component/forms/crm-selling/MachineForm';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicPageProps {
     params: {
@@ -20,51 +22,62 @@ interface DynamicPageProps {
 }
 
 const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.machine.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [machineData, setMachineData] = useState<any | null>(null);
+    const [formData, setFormData] = useState<any>({});
 
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.MACHINE }));
-        const fetchMachine = async () => {
-            setLoading(true);
-            const data = DUMMY_MACHINES.find(type => type.key === id);
-
-            if (data) {
-                setMachineData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setMachineData({});
-                form.resetFields();
-            } else {
-                // message.error('Machine not found!');
-                // router.push('/masters/machine');
-            }
-            setLoading(false);
-        };
-
-        fetchMachine();
-    }, [id, dispatch, form, router]);
-
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Machine Form Data:', values);
-            message.success('Machine saved successfully!');
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
-
+      const fetchData = async () => {
+           setLoading(true);
+           try {
+               if (id) {
+                   const data = await getById(id);
+                   setFormData(data);
+                   form.setFieldsValue(data);
+               } else {
+                   form.resetFields();
+                   setFormData({});
+               }
+           } catch (err) {
+               message.error('Failed to load data.');
+               router.push(`/${currentModule}`);
+           } finally {
+               setLoading(false);
+           }
+       };
+   
+       useEffect(() => {
+           dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.MACHINE }));
+           if (id) fetchData();
+           else setLoading(false);
+           // eslint-disable-next-line react-hooks/exhaustive-deps
+       }, [id]);
+   
+       const onFinish = async (values: any) => {
+           try {
+               await form.validateFields();
+               const baseRequestBody = { ...values, isActive: true };
+   
+               if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                   const requestBody = { ...baseRequestBody, machineId: id };
+                   await updateItem(id, requestBody);
+               } else {
+                   await createItem(baseRequestBody);
+               }
+               router.push(`/${currentModule}`);
+           } catch (error) {
+               console.error('Error saving data:', error);
+           }
+       };
+   
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
         message.error('Form submission failed. Please check inputs.');
     };
-    const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
 
     return (
         <>
@@ -73,8 +86,8 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
                 <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (
                 <CommonFormForTab
+                    initialValues={formData}
                     shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW}
-                    initialValues={machineData}
                     onFinish={onFinish}
                     form={form}
                     body={<MachineForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}

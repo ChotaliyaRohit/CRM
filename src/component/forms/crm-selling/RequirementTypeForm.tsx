@@ -1,6 +1,6 @@
 // src/component/forms/masters/RequirementTypeForm.tsx
 import React from 'react';
-import { Form, Typography, Skeleton, Switch } from 'antd/es';
+import { Typography, Skeleton } from 'antd/es';
 import InputBox from '@/component/commons/commonInput/Input';
 
 const { Title } = Typography;
@@ -17,7 +17,7 @@ const RequirementTypeForm: React.FC<RequirementTypeFormProps> = ({ form, disable
                 <Skeleton active={true} loading={false}>
                     <InputBox
                         label='Requirement Type'
-                        name='requirementType'
+                        name='name'
                         disabled={disabled}
                         inputPlaceholder='Enter Requirement Type'
                         required

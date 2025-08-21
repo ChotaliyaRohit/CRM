@@ -55,13 +55,14 @@ const API_URL = {
     register: 'auth-user/Register',
   },
   machine: {
-    listing: 'machines',
-    add: 'machines',
-    update: 'machines',
-    getbyid: 'machines',
-    import: 'machines/import',
-    export: 'machines/export',
-    history: 'machines/history',
+    listing: 'machine',
+    add: 'machine',
+    update: 'machine',
+    getbyid: 'machine',
+    import: 'machine/import',
+    export: 'machine/export',
+    history: 'machine/history',
+    delete: 'machine',
   },
 
 
@@ -237,6 +238,42 @@ const API_URL = {
     export: 'suppliers/export',
     import: 'suppliers/import',
     delete: 'suppliers'
+  },
+  requirementType: {
+    listing: 'requirement-type',
+    add: 'requirement-type',
+    update: 'requirement-type',
+    getbyid: 'requirement-type',
+    export: 'requirement-type/export',
+    import: 'requirement-type/import',
+    delete: 'requirement-type'
+  },
+  opportunityTypes: {
+    listing: 'opportunity-types',
+    add: 'opportunity-types',
+    update: 'opportunity-types',
+    getbyid: 'opportunity-types',
+    export: 'opportunity-types/export',
+    import: 'opportunity-types/import',
+    delete: 'opportunity-types'
+  },
+  industries: {
+    listing: 'industries',
+    add: 'industries',
+    update: 'industries',
+    getbyid: 'industries',
+    export: 'industries/export',
+    import: 'industries/import',
+    delete: 'industries'
+  },
+  departments: {
+    listing: 'departments',
+    add: 'departments',
+    update: 'departments',
+    getbyid: 'departments',
+    export: 'departments/export',
+    import: 'departments/import',
+    delete: 'departments'
   },
 
 };

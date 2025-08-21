@@ -6,13 +6,12 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Spin, message } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
-import OpportunityTypeDetailsForm from '@/component/forms/crm-selling/OpportunityTypeDetailsForm';
-import { DUMMY_INDUSTRY_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
-import { MODULES } from '@/utils/enums';
+import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
-import { capitalizeFirstLetter } from '@/utils/functions/commonFunction';
 import IndustryForm from '@/component/forms/crm-selling/IndustryDetailsForm';
+import service from '@/component/commons/service/service';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
 
 interface DynamicCustomerPageProps {
     params: {
@@ -21,68 +20,92 @@ interface DynamicCustomerPageProps {
 }
 
 const DynamicPage: React.FC<DynamicCustomerPageProps> = ({ params }) => {
-    const { id } = params;
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { getData, updateItem, createItem, getById } = useCrudOperations(service.API_URL.industries.listing);
+    const { id = null } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
-    const [loading, setLoading] = useState(true);
-    const [opportunityTypeData, setOpportunityTypeData] = useState<any | null>(null);
-    const { eventType } = useSelector((state: any) => state.reduxData);
+    const [loading, setLoading] = useState(false);
+    const [selectOptions, setSelectOptions] = useState<any[]>([]);
 
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.OPPORTUNITY_TYPE }));
-        const fetchOpportunityType = async () => {
-            setLoading(true);
-            const data = DUMMY_INDUSTRY_TYPE_ITEMS.find(type => type.key === id);
-
-            if (data) {
-                setOpportunityTypeData(data);
+    const fetchData = async () => {
+        setLoading(true);
+        try {
+            if (id) {
+                const data = await getById(id);
                 form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setOpportunityTypeData({});
-                form.resetFields();
             } else {
-                // message.error('Opportunity Type not found!');
-                // router.push('/crm/opportunity_type');
+                form.resetFields();
             }
+        } catch (err) {
+            message.error('Failed to load data.');
+            router.push(`/${currentModule}`);
+        } finally {
             setLoading(false);
+        }
+    };
+
+    const fetchIndustries = async () => {
+        setLoading(true);
+        try {
+            const data = await getData(service.API_URL.industries.listing);
+            // This is the correct way to handle this data; it should only set the select options
+            setSelectOptions(data);
+        } catch (err) {
+            message.error('Failed to load material types.');
+            router.push(`/${currentModule}`);
+        } finally {
+            setLoading(false);
+        }
+    };
+    useEffect(() => {
+        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.INDUSTRY_TYPE }));
+
+        const initializeData = async () => {
+            await fetchIndustries();
+            if (id) {
+                await fetchData();
+            } else {
+                setLoading(false);
+            }
         };
 
-        fetchOpportunityType();
-    }, [id, dispatch, form, router]);
-
+        initializeData();
+    }, [id]);
 
     const onFinish = async (values: any) => {
         try {
-            await form.validateFields();
-            console.log('Contract Form Data:', values);
-            message.success('Contract saved successfully!');
-            // Implement your API call here to save the contract data
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
+            const baseRequestBody = { ...values, isActive: true };
+
+            if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                const requestBody = { ...baseRequestBody, industryId: id };
+                await updateItem(id, requestBody);
+            } else {
+                await createItem(baseRequestBody);
+            }
+            router.push(`/${currentModule}`);
+        } catch (error) {
+            console.error('Error saving data:', error);
         }
     };
 
     const onFormFailed = (errorInfo: any) => {
-        console.error('Form submission failed:', errorInfo);
-        message.error('Form submission failed. Please check inputs.');
+        console.error('Form submission failed::', errorInfo);
     };
 
     return (
         <>
             <CrmCommonHeader
                 isDynamicRoute={true}
-                breadCum={capitalizeFirstLetter(eventType)}
             />
             {loading && id !== 'new' ? (
                 <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (
                 <CommonFormForTab
-                    initialValues={opportunityTypeData}
                     onFinish={onFinish}
                     form={form}
-                    body={<IndustryForm form={form} />}
+                    body={<IndustryForm form={form} selectOptions={selectOptions}/>}
                     onFinishFailed={onFormFailed}
                 />
             )}

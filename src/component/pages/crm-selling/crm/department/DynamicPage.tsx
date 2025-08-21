@@ -10,8 +10,9 @@ import { DUMMY_LEAD_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
 import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
-import ItemPropertyDetailsForm from '@/component/forms/crm-selling/ItemPropertyForm';
 import DepartmentForm from '@/component/forms/crm-selling/DepartmentForm';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicPageProps {
     params: {
@@ -20,53 +21,62 @@ interface DynamicPageProps {
 }
 
 const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
+     const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.departments.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [opportunityTypeData, setOpportunityTypeData] = useState<any | null>(null);
 
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.ITEM_PROPERTY }));
-        const fetchOpportunityType = async () => {
-            setLoading(true);
-            const data = DUMMY_LEAD_TYPE_ITEMS.find(type => type.key === id);
-
-            if (data) {
-                setOpportunityTypeData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setOpportunityTypeData({});
-                form.resetFields();
-            } else {
-                // message.error('Opportunity Type not found!');
-                // router.push('/crm/opportunity_type');
-            }
-            setLoading(false);
-        };
-
-        fetchOpportunityType();
-    }, [id, dispatch, form, router]);
-
-
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Contract Form Data:', values);
-            message.success('Contract saved successfully!');
-            // Implement your API call here to save the contract data
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
+      const [formData, setFormData] = useState<any>({});
+  
+  
+          const fetchData = async () => {
+              setLoading(true);
+              try {
+                  if (id) {
+                      const data = await getById(id);
+                      setFormData(data);
+                      form.setFieldsValue(data);
+                  } else {
+                      form.resetFields();
+                      setFormData({});
+                  }
+              } catch (err) {
+                  message.error('Failed to load data.');
+                  router.push(`/${currentModule}`);
+              } finally {
+                  setLoading(false);
+              }
+          };
+  
+      useEffect(() => {
+          dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.DEPARTMENT }));
+          if (id) fetchData();
+          else setLoading(false);
+      }, [id]);
+  
+  
+      const onFinish = async (values: any) => {
+          try {
+              await form.validateFields();
+              if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                  const requestBody = { ...values, departmentId: id, isActive: true };
+                  await updateItem(id, requestBody);
+              } else {
+                  await createItem(values);
+              }
+              router.push(`/${currentModule}`);
+          } catch (error) {
+              console.error('Error saving data:', error);
+          }
+      };
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
         message.error('Form submission failed. Please check inputs.');
     };
-    const { currentPageMode = null } = useSelector((state: any) => state.reduxData);
 
     return (
         <>
@@ -78,8 +88,7 @@ const DynamicPage: React.FC<DynamicPageProps> = ({ params }) => {
             ) : (
                 <CommonFormForTab
                     shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW}
-
-                    initialValues={opportunityTypeData}
+                    initialValues={formData}
                     onFinish={onFinish}
                     form={form}
                     body={<DepartmentForm form={form} disabled={currentPageMode === COMMON_TEXTS.VIEW} />}

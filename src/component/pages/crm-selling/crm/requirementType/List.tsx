@@ -2,86 +2,51 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Form, Layout, message } from 'antd/es';
+import { Form } from 'antd/es';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonTableComponent from '@/component/commons/tableComponent/CommonTableComponent';
-import {  DUMMY_REQUIREMENT_TYPE_DATA } from '@/dummyData';
-import { reduxSliceData, addOpenModal } from '@/redux/features/reduxData';
+import { reduxSliceData } from '@/redux/features/reduxData';
 import { MODULES } from '@/utils/enums';
 import { usePathname } from 'next/navigation';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import { RequirementTypeColumns } from '@/component/columns/crm-selling/RequirementTypeColumns';
+import service from '@/component/commons/service/service';
+import { useFetchData } from '@/utils/api/useFetchData';
+import { useFilteredData } from '@/hooks/useFilteredData';
 
 
 const RequirementTypeList: React.FC = () => {
-    const { eventType, currentModule } = useSelector((state: any) => state.reduxData);
+    const { eventType } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();
     const dispatch = useDispatch();
-    const [tableData, setTableData] = useState(DUMMY_REQUIREMENT_TYPE_DATA);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
-    const [filterForm] = Form.useForm();
 
     useEffect(() => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.REQUIREMENT_TYPE }));
     }, [eventType, pathname, dispatch]);
 
-    const handleSaveInlineEdit = async (updatedRecord: any) => {
-        return new Promise<void>(resolve => {
-            setTimeout(() => {
-                setTableData(prevData =>
-                    prevData.map(row => (row.key === updatedRecord.key ? updatedRecord : row))
-                );
-                message.success(`Data for ${updatedRecord.requirementType} saved successfully!`);
-                resolve();
-            }, 500);
-        });
-    };
+    const {
+        data,
+    } = useFetchData<any>(service.API_URL.requirementType.listing
+        , {
+            isPaginated: false 
+        }
+    );
+
+    const filteredTableData = useFilteredData(data);
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {
         setSelectedKeys(selectedRowKeys);
     };
 
-    const handleFilterFormSubmit = async (values: any) => {
-        console.log(`Applying dynamic filters for ${currentModule}:`, values);
-        message.success('Dynamic filters applied successfully!');
-        const filteredData = DUMMY_REQUIREMENT_TYPE_DATA.filter(item => {
-            const field = values.field;
-            const condition = values.condition;
-            const value = values.value ? String(values.value).toLowerCase() : '';
-
-            if (!value) return true;
-
-            const itemValue = String((item as any)[field] || '').toLowerCase();
-
-            switch (condition) {
-                case 'equals':
-                    return itemValue === value;
-                case 'contains':
-                    return itemValue.includes(value);
-                case 'startsWith':
-                    return itemValue.startsWith(value);
-                default:
-                    return true;
-            }
-        });
-        setTableData(filteredData);
-        dispatch(addOpenModal(''));
-    };
-
-    const handleFormFailed = (errorInfo: any) => {
-        console.error('Dynamic filter form submission failed:', errorInfo);
-        message.error('Dynamic filter form submission failed. Please check inputs.');
-    };
-
     return (
         <>
-            <CrmCommonHeader addBtnTitle="Add Process" />
+            <CrmCommonHeader addBtnTitle="Add Process" deleteUrl={service.API_URL.requirementType.delete}/>
                 <Form layout="vertical" className="mb-[15px] main-form w-[100%]">
                     <CommonTableComponent
                         columns={RequirementTypeColumns()}
-                        data={tableData}
+                        data={filteredTableData}
                         allowInlineEdit={false}
-                        onSaveInlineEdit={handleSaveInlineEdit}
                         allowRowSelect={true}
                         onRowSelect={handleRowSelect}
                         selectedRowKeys={selectedKeys}
