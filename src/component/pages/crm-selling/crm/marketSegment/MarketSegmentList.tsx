@@ -28,7 +28,8 @@ const MarketSegmentList: React.FC = () => {
         data,
     } = useFetchData<any>(service.API_URL.marketSegment.listing
         , {
-            isPaginated: false // This tells the hook to NOT include pageIndex and pageSize
+            isPaginated: false, // This tells the hook to NOT include pageIndex and pageSize
+            currentModule: MODULES.MARKET_SEGMENT
         }
     );
 
