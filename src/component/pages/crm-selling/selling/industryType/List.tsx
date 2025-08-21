@@ -25,7 +25,7 @@ const List = () => {
         dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.INDUSTRY_TYPE }));
     }, [eventType, pathname, dispatch]);
 
-    const { data } = useFetchData<any>(service.API_URL.industries.listing, { isPaginated: false });
+    const { data } = useFetchData<any>(service.API_URL.industries.listing, { isPaginated: false, currentModule: MODULES.INDUSTRY_TYPE });
      const filteredTableData = useFilteredData(data);
 
     const handleRowSelect = (selectedRowKeys: React.Key[], selectedRows: any[]) => {

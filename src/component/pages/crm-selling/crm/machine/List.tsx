@@ -15,7 +15,7 @@ import { useFilteredData } from '@/hooks/useFilteredData';
 import { reduxSliceData } from '@/redux/features/reduxData';
 
 const MachineList: React.FC = () => {
-     const { data } = useFetchData<any>(service.API_URL.instrument.listing, { isPaginated: false, currentModule: MODULES.INSTRUMEENT_MASTER });
+     const { data } = useFetchData<any>(service.API_URL.machine.listing, { isPaginated: false, currentModule: MODULES.MACHINE });
     const filteredTableData = useFilteredData(data);
     const { eventType } = useSelector((state: any) => state.reduxData);
     const pathname = usePathname();

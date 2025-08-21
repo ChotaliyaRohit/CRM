@@ -29,70 +29,53 @@ const DynamicPage: React.FC<DynamicCustomerPageProps> = ({ params }) => {
     const [loading, setLoading] = useState(false);
     const [selectOptions, setSelectOptions] = useState<any[]>([]);
 
-    const fetchData = async () => {
-        setLoading(true);
-        try {
-            if (id) {
-                const data = await getById(id);
-                form.setFieldsValue(data);
-            } else {
-                form.resetFields();
-            }
-        } catch (err) {
-            message.error('Failed to load data.');
-            router.push(`/${currentModule}`);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const fetchIndustries = async () => {
-        setLoading(true);
-        try {
-            const data = await getData(service.API_URL.industries.listing);
-            // This is the correct way to handle this data; it should only set the select options
-            setSelectOptions(data);
-        } catch (err) {
-            message.error('Failed to load material types.');
-            router.push(`/${currentModule}`);
-        } finally {
-            setLoading(false);
-        }
-    };
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.INDUSTRY_TYPE }));
-
-        const initializeData = async () => {
-            await fetchIndustries();
-            if (id) {
-                await fetchData();
-            } else {
-                setLoading(false);
-            }
-        };
-
-        initializeData();
-    }, [id]);
-
-    const onFinish = async (values: any) => {
-        try {
-            const baseRequestBody = { ...values, isActive: true };
-
-            if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                const requestBody = { ...baseRequestBody, industryId: id };
-                await updateItem(id, requestBody);
-            } else {
-                await createItem(baseRequestBody);
-            }
-            router.push(`/${currentModule}`);
-        } catch (error) {
-            console.error('Error saving data:', error);
-        }
-    };
-
-    const onFormFailed = (errorInfo: any) => {
-        console.error('Form submission failed::', errorInfo);
-    };
+   const [formData, setFormData] = useState<any>({});
+     
+     
+             const fetchData = async () => {
+                 setLoading(true);
+                 try {
+                     if (id) {
+                         const data = await getById(id);
+                         setFormData(data);
+                         form.setFieldsValue(data);
+                     } else {
+                         form.resetFields();
+                         setFormData({});
+                     }
+                 } catch (err) {
+                     console.error('Error fetching data:', err);
+                     message.error('Failed to load data.');
+                     router.push(`/${currentModule}`);
+                 } finally {
+                     setLoading(false);
+                 }
+             };
+     
+         useEffect(() => {
+             dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.INDUSTRY_TYPE }));
+             if (id) fetchData();
+             else setLoading(false);
+         }, [id]);
+     
+     
+         const onFinish = async (values: any) => {
+             try {
+                 await form.validateFields();
+                 if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                     const requestBody = { ...values, industryId: id, isActive: true };
+                     await updateItem(id, requestBody);
+                 } else {
+                     await createItem(values);
+                 }
+                 router.push(`/${currentModule}`);
+             } catch (error) {
+                 console.error('Error saving data:', error);
+             }
+         };
+         const onFormFailed = (errorInfo: any) => {
+             console.error('Form submission failed:', errorInfo);
+         };
 
     return (
         <>
@@ -103,6 +86,7 @@ const DynamicPage: React.FC<DynamicCustomerPageProps> = ({ params }) => {
                 <Spin size="large" className="flex justify-center items-center h-full" />
             ) : (
                 <CommonFormForTab
+                    initialValues={formData}
                     onFinish={onFinish}
                     form={form}
                     body={<IndustryForm form={form} selectOptions={selectOptions}/>}

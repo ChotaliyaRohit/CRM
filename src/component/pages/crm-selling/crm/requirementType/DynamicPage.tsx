@@ -62,7 +62,7 @@ const DynamicRequirementTypeMaster: React.FC<DynamicPageProps> = ({ params }) =>
            try {
                await form.validateFields();
                if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                   const requestBody = { ...values, marketSegmentId: id, isActive: true };
+                   const requestBody = { ...values, requirementTypeId: id, isActive: true };
                    await updateItem(id, requestBody);
                } else {
                    await createItem(values);

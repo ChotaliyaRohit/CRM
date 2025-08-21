@@ -40,15 +40,15 @@ export const IndustryTypeColumns = (): ColumnsType<LeadTypeDataType> => {
     };
 
     const columns: ColumnsType<LeadTypeDataType> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            fixed: 'left', sorter: {
-                compare: commonSorter('id'),
-                multiple: 1
-            },
-        },
+        // {
+        //     title: 'ID',
+        //     dataIndex: 'industryId',
+        //     key: 'industryId',
+        //     fixed: 'left', sorter: {
+        //         compare: commonSorter('industryId'),
+        //         multiple: 1
+        //     },
+        // },
         {
             title: 'Industry',
             dataIndex: 'name',
@@ -66,11 +66,11 @@ export const IndustryTypeColumns = (): ColumnsType<LeadTypeDataType> => {
         //     },
         //     ellipsis: true,
         // },
-        {
-            title: 'Last Updated',
-            dataIndex: 'lastUpdated',
-            key: 'lastUpdated',
-        },
+        // {
+        //     title: 'Last Updated',
+        //     dataIndex: 'lastUpdated',
+        //     key: 'lastUpdated',
+        // },
         {
             title: 'Action',
             dataIndex: 'action',
@@ -80,22 +80,22 @@ export const IndustryTypeColumns = (): ColumnsType<LeadTypeDataType> => {
                 const canDelete = rolePermiListArray(fieldPermissions, 'D');
                 return (
                     <Flex gap={15} className="action-icon">
-                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.VIEW)}>
+                        <Button title="View" className="btn-outline" onClick={() => handleClick(record.industryId, COMMON_TEXTS.VIEW)}>
                             {vieweyeIcon}
                         </Button>
 
                         {canUpdate && <Button
                             title='Edit'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.EDIT)}
+                            onClick={() => handleClick(record.industryId, COMMON_TEXTS.EDIT)}
                             className="btn-outline"
                         >
                             {editIcon}
                         </Button>}
-                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.key, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
+                        {canDelete && <Button title='Delete' className="btn-outline" onClick={() => handleClick(record.industryId, COMMON_TEXTS.DELETE)}> {dltIcon} </Button>
                         }
                         <Button
                             title='Like'
-                            onClick={() => handleClick(record.key, COMMON_TEXTS.LIKE)}
+                            onClick={() => handleClick(record.industryId, COMMON_TEXTS.LIKE)}
                             className="btn-outline"
                         >
                             <HeartOutlined />
