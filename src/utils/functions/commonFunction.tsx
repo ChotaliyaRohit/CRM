@@ -754,3 +754,35 @@ export const getApiUrlTabWise = (activeTabKey: string): string => {
       return '';
   }
 };
+export const formatLeadDetailsPayload = (values: any, id: any, organizaionId: any) => {
+  return {
+    leadId: id,
+    series: values.
+      series,
+    leadTypeId: values.leadTypeId,
+    leadSourceAttributeId: values.leadSourceAttributeId,
+    leadOwnerId: values.leadOwnerId,
+    leadSourceId: values.leadSourceId,
+    leadStatusId: values.leadStatusId,
+    description: values.description,
+    requirementTypes: ['catalog'],
+    //  values.requirementTypes,
+    // Array.isArray(values.requirementTypes)
+    //   ? values.requirementTypes.join(", ")
+    //   : values.requirementTypes,
+    assignTo: values.assignTo ?? null,
+    leadTemperature: values.leadTemperature,
+    expectedClosingDate: values.expectedClosingDate,
+    isActive: values.isActive,
+    organization: {
+      organizationId: organizaionId,
+      name: values.name,
+      annualRevenue: values.annualRevenue,
+      noOfEmployees: values.noOfEmployees,
+      fax: values.fax,
+      industryId: values.industryId,
+      marketSegmentId: values.marketSegmentId,
+      isActive: true
+    }
+  };
+};

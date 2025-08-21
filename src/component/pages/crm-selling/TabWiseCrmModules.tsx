@@ -84,14 +84,15 @@ import ProductInformation from "@/component/forms/crm-selling/ProductInformation
 import ProductFeatures from "@/component/forms/crm-selling/ProductFeatures";
 import CustomerAddressForm from "@/component/forms/crm-selling/CustomerAddressForm";
 import CustomerContactForm from "@/component/forms/crm-selling/CustomerContactForm";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { useCrudOperations } from "@/utils/api/useCrudOperation";
 import { MakeToOrderColumns } from "@/component/columns/crm-selling/MakeToOrderColumns";
-import { getApiUrlTabWise } from "@/utils/functions/commonFunction";
+import { formatLeadDetailsPayload, getApiUrlTabWise } from "@/utils/functions/commonFunction";
 import Loader from "@/component/commons/loader/Loader";
 
 export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
-    const router = useRouter()
+    const pathname = usePathname();
+    const params = useParams();
     const { id = null } = useParams();
     const [loading, setLoading] = useState<boolean>(false);
     const [responseData, setResponseData] = useState<any>(null);
@@ -512,6 +513,16 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
     });
 
     useEffect(() => {
+
+        let mode = null;
+        if (pathname.includes('edit') || params?.type === 'edit') mode = 'edit';
+        if (pathname.includes('view') || params?.type === 'view') mode = 'view';
+        if (pathname.includes('add')) mode = 'add';
+        let currentPath = mode ? '/' + pathname?.split('/')?.[1] : pathname
+        console.log(currentPath, 'currentPath');
+        dispatch(reduxSliceData({ key: 'currentPageMode', data: mode }));
+    }, [pathname, params?.type]);
+    useEffect(() => {
         setActiveTabKey(defaultKey);
     }, [defaultKey]); // Depend on defaultKey to reset when it changes
 
@@ -532,13 +543,15 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
 
             validationRequired && await currentForm.validateFields();
             if (currentPageMode === COMMON_TEXTS.EDIT && id) {
-                let response = await updateItem(id as string, values);
+                const requestBody = ['lead-details'].includes(activeTabKey) ? formatLeadDetailsPayload(values, id, responseData?.organizationId) : values
+                let response = await updateItem(id as string, requestBody);
                 if (response?.apiStatus) {
                     // setActiveTabKey(defaultKey);
                     fetchData()
                 }
             } else {
-                let response = await createItem(values);
+                const requestBody = ['lead-details'].includes(activeTabKey) ? formatLeadDetailsPayload(values, 0, 0) : values
+                let response = await createItem(requestBody);
                 if (response?.apiStatus) {
                     activeTabKey.includes('details') && dispatch(reduxSliceData({ key: 'isLeadDetailsData', data: true })); // Update redux state with new data
                     // setActiveTabKey(defaultKey);
@@ -568,7 +581,6 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         } catch (err) {
             setResponseData(null);
             dispatch(reduxSliceData({ key: 'tabWiseData', data: null }));
-            message.error('Failed to load data for this tab. Please try again.');
         } finally {
             setTimeout(() => {
                 setLoading(false);
@@ -576,16 +588,16 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         }
     };
 
-    // useEffect(() => {
-    //     const initializeData = async () => {
-    //         if (id) {
-    //             await fetchData();
-    //         } else {
-    //             setLoading(false);
-    //         }
-    //     };
-    //     initializeData();
-    // }, [id, activeTabKey]);
+    useEffect(() => {
+        const initializeData = async () => {
+            if (id) {
+                await fetchData();
+            } else {
+                setLoading(false);
+            }
+        };
+        initializeData();
+    }, [id, activeTabKey]);
 
     const handleTabChange = (key: string) => {
         tabWiseData && dispatch(reduxSliceData({ key: 'tabWiseData', data: null }));
@@ -645,7 +657,7 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
                                         <CommonFormForTab
                                             initialValues={responseData}
                                             onFinishFailed={onFormFailed}
-                                            shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW && ['lead-image', 'opportunity-image'].includes(tabConfig.key) ? false : true}
+                                            shouldButtonShow={currentPageMode !== COMMON_TEXTS.VIEW && ['lead-image', 'opportunity-image', 'lead-contacts'].includes(tabConfig.key) ? false : true}
                                             key={tabConfig.key}
                                             onFinish={onFinish}
                                             form={formInstancesMap[tabConfig.key]}

@@ -50,7 +50,7 @@ const LeadImageForm: React.FC<any> = ({ dynamicId, form, disabled, data, onFinis
         onFinish(requestBody);
       })
       .catch(() => {
-        message.error("Please fill required fields");
+        console.error("Validation failed");
       });
   };
 
