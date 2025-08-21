@@ -576,16 +576,16 @@ export const TabWiseCrmModules = ({ fromModule, defaultKey }: any) => {
         }
     };
 
-    useEffect(() => {
-        const initializeData = async () => {
-            if (id) {
-                await fetchData();
-            } else {
-                setLoading(false);
-            }
-        };
-        initializeData();
-    }, [id, activeTabKey]);
+    // useEffect(() => {
+    //     const initializeData = async () => {
+    //         if (id) {
+    //             await fetchData();
+    //         } else {
+    //             setLoading(false);
+    //         }
+    //     };
+    //     initializeData();
+    // }, [id, activeTabKey]);
 
     const handleTabChange = (key: string) => {
         tabWiseData && dispatch(reduxSliceData({ key: 'tabWiseData', data: null }));
