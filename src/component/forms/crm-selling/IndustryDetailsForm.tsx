@@ -7,9 +7,10 @@ const { Title } = Typography;
 
 interface IndustryProps {
     form: any; // Ant Design form instance
+    selectOptions: any[]; // Options for select inputs, if needed
 }
 
-const IndustryForm: React.FC<IndustryProps> = ({ form }) => {
+const IndustryForm: React.FC<IndustryProps> = ({ form,selectOptions }) => {
     return (
         <div >
             <div className="grid grid-cols-2 md:grid-cols-2 gap-x-6 gap-y-4">

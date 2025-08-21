@@ -3,14 +3,16 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Form, Spin, message, Layout } from 'antd/es';
 import CrmCommonHeader from '@/component/pages/crm-selling/CrmCommonHeader';
 import OpportunityTypeDetailsForm from '@/component/forms/crm-selling/OpportunityTypeDetailsForm';
 import { DUMMY_OPPORTUNITY_TYPE_ITEMS } from '@/dummyData';
 import { reduxSliceData } from '@/redux/features/reduxData';
-import { MODULES } from '@/utils/enums';
+import { COMMON_TEXTS, MODULES } from '@/utils/enums';
 import CommonFormForTab from '@/component/commons/commonForm/CommonFormForTab';
+import { useCrudOperations } from '@/utils/api/useCrudOperation';
+import service from '@/component/commons/service/service';
 
 interface DynamicOpportunityTypePageProps {
     params: {
@@ -19,47 +21,58 @@ interface DynamicOpportunityTypePageProps {
 }
 
 const DynamicOpportunityTypePage: React.FC<DynamicOpportunityTypePageProps> = ({ params }) => {
+    const { currentPageMode, currentModule } = useSelector((state: any) => state.reduxData);
+    const { updateItem, createItem, getById } = useCrudOperations(service.API_URL.opportunityTypes.listing);
     const { id } = params;
     const router = useRouter();
     const dispatch = useDispatch();
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
-    const [opportunityTypeData, setOpportunityTypeData] = useState<any | null>(null);
-
-    useEffect(() => {
-        dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.OPPORTUNITY_TYPE }));
-        const fetchOpportunityType = async () => {
-            setLoading(true);
-            const data = DUMMY_OPPORTUNITY_TYPE_ITEMS.find(type => type.key === id);
-
-            if (data) {
-                setOpportunityTypeData(data);
-                form.setFieldsValue(data);
-            } else if (id === 'new') {
-                setOpportunityTypeData({});
-                form.resetFields();
-            } else {
-                // message.error('Opportunity Type not found!');
-                // router.push('/crm/opportunity_type');
-            }
-            setLoading(false);
-        };
-
-        fetchOpportunityType();
-    }, [id, dispatch, form, router]);
-
-
-    const onFinish = async (values: any) => {
-        try {
-            await form.validateFields();
-            console.log('Contract Form Data:', values);
-            message.success('Contract saved successfully!');
-            // Implement your API call here to save the contract data
-        } catch (errorInfo) {
-            console.error('Validation Failed:', errorInfo);
-            message.error('Please fill in all required fields.');
-        }
-    };
+  
+       const [formData, setFormData] = useState<any>({});
+     
+     
+             const fetchData = async () => {
+                 setLoading(true);
+                 try {
+                     if (id) {
+                         const data = await getById(id);
+                         setFormData(data);
+                         form.setFieldsValue(data);
+                     } else {
+                         form.resetFields();
+                         setFormData({});
+                     }
+                 } catch (err) {
+                     console.error('Error fetching data:', err);
+                     message.error('Failed to load data.');
+                     router.push(`/${currentModule}`);
+                 } finally {
+                     setLoading(false);
+                 }
+             };
+     
+         useEffect(() => {
+             dispatch(reduxSliceData({ key: 'currentModule', data: MODULES.OPPORTUNITY_TYPE }));
+             if (id) fetchData();
+             else setLoading(false);
+         }, [id]);
+     
+     
+         const onFinish = async (values: any) => {
+             try {
+                 await form.validateFields();
+                 if (currentPageMode === COMMON_TEXTS.EDIT && id) {
+                     const requestBody = { ...values, marketSegmentId: id, isActive: true };
+                     await updateItem(id, requestBody);
+                 } else {
+                     await createItem(values);
+                 }
+                 router.push(`/${currentModule}`);
+             } catch (error) {
+                 console.error('Error saving data:', error);
+             }
+         };
 
     const onFormFailed = (errorInfo: any) => {
         console.error('Form submission failed:', errorInfo);
@@ -77,7 +90,7 @@ const DynamicOpportunityTypePage: React.FC<DynamicOpportunityTypePageProps> = ({
                 ) : (
                     <div >
                         <CommonFormForTab
-                            initialValues={opportunityTypeData}
+                            initialValues={formData}
                             onFinish={onFinish}
                             form={form}
                             body={<OpportunityTypeDetailsForm form={form} />}
