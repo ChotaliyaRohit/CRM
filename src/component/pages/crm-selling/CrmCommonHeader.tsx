@@ -10,10 +10,8 @@ import { addOpenModal, setSearchText } from '@/redux/features/reduxData'
 import BreadcrumbMain from '@/component/commons/breadcrumbMain/breadcrumbMain'
 import ListViewDropdown from './DynamicViewMenu'
 import MoreOptionsDropdown from './MenuOptions'
-import CommonModal from '@/component/commons/modal/commonModal'
-import FollowUpForm from '@/component/forms/crm-selling/FollowUpFormFilds'
-import { MODULES } from '@/utils/enums'
 import CrmFilterDrawer from './CrmFilterDrawer'
+import { MODULES } from '@/utils/enums'
 
 const CrmCommonHeader = ({
     isMajorModal,
@@ -24,38 +22,40 @@ const CrmCommonHeader = ({
     deleteUrl = null,
 }: any) => {
     const { currentModule, deleteModalId } = useSelector((state: any) => state.reduxData)
-    const searchText = useSelector((state: any) => state.searchText);
+    const searchText = useSelector((state: any) => state.searchText)
     const router = useRouter()
-    const dispatch = useDispatch();
+    const dispatch = useDispatch()
 
     const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
     const showDrawer = () => setIsDrawerOpen(true)
     const closeDrawer = () => setIsDrawerOpen(false)
+
+    // ---------------------------
+    // Handle search input
+    // ---------------------------
     const handleSearch = (e: any) => {
-        const { value } = e?.target;
-        dispatch(setSearchText(value?.trimStart()));
-    };
+        const { value } = e.target
+        dispatch(setSearchText(value)) // send value directly to Redux
+// optional: check value in console
+    }
 
     return (
         <>
             <Flex wrap className='gap-4 items-center justify-between common-header mb-6 p-4 rounded-[1rem] shadow-md bg-white'>
                 <BreadcrumbMain breadCum={breadCrum} />
-                {fromModule === MODULES.LEAD && <Button onClick={() => dispatch(addOpenModal('commanModal'))}>Follow Up</Button>}
 
                 {!isDynamicRoute && (
                     <div className="top-filter flex gap-3">
                         <div className="flex gap-3">
-                            <div className="deadline-search-select">
-                                <Input
-                                    placeholder="Search..."
-                                    prefix={<SearchOutlined />}
-                                    value={searchText}
-                                    onChange={handleSearch}
-                                    className="tabup-search"
-                                    allowClear
-                                />
-                            </div>
+                            <Input
+                                placeholder="Search..."
+                                prefix={<SearchOutlined />}
+                                value={searchText}
+                                onChange={handleSearch}
+                                allowClear
+                                className="tabup-search"
+                            />
                             <ListViewDropdown />
                             <Button className="btn-outline" icon={<ReloadOutlined />} />
                             <MoreOptionsDropdown />
@@ -79,40 +79,22 @@ const CrmCommonHeader = ({
                             </Button>
                         ) : (
                             <Button
-                                onClick={() => {
-                                    router.push(`/${currentModule?.toLowerCase()}/add/`)
-                                }}
+                                onClick={() => router.push(`/${currentModule?.toLowerCase()}/add/`)}
                                 type="primary"
                                 icon={<PlusOutlined />}
                                 className="btn-blue-gredient"
                             >
-                                Add  {formatModuleName(currentModule)}
+                                Add {formatModuleName(currentModule)}
                             </Button>
                         )}
                     </div>
                 )}
 
-                {deleteModalId && deleteUrl && (
-                    <DeleteModal deleteUrl={deleteUrl} />
-                )}
-
+                {deleteModalId && deleteUrl && <DeleteModal deleteUrl={deleteUrl} />}
                 <CrmFilterDrawer open={isDrawerOpen} onClose={closeDrawer} />
             </Flex>
-            {/* <CommonModal
-                className="edit-modal"
-                title="Follow Up"
-                body={
-                    FollowUpForm()
-                }
-                onFinish={() => { }}
-            /> */}
         </>
     )
 }
 
 export default CrmCommonHeader
-
-// JUST FOR THE REFERENCE OF GETTING MODULE WISE DATA ::
-
-// const moduleData = useSelector((state: any) => state.reduxData?.[`${currentModule}_data`]) || [];
-// console.log(moduleData, 'moduleData');
